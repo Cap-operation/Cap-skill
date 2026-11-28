@@ -88,6 +88,7 @@ button { font: inherit; color: inherit; }
 .kpi-value small { font-size: 11px; color: var(--muted); margin-left: 2px; font-weight: 500; }
 .kpi-src { margin-left: 6px; font-size: 9.5px; color: var(--dim); }
 .kpi-src.live { color: var(--ok); }
+.kpi-src.practice { color: var(--accent2); }
 .kpi.bump .kpi-value { animation: bump .5s ease; }
 @keyframes bump { 40% { transform: translateY(-2px); filter: brightness(1.6); } }
 .wb-tools { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
@@ -95,6 +96,7 @@ button { font: inherit; color: inherit; }
 .badge { font-size: 11px; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line-strong); color: var(--muted); white-space: nowrap; }
 .badge.sim::before { content: "●"; color: var(--warn); margin-right: 4px; }
 .badge.live::before { content: "●"; color: var(--ok); margin-right: 4px; }
+.badge.practice::before { content: "●"; color: var(--accent2); margin-right: 4px; }
 .tbtn { padding: 5px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); cursor: pointer; font-size: 12px; white-space: nowrap; }
 .tbtn:hover { border-color: var(--accent); color: var(--accent); }
 

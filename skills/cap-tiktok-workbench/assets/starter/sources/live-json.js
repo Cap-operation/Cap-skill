@@ -6,6 +6,7 @@
  * 标准格式（全部字段可选）：
  * {
  *   "updatedAt": "2026-11-10T09:00:00+08:00",
+ *   "practice": false,            // true = 练习用的样例数据，数字标“练习”
  *   "kpis":  { "gmv": 1234.5, "orders": 18 },
  *   "roles": { "ads": { "status": "working", "progress": 0.4 } },
  *   "tasks": [ { "id": "L1", "title": "…", "roleId": "ads", "status": "working", "progress": 0.4, "result": null } ],
@@ -24,8 +25,10 @@
     function apply(data) {
       if (!data || typeof data !== 'object') return;
       var kpis = data.kpis || {};
+      // 练习模式：连接脚本加 --practice 写入的样例数据，页面标“练习”，不算“已接通”
+      var mode = data.practice === true ? 'practice' : 'live';
       Object.keys(kpis).forEach(function (key) {
-        if (typeof kpis[key] === 'number' && isFinite(kpis[key])) wb.setKpi(key, kpis[key], 'live');
+        if (typeof kpis[key] === 'number' && isFinite(kpis[key])) wb.setKpi(key, kpis[key], mode);
       });
       var roles = data.roles || {};
       Object.keys(roles).forEach(function (id) {

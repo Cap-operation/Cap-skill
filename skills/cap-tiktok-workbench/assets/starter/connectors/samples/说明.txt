@@ -1,0 +1,26 @@
+练习用样例表 · 说明
+
+这两张表是编出来的练习数据，只用来在没有店铺时把“接数据”的流程走一遍。
+- 商品、金额、日期都是虚构的，不是任何真实店铺的数据。
+- 列名是通用写法，不代表任何平台导出表的真实格式；真实导出表的列名以你自己后台下载的为准。
+- 用 --practice 写入后，工作台上这个数字标“练习”，右上角显示“练习数据”，不算“已接通”。
+- 之后正式导入真实导出表（不加 --practice），脚本会先自动清掉练习数据。
+
+练习 1：今日订单（数行数，只算已付款）
+  python3 connectors/csv_to_live.py --csv connectors/samples/练习-订单导出.csv --kpi orders=count --where 订单状态=已付款 --practice
+  对答案：共 12 行，已付款 9 行，所以 orders = 9
+
+练习 2：今日成交（金额求和，只算已付款，币种都是美元）
+  python3 connectors/csv_to_live.py --csv connectors/samples/练习-订单导出.csv --kpi gmv=sum:实付金额 --where 订单状态=已付款 --practice
+  对答案：gmv = 225.89
+
+练习 3：广告花费（求和）
+  顶栏还没有“广告花费”这个数：先让 AI 加一个（key 用 spend，标“模拟”），再练这题；不想加就跳过
+  python3 connectors/csv_to_live.py --csv connectors/samples/练习-广告报表.csv --kpi spend=sum:花费 --practice
+  对答案：spend = 70.0
+
+练习 4（进阶）：广告 ROAS（key 是 roas；两列分别求和再相除，现成脚本不会，要让 AI 写一个小脚本，写入时同样标练习）
+  对答案：成交金额合计 173.55 ÷ 花费合计 70.0 = 2.48；不能把每行的 ROAS 平均
+
+上面命令里的 orders、gmv、spend、roas 要和你工作台 company.json 里顶栏数字的 key 一致；
+没有这个 key 的数字写进去也不会显示。练完不想留着：删掉 data/live.json，或直接正式导入真实表。

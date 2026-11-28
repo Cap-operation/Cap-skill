@@ -154,8 +154,12 @@ def build(cfg, parts, used, out, update):
         if (STARTER / name).is_dir():
             if update and name == 'connectors' and (out / name).exists():
                 for f in (STARTER / name).iterdir():
-                    if f.is_file() and not (out / name / f.name).exists():
+                    if (out / name / f.name).exists() or f.name in ('.DS_Store', '__pycache__'):
+                        continue
+                    if f.is_file():
                         shutil.copy2(f, out / name / f.name)
+                    elif f.is_dir():
+                        copy_tree(f, out / name / f.name)
                 continue
             copy_tree(STARTER / name, out / name)
     for f in STARTER.iterdir():
