@@ -110,8 +110,8 @@
     var s = WB.getState().kpis[key];
     el.querySelector('[data-v]').textContent = fmt(k, s.value);
     var src = el.querySelector('[data-src]');
-    src.textContent = s.source === 'live' ? '已接通' : '模拟';
-    src.className = 'kpi-src mono' + (s.source === 'live' ? ' live' : '');
+    src.textContent = s.source === 'live' ? '已接通' : s.source === 'practice' ? '练习' : '模拟';
+    src.className = 'kpi-src mono' + (s.source === 'live' ? ' live' : s.source === 'practice' ? ' practice' : '');
     if (!quiet) { el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); }
   }
 
@@ -119,8 +119,10 @@
     var modes = WB.getState().sourceMode;
     var keys = Object.keys(modes);
     var live = keys.filter(function (k) { return modes[k] === 'live'; }).length;
+    var practice = keys.filter(function (k) { return modes[k] === 'practice'; }).length;
     var b = $('#wb-badge');
-    if (!live) { b.className = 'badge sim'; b.textContent = '模拟数据'; }
+    if (practice) { b.className = 'badge practice'; b.textContent = '练习数据 · 不是真实经营数据'; }
+    else if (!live) { b.className = 'badge sim'; b.textContent = '模拟数据'; }
     else if (live < keys.length) { b.className = 'badge live'; b.textContent = '部分接通 ' + live + '/' + keys.length; }
     else { b.className = 'badge live'; b.textContent = '数据已接通'; }
   }

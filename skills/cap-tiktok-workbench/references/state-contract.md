@@ -95,6 +95,7 @@ Workbench.registerSource('<id>', function (wb) { return { start: fn, stop: fn };
 ```json
 {
   "updatedAt": "2026-11-10T09:00:00+08:00",
+  "practice": false,
   "kpis": { "gmv": 1234.5 },
   "roles": { "ads": { "status": "working", "progress": 0.4 } },
   "tasks": [ { "id": "L1", "title": "…", "roleId": "ads", "status": "working", "progress": 0.4, "result": null } ],
@@ -103,6 +104,7 @@ Workbench.registerSource('<id>', function (wb) { return { start: fn, stop: fn };
 ```
 
 - 真实后台的数据由单独的连接脚本整理成上面的格式写入 `data/live.json`（或本机接口返回），**页面和零件不改**。连接脚本的写法见[接数据](build-and-debug.md#接数据可选)。
+- `practice: true` 表示练习用的样例数据（连接脚本加 `--practice` 写入，样例在 `connectors/samples/`）：数字标“练习”，右上角显示“练习数据 · 不是真实经营数据”，不算已接通；不加 `--practice` 正式导入时，连接脚本先清掉整份练习数据。
 - 令牌、密码、Cookie 只放在连接脚本的本机配置里，绝不写进 `data/`、页面或零件。
 - 读取失败时页面保留上次数据并继续模拟，不显示假数字为“已接通”。
 

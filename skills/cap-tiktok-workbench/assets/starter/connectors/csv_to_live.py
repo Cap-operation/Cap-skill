@@ -8,6 +8,7 @@
   python3 connectors/csv_to_live.py --csv 订单导出.csv --kpi gmv=sum:Order Amount --watch 60
   python3 connectors/csv_to_live.py --csv 订单导出.csv --kpi orders=count --dry-run   # 只算给你看，不写文件
   python3 connectors/csv_to_live.py --csv 订单导出.csv --kpi orders=count --where 订单状态=已付款   # 只算符合条件的行
+  python3 connectors/csv_to_live.py --csv connectors/samples/练习-订单导出.csv --kpi orders=count --practice   # 没店铺先练：页面标“练习”
 
 --kpi 格式：<公司配置里的 kpi key>=count  或  <key>=sum:<列名>
 输出写到 data/live.json，并保留文件里已有的其他字段。页面需要用 启动工作台 脚本打开才能读取。
@@ -62,6 +63,9 @@ def run(a):
         print(f'共 {len(total)} 行，符合 {"、".join(a.where)} 的 {len(rows)} 行')
     out_path = ROOT / 'data' / 'live.json'
     data = json.loads(out_path.read_text(encoding='utf-8')) if out_path.exists() else {}
+    if data.get('practice') and not a.practice and not a.dry_run:
+        print('提醒：文件里原来是练习数据，正式导入前先全部清掉，免得练习数字被当成真的')
+        data = {}
     kpis = data.get('kpis', {})
     for spec in a.kpi:
         key, how = spec.split('=', 1)
@@ -79,13 +83,17 @@ def run(a):
         print(f'只算不写（{len(rows)} 行）：' + '，'.join(f'{k}={kpis[k]}' for k in (s.split("=", 1)[0] for s in a.kpi)))
         return
     data['kpis'] = kpis
+    if a.practice:
+        data['practice'] = True  # 页面标“练习”，不算已接通
+    else:
+        data.pop('practice', None)
     data['updatedAt'] = datetime.now(timezone.utc).astimezone().isoformat(timespec='seconds')
     data.setdefault('logs', []).append({'id': 'csv-' + data['updatedAt'], 'roleId': a.role, 'text': f'已从导出表读取 {len(rows)} 行', 'level': 'info'}) if a.role else None
     data['logs'] = data.get('logs', [])[-30:]
     tmp = out_path.with_suffix('.json.tmp')
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding='utf-8')
     tmp.replace(out_path)  # 先写临时文件再改名，页面不会读到半个文件
-    print(f'{data["updatedAt"]} 已写入 {out_path.name}：' + '，'.join(f'{k}={v}' for k, v in kpis.items()))
+    print(f'{data["updatedAt"]} 已写入 {out_path.name}{"（练习数据）" if a.practice else ""}：' + '，'.join(f'{k}={v}' for k, v in kpis.items()))
 
 
 def main():
@@ -97,6 +105,7 @@ def main():
     ap.add_argument('--watch', type=int, default=0, help='每隔多少秒重读一次（导出表会被覆盖更新时用）')
     ap.add_argument('--dry-run', action='store_true', help='只算出数字给你看，不写 data/live.json')
     ap.add_argument('--where', action='append', default=[], help='只算某列等于某值的行，如 订单状态=已付款；可写多个，同时满足')
+    ap.add_argument('--practice', action='store_true', help='写入的是练习用样例数据：页面标“练习”，不算已接通；之后正式导入会自动清掉')
     a = ap.parse_args()
     run(a)
     while a.watch and not a.dry_run:
