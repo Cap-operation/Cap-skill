@@ -211,12 +211,20 @@ button { font: inherit; color: inherit; }
   .drawer-b { grid-template-columns: 1fr; grid-template-rows: 55vh auto; overflow: auto; }
   .chips { max-width: 100%; }
   .wb-cmd { flex-wrap: wrap; }
+  /* 窄窗口整页会滚动：派活栏贴在窗口底部，老板不用往下翻也能派活 */
+  .wb-cmd { position: sticky; bottom: 8px; z-index: 30; background: var(--panel-solid); }
+  .chooser { position: fixed; left: 12px; right: 12px; bottom: 8px; z-index: 40; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
 }
 @media (max-width: 640px) {
   .wb { padding: 8px; }
   .wb-slogan, .wb-clock { display: none; }
   .split { grid-template-columns: 1fr; height: auto; }
   .split .panel { height: 260px; }
+  /* 手机宽度：输入框和“派活”同一行，快捷指令单独一行横向滑，派活栏不占太高 */
+  .wb-cmd { gap: 6px 8px; }
+  .wb-cmd-label { display: none; }
+  .wb-cmd input { flex: 1 1 0; min-width: 0; }
+  .wb-cmd .chips { order: 3; flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
@@ -251,3 +259,8 @@ body.fx-scan::after { content: ""; position: fixed; inset: 0; pointer-events: no
 .wb-road { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-bottom: 8px; font-size: 11.5px; color: var(--muted); }
 .wb-road b { color: var(--accent); }
 .wb-road i { font-style: normal; opacity: .45; }
+
+/* 岗位卡可以用键盘打开：有焦点时给一圈明显的框 */
+.role:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 很多任务同时完成时的合并提示 */
+.toast.more { border-style: dashed; }

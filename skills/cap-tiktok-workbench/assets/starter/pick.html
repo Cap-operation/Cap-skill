@@ -13,6 +13,7 @@
     .p-steps span { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--line-strong); font-size: 12.5px; color: var(--muted); }
     .p-steps span.done { color: var(--text); border-color: var(--accent); }
     .p-steps span.now { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+    .p-steps button { padding: 4px 12px; border-radius: 99px; border: 1px solid var(--accent); background: transparent; font: inherit; font-size: 12.5px; color: var(--text); cursor: pointer; }
     .p-card { margin-top: 10px; font-size: 12.5px; color: var(--muted); }
     .p-card b { color: var(--boss); margin-right: 8px; }
     .p-q { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; padding: 16px 18px 4px; }
@@ -23,6 +24,7 @@
     .p-tile.big { grid-column: 1 / -1; }
     .p-tile.picked { border-color: var(--boss); box-shadow: 0 0 24px color-mix(in srgb, var(--boss) 35%, transparent); }
     .p-view { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #000; }
+    .p-view::before { content: '画面加载中…'; position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 13px; }
     .p-view iframe { position: absolute; left: 0; top: 0; width: 1280px; height: 800px; border: 0; transform-origin: 0 0; pointer-events: none; }
     .p-bar { display: flex; align-items: center; gap: 8px; padding: 10px 12px; }
     .p-bar b { flex: 1; font-size: 16px; }
@@ -34,11 +36,32 @@
     .p-done { grid-column: 1 / -1; position: relative; z-index: 1; padding: 18px; border-radius: 14px; border: 1px dashed var(--boss); }
     .p-done p { margin: 8px 0; }
     .p-done code { color: var(--text); font-size: 14px; }
+    .p-done h2 { margin: 0 0 4px; font-size: 20px; color: var(--boss); }
+    .p-done .p-say { font-size: 16px; color: var(--text); }
+    .p-done .p-say b { color: var(--boss); }
+    .p-done .go { padding: 9px 18px; font-size: 14px; }
+    @media (max-width: 1100px), (max-height: 820px) { .p-top { position: relative; } }
+    /* 第 2 步“定公司”：两道多选题，点选块 */
+    .p-co { grid-column: 1 / -1; display: grid; gap: 22px; padding: 6px 0 10px; }
+    .p-co h2 { margin: 0 0 4px; font-size: 18px; }
+    .p-co h2 small { color: var(--muted); font-size: 13px; font-weight: 400; margin-left: 8px; }
+    .p-opts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .p-opt { min-width: 150px; padding: 10px 14px; border-radius: 12px; border: 2px solid var(--line-strong); background: var(--panel); color: var(--text); cursor: pointer; text-align: left; font: inherit; }
+    .p-opt small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+    .p-opt[aria-pressed="true"] { border-color: var(--boss); box-shadow: 0 0 16px color-mix(in srgb, var(--boss) 30%, transparent); }
+    .p-opt[aria-pressed="true"]::before { content: '✓ '; color: var(--boss); font-weight: 800; }
+    .p-opt[disabled] { opacity: .75; cursor: default; }
+    .p-opt:focus-visible { outline: 2px solid var(--boss); outline-offset: 2px; }
+    .p-co input[type=text] { width: min(100%, 420px); margin-top: 10px; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--text); font: inherit; }
+    .p-co .p-act { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .p-co .p-act .go { padding: 10px 22px; font-size: 15px; }
+    .p-co .p-act button.plain { padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); cursor: pointer; }
+    .p-warn { color: var(--bad, #ff6b6b); font-size: 13px; }
   </style>
 </head>
 <body>
   <header class="p-top">
-    <nav class="wb-road" aria-label="四步路线"><b>① 看样子 · 现在</b><i>→</i><span>② 定公司</span><i>→</i><span>③ 调到满意</span><i>→</i><span>④ 交付</span></nav>
+    <nav class="wb-road" id="p-road" aria-label="四步路线"><b>① 看样子 · 现在</b><i>→</i><span>② 定公司</span><i>→</i><span>③ 调到满意</span><i>→</i><span>④ 交付</span></nav>
     <div class="p-steps" id="p-steps"></div>
     <div class="p-card" id="p-card"></div>
   </header>
@@ -82,6 +105,32 @@
     var want = (q.get('steps') || 'palette').split(',');
     STEPS = STEPS.filter(function (s) { return want.indexOf(s.key) !== -1; });
     if (!STEPS.length) STEPS = ALL_STEPS.slice(0, 1);
+    // 第 3 步“调到满意”时也用这一页并排比较，地址总是带 steps（只换配色也写 steps=palette）；
+    // 从风格画廊过来的第 1 步不带 steps。路线条和完成提示按这个区分
+    var TUNING = q.has('steps');
+    // 第 1 步挑完配色，接着在网页里答第 2 步的两道题（卖到哪、要哪些岗位），老板回对话只说一句“选好了”
+    // 选项和 references/interview.md 的“两道题”“岗位模板”一致；改了那里要一起改
+    var REGIONS = [['sea', '东南亚', ['MY', 'TH', 'PH', 'VN', 'ID', 'SG']], ['west', '欧美', ['US', 'GB', 'DE', 'FR', 'CA', 'PL']],
+      ['me', '中东', ['AE', 'SA']], ['latam', '拉美', ['MX', 'BR']], ['jpkr', '日韩', ['JP', 'KR']], ['oc', '澳新', ['AU', 'NZ']]];
+    var COUNTRY = { MY: '马来西亚', TH: '泰国', PH: '菲律宾', VN: '越南', ID: '印尼', SG: '新加坡', US: '美国', CA: '加拿大', GB: '英国', DE: '德国', FR: '法国', PL: '波兰',
+      AE: '阿联酋', SA: '沙特', MX: '墨西哥', BR: '巴西', JP: '日本', KR: '韩国', AU: '澳大利亚', NZ: '新西兰' };
+    var ROLE_LIB = [['scout', '找品选品', '选品专家'], ['content', '做内容视频', '内容专家'], ['ads', '投广告', '投流专家'], ['kol', '找达人合作', '达人经理'],
+      ['service', '回客户和售后', '客服专家'], ['store', '上架和店铺', '店铺运营'], ['finance', '对账算利润', '财务管家'], ['supply', '发货和供应链', '供应链管家'], ['site', '独立站和落地页', '独立站专家']];
+    var tplRoles = (cfg.roles || []).filter(function (r) { return r.id !== 'chief'; });
+    var roleOpts = ROLE_LIB.map(function (x) {
+      var tr = tplRoles.filter(function (r) { return r.id === x[0]; })[0];
+      // 模板把这个岗位改了名（如亚马逊的“Listing 专家”）：按钮上用模板的名字，下面写它每天干的第一件事
+      if (tr && tr.name !== x[2]) return [x[0], tr.name, (tr.duties && tr.duties[0]) || tr.name, tr.name];
+      return [x[0], x[1], tr ? tr.name : x[2]];
+    }).concat(tplRoles.filter(function (r) { return !ROLE_LIB.some(function (x) { return x[0] === r.id; }); }).map(function (r) { return [r.id, r.name, r.name]; }));
+    var tplMarkets = (cfg.company && cfg.company.markets) || [];
+    var co = {
+      regions: REGIONS.filter(function (g) { return g[2].some(function (c) { return tplMarkets.indexOf(c) !== -1; }); }).map(function (g) { return g[0]; }),
+      roles: tplRoles.map(function (r) { return r.id; }),
+      extra: '', answered: false
+    };
+    if (!TUNING) STEPS.push({ key: 'company', name: '定公司', title: '② 定公司：卖到哪、要哪些 AI 岗位', hint: '按你现在的行业先勾好了，点一下就能加上或去掉' });
+    if (TUNING) document.getElementById('p-road').innerHTML = '<span>① 看样子 ✓</span><i>→</i><span>② 定公司 ✓</span><i>→</i><b>③ 调到满意 · 现在</b><i>→</i><span>④ 交付</span>';
     // 这个画面所在组推荐的配色排在前面（和 references/visual-discovery.md 的“气质 → 自动配置”表一致）
     var GROUP_PALETTES = { 'pixel-office': ['aurora', 'jade'], 'globe': ['aurora', 'jade'], 'neon-grid': ['neon'], 'neural-galaxy': ['neon'],
       'data-vortex': ['cyber', 'ice'], 'node-matrix': ['cyber', 'ice'], 'energy-flow': ['amber', 'ice'], 'pipeline': ['amber', 'ice'] };
@@ -113,35 +162,58 @@
       return '名字 ' + NAME + '｜主场景 ' + (SCENES[pick.main_scene] || pick.main_scene) + '｜配色 ' + labelOf('palette', pick.palette) + (pick.accent ? '（品牌色 ' + pick.accent + '）' : '') +
         '｜背景 ' + labelOf('fx', pick.fx) + '｜动感 ' + labelOf('motion', pick.motion) + '｜庆祝 ' + labelOf('celebrate', pick.celebrate) + '｜开场 ' + labelOf('opening', pick.opening);
     }
+    function coMarkets() {
+      var out = [];
+      co.regions.forEach(function (rid) {
+        var g = REGIONS.filter(function (x) { return x[0] === rid; })[0];
+        var mine = g[2].filter(function (c) { return tplMarkets.indexOf(c) !== -1; });
+        // 模板里有这个地区的国家就用模板的；没有就用这一组最常做的前 4 个，老板想加具体国家写在框里
+        (mine.length ? mine : g[2].slice(0, 4)).forEach(function (c) { if (out.indexOf(c) === -1) out.push(c); });
+      });
+      return out;
+    }
+    function coLine() {
+      var names = coMarkets().map(function (c) { return COUNTRY[c] || c; });
+      var roles = ['统筹助理'].concat(co.roles.map(function (id) { var o = roleOpts.filter(function (x) { return x[0] === id; })[0]; return o ? (o[3] || o[2]) : id; }));
+      return '市场 ' + (names.join('、') || '未选') + (co.extra ? '（老板补充：' + co.extra + '）' : '') + '｜AI 岗位 ' + roles.length + ' 个：' + roles.join('、');
+    }
     function header() {
       document.documentElement.setAttribute('data-palette', pick.palette);
+      // 做完的那几项可以点回去重挑；当前这项和没到的只是标签
       document.getElementById('p-steps').innerHTML = STEPS.map(function (s, i) {
-        return '<span class="' + (i < step ? 'done' : i === step ? 'now' : '') + '">' + (i + 1) + ' ' + s.name + (i < step ? ' ✓' : '') + '</span>';
+        if (i < step) return '<button type="button" data-step="' + i + '" title="回去重挑' + s.name + '">' + (i + 1) + ' ' + s.name + ' ✓</button>';
+        return '<span class="' + (i === step ? 'now' : '') + '">' + (i + 1) + ' ' + s.name + '</span>';
       }).join('') + '<span class="' + (step >= STEPS.length ? 'now' : '') + '">完成</span>';
-      document.getElementById('p-card').innerHTML = '<b>我的视觉卡</b>' + esc(cardLine());
+      document.getElementById('p-card').innerHTML = '<b>我的视觉卡</b>' + esc(cardLine()) +
+        (!TUNING && STEPS[step] && STEPS[step].key === 'company' || co.answered ? '<br><b>我的公司卡</b>' + esc(coLine()) : '');
     }
     function fit() {
       frames.forEach(function (f) { var w = f.parentNode.clientWidth; f.style.transform = 'scale(' + (w / 1280) + ')'; });
     }
     function clear() { if (timer) clearInterval(timer); timer = null; frames = []; grid.innerHTML = ''; }
 
+    var ROAD0 = document.getElementById('p-road').innerHTML;
     function render() {
       clear(); header(); window.scrollTo(0, 0);
       var nav = document.getElementById('p-nav');
       if (step >= STEPS.length) return finish();
+      document.getElementById('p-road').innerHTML = ROAD0;
+      document.getElementById('p-skip').style.display = '';
       nav.style.display = '';
+      document.getElementById('p-back').textContent = step > 0 ? '上一步' : '← 回去换首页画面';
       var s = STEPS[step];
       document.getElementById('p-title').textContent = s.title;
       document.getElementById('p-hint').textContent = s.hint;
+      if (s.key === 'company') return renderCompany();
       s.opts.forEach(function (o) {
         var over = {}; over[s.key] = o[0];
         var tile = document.createElement('section');
         tile.className = 'p-tile' + (same(pick[s.key], o[0]) ? ' picked' : '');
         var extra = s.key === 'opening' && o[0] !== 'none' ? '<button class="again">再播一次</button>' : '';
-        tile.innerHTML = '<div class="p-view"><iframe loading="lazy" title="' + o[1] + '"></iframe></div>' +
+        tile.innerHTML = '<div class="p-view"><iframe title="' + o[1] + '"></iframe></div>' +
           '<div class="p-bar"><b>' + o[1] + (s.key === 'palette' && REC.indexOf(o[0]) !== -1 ? ' · 推荐' : '') + '</b>' + extra + '<button class="zoom">放大看</button><button class="pick">选这个</button></div>';
         grid.appendChild(tile);
-        var f = tile.querySelector('iframe'); f.src = src(over); f._kind = o[0]; frames.push(f);
+        var f = tile.querySelector('iframe'); f._src = src(over); f._kind = o[0]; frames.push(f);
         tile.querySelector('.zoom').addEventListener('click', function (e) {
           tile.classList.toggle('big'); e.target.textContent = tile.classList.contains('big') ? '缩小' : '放大看'; fit();
         });
@@ -154,6 +226,7 @@
         });
       });
       fit();
+      loadFrames();
       if (s.key === 'celebrate') {
         timer = setInterval(function () {
           frames.forEach(function (f) { if (f.contentWindow) f.contentWindow.postMessage({ wb: 'celebrate', kind: f._kind }, '*'); });
@@ -161,16 +234,85 @@
       }
     }
 
+    // 6 个预览一起加载会卡几秒全黑：两个两个排队加载
+    function loadFrames() {
+      var list = frames.slice(), running = 0, gen = frames;
+      function next() {
+        if (frames !== gen) return;
+        while (running < 2 && list.length) {
+          var f = list.shift(); running++;
+          f.addEventListener('load', function () { running--; next(); }, { once: true });
+          f.src = f._src;
+        }
+      }
+      next();
+    }
+
+    function renderCompany() {
+      document.getElementById('p-road').innerHTML = '<span>① 看样子 ✓</span><i>→</i><b>② 定公司 · 现在</b><i>→</i><span>③ 调到满意</span><i>→</i><span>④ 交付</span>';
+      document.getElementById('p-skip').style.display = 'none';
+      var box = document.createElement('div'); box.className = 'p-co';
+      box.innerHTML =
+        '<section><h2>主要卖到哪些地方？<small>可多选</small></h2><div class="p-opts" id="co-regions"></div>' +
+        '<input type="text" id="co-extra" maxlength="60" placeholder="有具体国家可以写在这里（可不填），比如：只做美国和英国" /></section>' +
+        '<section><h2>想要哪几个 AI 岗位？<small>可多选 · 选中的会变成办公室里的小人</small></h2><div class="p-opts" id="co-roles"></div></section>' +
+        '<div class="p-act"><button class="go" id="co-done">选好了，下一步</button><button class="plain" id="co-later">先跳过，到对话里再说</button><span class="p-warn" id="co-warn"></span></div>';
+      grid.appendChild(box);
+      function chip(host, id, label, sub, on, locked) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'p-opt'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.innerHTML = esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '');
+        if (locked) b.disabled = true;
+        b.dataset.id = id; host.appendChild(b); return b;
+      }
+      var rg = box.querySelector('#co-regions');
+      REGIONS.forEach(function (g) {
+        var mine = g[2].filter(function (c) { return tplMarkets.indexOf(c) !== -1; });
+        chip(rg, g[0], g[1], (mine.length ? mine : g[2].slice(0, 4)).map(function (c) { return COUNTRY[c] || c; }).join('、'), co.regions.indexOf(g[0]) !== -1);
+      });
+      var ro = box.querySelector('#co-roles');
+      chip(ro, 'chief', '统筹助理', '一定有：拆解你的话、汇总日报', true, true);
+      roleOpts.forEach(function (o) { chip(ro, o[0], o[1], o[2], co.roles.indexOf(o[0]) !== -1); });
+      function toggle(list, host) {
+        host.addEventListener('click', function (e) {
+          var b = e.target.closest('.p-opt'); if (!b || b.disabled) return;
+          var id = b.dataset.id, i = list.indexOf(id);
+          if (i === -1) list.push(id); else list.splice(i, 1);
+          b.setAttribute('aria-pressed', i === -1 ? 'true' : 'false');
+          box.querySelector('#co-warn').textContent = ''; header();
+        });
+      }
+      toggle(co.regions, rg); toggle(co.roles, ro);
+      var ex = box.querySelector('#co-extra'); ex.value = co.extra;
+      ex.addEventListener('input', function () { co.extra = ex.value.trim(); header(); });
+      box.querySelector('#co-done').addEventListener('click', function () {
+        if (!co.regions.length && !co.extra) { box.querySelector('#co-warn').textContent = '先点一个地方，或在框里写国家'; return; }
+        if (!co.roles.length) { box.querySelector('#co-warn').textContent = '除了统筹助理，至少再选一个岗位'; return; }
+        co.answered = true; step++; render();
+      });
+      box.querySelector('#co-later').addEventListener('click', function () { co.answered = false; step++; render(); });
+    }
+
     function finish() {
       document.getElementById('p-nav').style.display = 'none';
-      document.getElementById('p-title').textContent = '视觉挑好了';
+      var both = !TUNING && co.answered;
+      document.getElementById('p-title').textContent = both ? '都选好了' : '视觉挑好了';
       document.getElementById('p-hint').textContent = '下面是你选的样子，随时还能换';
-      var line = '我的视觉卡：' + cardLine();
-      window.WB_PICK = { theme: JSON.parse(JSON.stringify(pick)), line: line, done: true };
+      var line = '我的视觉卡：' + cardLine() + (both ? '\n我的公司卡：' + coLine() : '');
+      window.WB_PICK = { theme: JSON.parse(JSON.stringify(pick)), line: line, done: true,
+        company: both ? { markets: coMarkets(), regions: co.regions.slice(), roles: ['chief'].concat(co.roles), extra: co.extra } : null };
       try { localStorage.setItem('wb-visual-card', JSON.stringify(window.WB_PICK)); } catch (e) {}
+      if (!TUNING) document.getElementById('p-road').innerHTML = both
+        ? '<span>① 看样子 ✓</span><i>→</i><span>② 定公司 ✓</span><i>→</i><b>③ 调到满意 · 生成后开始</b><i>→</i><span>④ 交付</span>'
+        : '<span>① 看样子 ✓</span><i>→</i><b>② 定公司 · 下一步</b><i>→</i><span>③ 调到满意</span><i>→</i><span>④ 交付</span>';
       var box = document.createElement('div'); box.className = 'p-done';
-      box.innerHTML = '<p><code></code></p><p>回到对话，跟 Claude 说一声“选好了”就行。Claude 看不到这个页面时，点下面按钮复制这一行发过去。</p>' +
-        '<p><button class="go" id="p-copy">复制这一行</button> <button class="go" id="p-redo">重新挑</button></p>';
+      // 网页没法自己通知 Claude：这里把“下一步要做什么”说成一个动作，并给一键复制
+      box.innerHTML = (TUNING
+        ? '<h2>挑好了 ✓</h2><p class="p-say">回到对话框，发一句 <b>选好了</b>。Claude 会把这些改到你的正式工作台上，再给你看。</p>'
+        : both
+          ? '<h2>第 1、2 步都选好了 ✓</h2><p class="p-say">下一步：回到对话框，发一句 <b>选好了</b>。Claude 会直接生成你的正式工作台，打开给你看。</p>'
+          : '<h2>第 1 步完成 ✓</h2><p class="p-say">下一步：回到对话框，发一句 <b>选好了</b>。Claude 会接着问你卖到哪里、要哪几个 AI 岗位，然后生成正式工作台。</p>') +
+        '<p><button class="go" id="p-copy">复制“选好了”和' + (both ? '两张卡' : '视觉卡') + '</button> <button class="go" id="p-redo">重新挑</button></p>' +
+        '<p><code style="white-space:pre-wrap"></code></p><p style="color:var(--muted)">Claude 看不到这个页面时，点上面的复制按钮，粘贴到对话框发过去。</p>';
       box.querySelector('code').textContent = line;
       grid.appendChild(box);
       var tile = document.createElement('section'); tile.className = 'p-tile big picked';
@@ -178,12 +320,37 @@
       grid.appendChild(tile);
       var f = tile.querySelector('iframe'); f.src = src({ opening: pick.opening }); frames.push(f); fit();
       box.querySelector('#p-copy').addEventListener('click', function (e) {
-        try { navigator.clipboard.writeText(line).then(function () { e.target.textContent = '已复制'; }); } catch (err) { e.target.textContent = '复制不了，请手动选中上面那行'; }
+        var btn = e.target, msg = '选好了。' + line;
+        // 有的内置浏览器不给剪贴板接口：退回老办法复制，再不行就把那一行选中让老板自己复制
+        var fail = function () {
+          var ta = document.createElement('textarea'), ok = false;
+          ta.value = msg; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(ta); ta.select();
+          try { ok = document.execCommand('copy'); } catch (err2) { ok = false; }
+          ta.remove();
+          if (ok) { btn.textContent = '已复制，去对话框粘贴发送'; return; }
+          btn.textContent = '复制不了，请手动选中下面那行';
+          var r = document.createRange(); r.selectNodeContents(box.querySelector('code'));
+          var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+        };
+        try {
+          if (!navigator.clipboard) return fail();
+          navigator.clipboard.writeText(msg).then(function () { btn.textContent = '已复制，去对话框粘贴发送'; }, fail);
+        } catch (err) { fail(); }
       });
       box.querySelector('#p-redo').addEventListener('click', function () { step = 0; render(); });
     }
 
-    document.getElementById('p-back').addEventListener('click', function () { if (step > 0) { step--; render(); } });
+    document.getElementById('p-back').addEventListener('click', function () {
+      if (step > 0) { step--; render(); return; }
+      // 第一项再往回就是风格画廊：从画廊来的直接返回（保留刚才的选择），否则打开画廊
+      if (document.referrer && /\/gallery\.html/.test(document.referrer) && history.length > 1) history.back();
+      else location.href = 'gallery.html';
+    });
+    document.getElementById('p-steps').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-step]');
+      if (b) { step = Number(b.getAttribute('data-step')); render(); }
+    });
     document.getElementById('p-skip').addEventListener('click', function () { step++; render(); });
     window.addEventListener('resize', fit);
     render();

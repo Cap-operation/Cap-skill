@@ -7,6 +7,14 @@
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); };
   var STATUS = { idle: '待命', moving: '前往工位', working: '干活中', reporting: '汇报中' };
   var TASK = { queued: '排队', working: '进行中', done: '已完成' };
+  // 执行插座对接的模块，在老板屏幕上用中文名（不显示模块的英文 id）
+  var MASTER = {
+    'cap-skill': '船长总入口', 'cap-tiktok-selection': '选品大师', 'cap-tiktok-breakdown': '拆解大师', 'cap-tiktok-marketing': '营销大师',
+    'cap-tiktok-ads': '投流大师', 'cap-tiktok-service': '客服大师', 'cap-tiktok-shop': '店铺经营主线', 'cap-tiktok-listing': '上架大师',
+    'cap-tiktok-site': '建站大师', 'cap-tiktok-social': '社媒大师', 'cap-tiktok-traffic': '流量大师', 'cap-tiktok-roles': '岗位大师',
+    'cap-tiktok-workbench': '工作台大师'
+  };
+  function masterName(skill) { return MASTER[skill] || (skill ? '对应的船长大师' : ''); }
 
   function hhmm(t) { var d = new Date(t); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
 
@@ -60,7 +68,11 @@
     }, 400);
 
     var sim = WB.source('sim');
-    if (FX && theme.opening && theme.opening !== 'none') { WB.setPaused(true); FX.opening(theme.opening, c, function () { WB.setPaused(false); }); }
+    // 开场：同一个浏览器标签里只放一次。调画面时每次刷新不再重放；关掉标签重新打开会再放
+    // 看图挑选页的预览（?preview）照常放，方便比较开场
+    var isPreview = /[?&]preview=/.test(location.search), playedKey = 'wb-opening-played', played = false;
+    if (!isPreview) { try { played = sessionStorage.getItem(playedKey) === '1'; sessionStorage.setItem(playedKey, '1'); } catch (e) { played = false; } }
+    if (FX && theme.opening && theme.opening !== 'none' && !played) { WB.setPaused(true); FX.opening(theme.opening, c, function () { WB.setPaused(false); }); }
     if (sim) sim(WB).start();
     if (c.live && c.live.enabled && WB.source('live-json')) WB.source('live-json')(WB).start();
   }
@@ -133,13 +145,17 @@
 
   function renderRoster(c) {
     $('#wb-roster').innerHTML = c.roles.map(function (r, i) {
-      return '<div class="role" data-id="' + esc(r.id) + '" style="--rc:' + WB.roleColor(r.id) + '">' + avatar(r, i) +
+      return '<div class="role" role="button" tabindex="0" aria-label="打开' + esc(r.name) + '" data-id="' + esc(r.id) + '" style="--rc:' + WB.roleColor(r.id) + '">' + avatar(r, i) +
         '<div style="min-width:0"><div class="role-name">' + esc(r.name) + '<span data-st></span></div>' +
         '<div class="role-task" data-task></div><div class="bar"><i data-bar style="width:0"></i></div></div></div>';
     }).join('');
     $('#wb-roster').addEventListener('click', function (e) {
       var el = e.target.closest('.role');
       if (el) WB.open(el.getAttribute('data-id'));
+    });
+    $('#wb-roster').addEventListener('keydown', function (e) {
+      var el = e.target.closest('.role');
+      if (el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); WB.open(el.getAttribute('data-id')); }
     });
     updateRoster(c);
   }
@@ -167,7 +183,7 @@
     $('#wb-tasks').innerHTML = list.map(function (t) {
       var r = WB.roleById(t.roleId) || { name: '?' };
       return '<div class="task" data-origin="' + t.origin + '" style="--rc:' + WB.roleColor(t.roleId) + '">' +
-        '<div class="task-top"><b>' + (t.origin === 'boss' ? '老板派' : esc(r.name)) + '</b><span>' + esc(r.name) + ' · ' + (t.waiting && t.status === 'queued' ? '等待真实执行' : (TASK[t.status] || t.status)) +
+        '<div class="task-top"><b>' + (t.origin === 'boss' ? '老板派' : esc(r.name)) + '</b><span>' + esc(r.name) + ' · ' + (t.waiting && t.status === 'queued' ? '已交给' + esc(masterName(r.executor && r.executor.skill) || '真实执行') + '，等结果' : (TASK[t.status] || t.status)) +
         ' <span class="tag ' + (t.source === 'live' ? 'live">已接通' : 'sim">模拟') + '</span></span></div>' +
         '<div class="task-title">' + esc(t.title) + '</div>' +
         (t.status !== 'done' ? '<div class="bar"><i style="width:' + Math.round(t.progress * 100) + '%"></i></div>' : '') +
@@ -254,8 +270,8 @@
           '<h4>交付成果</h4><ul>' + (r.outputs || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
           '<h4>数据插座</h4><div class="socket">现在：<b>' + (src ? '已接通' : '模拟数据') + '</b><br>' +
           (r.socket ? '以后接：' + esc(r.socket) : '以后可接真实后台；先把画面调满意再接') + '</div>' +
-          '<h4>执行插座</h4><div class="socket">现在：<b>' + (WB.isConnected(r) ? '已接通 · 老板派的活交给 ' + esc((r.executor && r.executor.skill) || '真实执行') : '模拟干活') + '</b><br>' +
-          (r.executor && r.executor.skill ? '以后由 <b>' + esc(r.executor.skill) + '</b> 真的去做' : (r.executor && r.executor.note ? esc(r.executor.note) : '以后可交给对应的船长大师真的去做')) + '</div>' +
+          '<h4>执行插座</h4><div class="socket">现在：<b>' + (WB.isConnected(r) ? '已接通 · 老板派的活交给' + esc(masterName(r.executor && r.executor.skill) || '真实执行') : '模拟干活') + '</b><br>' +
+          (WB.isConnected(r) ? '你派的活先进任务箱，处理完结果回到这里' : r.executor && r.executor.skill ? '以后由 <b>' + esc(masterName(r.executor.skill)) + '</b> 真的去做' : (r.executor && r.executor.note ? esc(r.executor.note) : '以后可交给对应的船长大师真的去做')) + '</div>' +
           '<h4>最近任务</h4><div id="wb-role-tasks"></div>' +
         '</div></div>';
       drawer.querySelector('.drawer-x').addEventListener('click', close);
@@ -287,7 +303,18 @@
     });
   }
 
+  // 同一时间最多 3 条完成提示；再来的合并成一条“又完成了 N 个”，不叠成一堆
+  var moreToast = null, moreCount = 0;
   function toast(t) {
+    var host = $('#wb-toasts');
+    if (host.querySelectorAll('.toast:not(.more)').length >= 3) {
+      moreCount++;
+      if (!moreToast || !moreToast.isConnected) { moreToast = document.createElement('div'); moreToast.className = 'toast more'; host.appendChild(moreToast); }
+      moreToast.innerHTML = '<b>又完成了 ' + moreCount + ' 个老板的任务</b><div>结果都在任务流里</div>';
+      clearTimeout(moreToast._t);
+      moreToast._t = setTimeout(function () { if (moreToast) moreToast.remove(); moreToast = null; moreCount = 0; }, 5200);
+      return;
+    }
     var r = WB.roleById(t.roleId);
     var el = document.createElement('div');
     el.className = 'toast';

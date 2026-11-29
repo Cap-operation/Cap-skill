@@ -272,8 +272,12 @@ def main():
     index = build(cfg, parts, used, Path(a.out).expanduser().resolve(), a.update)
     print(f'已生成：{index}')
     if a.gallery:
-        print(f'风格画廊：{index.parent / "gallery.html"}（先挑主场景，再点“下一步：挑配色”打开 pick.html；视觉卡定了，问完市场和岗位就生成正式工作台）')
-    print('双击 index.html 就能打开（模拟数据）；接真实接口时再用 启动工作台 脚本。')
+        print(f'风格画廊：{index.parent / "gallery.html"}（点“就用这个”会自动去 pick.html 挑配色；挑完老板回对话说“选好了”，问完市场和岗位就生成正式工作台）')
+    live_on = bool((cfg.get('live') or {}).get('enabled')) or any((r.get('executor') or {}).get('connected') for r in cfg.get('roles', []))
+    if live_on:
+        print('已打开数据插座或执行插座：要用 启动工作台 脚本打开（Mac 双击 启动工作台.command，Windows 双击 启动工作台.bat），双击 index.html 读不到数据。')
+    else:
+        print('双击 index.html 就能打开（模拟数据）；接真实接口时再用 启动工作台 脚本。')
 
 
 if __name__ == '__main__':

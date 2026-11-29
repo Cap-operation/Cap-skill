@@ -60,8 +60,17 @@
       var task = st.taskId ? state.tasks.find(function (t) { return t.id === st.taskId; }) : null;
       if (st.taskId && !task) { wb.setRole(role.id, { status: 'idle', taskId: null, progress: 0 }); return; }
 
+      // 老板派的活插队：岗位手上是自己找的日常活时，先放回队里，马上去做老板的
+      var bossQueued = state.tasks.filter(function (t) { return t.roleId === role.id && t.status === 'queued' && t.origin === 'boss'; }).pop();
+      if (task && task.origin !== 'boss' && bossQueued && st.status !== 'reporting') {
+        wb.updateTask(task.id, { status: 'queued', progress: 0, stage: 0 });
+        wb.log(role.id, '先放下手里的「' + task.title + '」，处理老板的任务', 'info');
+        startTask(role, bossQueued);
+        return;
+      }
+
       if (!task) {
-        var queued = state.tasks.filter(function (t) { return t.roleId === role.id && t.status === 'queued'; }).pop();
+        var queued = bossQueued || state.tasks.filter(function (t) { return t.roleId === role.id && t.status === 'queued'; }).pop();
         if (queued) { startTask(role, queued); return; }
         var autoGap = (sim.autoGap || 14000) / speed;
         if (sim.autoTasks !== false && now - st.lastActive > autoGap * rand(0.6, 1.6)) {
@@ -77,7 +86,7 @@
         return;
       }
       if (st.status === 'working') {
-        var dur = (task.origin === 'boss' ? rand(9000, 16000) : rand(12000, 26000)) / speed;
+        var dur = (task.origin === 'boss' ? rand(6000, 10000) : rand(12000, 26000)) / speed;
         var inc = 500 / dur;
         var p = Math.min(1, task.progress + inc * rand(0.5, 1.5));
         var flow = task.flowId && company.flows.find(function (f) { return f.id === task.flowId; });

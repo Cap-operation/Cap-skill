@@ -48,6 +48,11 @@
       selectedRole: null,
       sourceMode: {}
     };
+    // 没有财务岗位时，“赚了多少钱”“卖了多少”这类话交给统筹助理汇总，不弹“交给谁”（只改运行时，不改配置文件）
+    var chiefRole = company.roles.find(function (r) { return r.id === 'chief'; });
+    if (chiefRole && !company.roles.some(function (r) { return r.id === 'finance'; })) {
+      chiefRole.keywords = (chiefRole.keywords || []).concat(['赚了', '赚钱', '多少钱', '利润', '营收', '收入', '销售额', '卖了多少', '流水']);
+    }
     company.kpis.forEach(function (k) {
       var sim = k.sim || {};
       state.kpis[k.key] = { value: sim.start != null ? sim.start : 0, delta: 0, source: 'sim' };
@@ -129,6 +134,8 @@
           if (piece.length >= 2 && q.indexOf(piece) !== -1) score += piece.length;
         });
       });
+      // 统筹助理的词（安排、计划、汇总）太泛：和专业岗位打平时让给专业岗位，只命中它时才派给它
+      if (r.id === 'chief') score = score / 2;
       if (score > bestScore) { bestScore = score; best = r; }
     });
     return best;

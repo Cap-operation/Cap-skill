@@ -64,14 +64,14 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 
 
 def free_port(start):
-    for port in range(start, start + 40):
+    for port in range(start, max(start + 1, 8801)):
         with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
             try:
                 s.bind(('127.0.0.1', port))
                 return port
             except OSError:
                 continue
-    sys.exit('8761–8800 端口都被占用了，请关掉其他工作台窗口后再试。')
+    sys.exit('8766–8800 端口都被占用了，请关掉其他工作台窗口后再试。')
 
 
 def check():
@@ -91,7 +91,7 @@ def check():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--port', type=int, default=8761)
+    ap.add_argument('--port', type=int, default=8766)
     ap.add_argument('--no-open', action='store_true')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()

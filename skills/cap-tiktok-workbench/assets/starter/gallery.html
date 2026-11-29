@@ -36,6 +36,17 @@
     .g-group span { color: var(--muted); font-size: 13px; }
     .g-cmd { position: relative; z-index: 1; display: flex; gap: 8px; padding: 10px 18px 0; }
     .g-cmd input { flex: 1; background: var(--panel); border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 12px; color: var(--text); font: inherit; }
+    /* 点“就用这个”后在底部亮出下一步，几秒后自动去挑配色；老板也可以点“留在这里” */
+    .g-next { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 60; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px;
+      width: min(calc(100% - 32px), 760px); padding: 12px 16px; border-radius: 14px; border: 1px solid var(--boss); background: var(--panel-solid);
+      box-shadow: 0 10px 40px rgba(0,0,0,.5), 0 0 26px color-mix(in srgb, var(--boss) 30%, transparent); font-size: 14px; }
+    .g-next[hidden] { display: none; }
+    .g-next b { color: var(--boss); }
+    .g-next .go { text-decoration: none; padding: 8px 18px; border-radius: 10px; font-size: 14px; }
+    .g-next button { padding: 7px 12px; border-radius: 9px; border: 1px solid var(--line-strong); background: transparent; color: var(--muted); cursor: pointer; font-size: 12.5px; }
+    .g-h button:focus-visible, .g-next a:focus-visible, .g-next button:focus-visible { outline: 2px solid var(--boss); outline-offset: 2px; }
+    /* 窗口不高或不宽时（如编辑器里的内置浏览器），控制台不再吸顶，免得挡住一半画面 */
+    @media (max-width: 1100px), (max-height: 820px) { .g-top { position: relative; } }
   </style>
 </head>
 <body>
@@ -43,11 +54,16 @@
     <nav class="wb-road" aria-label="四步路线"><b>① 看样子 · 现在</b><i>→</i><span>② 定公司</span><i>→</i><span>③ 调到满意</span><i>→</i><span>④ 交付</span></nav>
     <div class="g-row1">
       <h1 id="g-title">风格画廊</h1>
-      <p>画面按第一眼的感觉分组，都在用你自己的岗位实时跑（模拟数据）。上面每一行点一下就能看到效果；看中了点“就用这个”。</p>
+      <p>画面按第一眼的感觉分组，都在用你自己的岗位实时跑（模拟数据）。上面每一行点一下就能看到效果；看中了点画面右上角的“就用这个”，会自动带你去挑配色。</p>
     </div>
     <div class="g-console" id="g-console"></div>
     <div class="g-card" id="g-card"></div>
   </header>
+  <div class="g-next" id="g-next" hidden role="status" aria-live="polite">
+    <span id="g-next-text"></span>
+    <a class="go" id="g-next-go" href="pick.html">下一步：挑配色 →</a>
+    <button id="g-next-stay">留在这里再看看</button>
+  </div>
   <div class="g-cmd"><input id="g-input" placeholder="试着派个活，看看每个画面怎么反应：比如 找 5 个爆品" /><button class="go" id="g-go">派活</button></div>
   <main class="g-grid" id="g-grid"></main>
 
@@ -155,13 +171,52 @@
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function card() {
       var pick = function (k) { var d = DIMS.find(function (x) { return x.key === k; }); return [].concat(th[k]).map(function (v) { var o = d.opts.find(function (x) { return x[0] === v; }); return o ? o[1] : v; }).join('+') || '干净'; };
-      document.getElementById('g-card').innerHTML = '<b>我的视觉卡</b><span>名字：' + esc((cfg.company && cfg.company.name) || '我的 OPC 公司') + '</span><span>主场景：' + (names[th.main_scene] || '还没选') + '</span><span>配色：' + pick('palette') +
+      document.getElementById('g-card').innerHTML = '<b>我的视觉卡</b><span>名字：' + esc((cfg.company && cfg.company.name) || '我的 OPC 公司') + '</span><span>主场景：' + (th._picked ? (names[th.main_scene] || th.main_scene) : '还没选') + '</span><span>配色：' + pick('palette') +
         (th.accent ? '</span><span>品牌色：' + th.accent : '') + '</span><span>背景：' + pick('fx') + '</span><span>动感：' + pick('motion') + '</span><span>庆祝：' + pick('celebrate') + '</span><span>开场：' + pick('opening') +
-        '</span>' + (th._picked ? '<a class="go" style="text-decoration:none;padding:6px 14px;border-radius:9px" href="pick.html?' + new URLSearchParams({ scene: th.main_scene, palette: th.palette, fx: th.fx.join(','), motion: th.motion, celebrate: th.celebrate, opening: th.opening, accent: th.accent || '' }).toString() + '">下一步：挑配色 →</a>' : '<span style="color:var(--muted)">→ 先在下面挑一个主场景，点“就用这个”</span>');
+        '</span>' + (th._picked ? '<a class="go" style="text-decoration:none;padding:6px 14px;border-radius:9px" href="' + esc(pickUrl()) + '">下一步：挑配色 →</a>' : '<span style="color:var(--muted)">→ 先在下面挑一个主场景，点“就用这个”</span>');
+      var nextGo = document.getElementById('g-next-go');
+      if (nextGo) nextGo.href = pickUrl();
+    }
+    function pickUrl() {
+      return 'pick.html?' + new URLSearchParams({ scene: th.main_scene, palette: th.palette, fx: th.fx.join(','), motion: th.motion, celebrate: th.celebrate, opening: th.opening, accent: th.accent || '' }).toString();
     }
 
+    // 选中后底部亮出下一步，倒数几秒自动去挑配色；老板点“留在这里”就停下，可以接着比
+    var nextTimer = null;
+    function stopCountdown() { if (nextTimer) clearInterval(nextTimer); nextTimer = null; }
+    function showNext(name) {
+      stopCountdown();
+      var bar = document.getElementById('g-next'), text = document.getElementById('g-next-text'), stay = document.getElementById('g-next-stay');
+      var left = 4;
+      bar.hidden = false; stay.hidden = false;
+      var draw = function () { text.innerHTML = '已选 <b>' + esc(name) + '</b>，' + left + ' 秒后自动去挑配色'; };
+      draw();
+      nextTimer = setInterval(function () {
+        left--;
+        if (left <= 0) { stopCountdown(); location.href = pickUrl(); return; }
+        draw();
+      }, 1000);
+    }
+    document.getElementById('g-next-stay').addEventListener('click', function (e) {
+      stopCountdown();
+      document.getElementById('g-next-text').innerHTML = '已选 <b>' + esc(names[th.main_scene] || th.main_scene) + '</b>。想换就点别的画面，看好了点右边';
+      e.target.hidden = true;
+    });
+
+    // 省电：只有滚到屏幕里的画面才跑，滚出去就停掉（8 个画面同时跑，旧笔记本会卡）
+    var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var x = insts.find(function (y) { return y.tile === e.target; });
+        if (!x) return;
+        if (e.isIntersecting && !x.inst) mountInst(x);
+        else if (!e.isIntersecting && x.inst) unmountInst(x);
+      });
+    }, { rootMargin: '200px 0px' }) : null;
+    function mountInst(x) { x.inst = WB.part(x.id).mount(x.host, WB, { mode: 'main' }) || {}; }
+    function unmountInst(x) { if (x.inst && x.inst.destroy) x.inst.destroy(); x.inst = null; x.host.innerHTML = ''; }
+
     function mountAll() {
-      insts.forEach(function (x) { if (x.inst && x.inst.destroy) x.inst.destroy(); });
+      insts.forEach(function (x) { if (x.inst && x.inst.destroy) x.inst.destroy(); if (io) io.unobserve(x.tile); });
       insts = []; grid.innerHTML = '';
       var ids = WB.partIds();
       GROUPS.forEach(function (g) {
@@ -181,11 +236,13 @@
         var tile = document.createElement('section');
         tile.className = 'g-tile' + (th.main_scene === id && th._picked ? ' picked' : '');
         tile.title = id;
-        tile.innerHTML = '<div class="g-h"><b>' + s[0] + '</b><span>' + s[2] + '</span><button>就用这个</button></div><div class="g-stage"><div class="stage-host"></div></div>';
+        var isPicked = th.main_scene === id && th._picked;
+        tile.innerHTML = '<div class="g-h"><b>' + s[0] + '</b><span>' + s[2] + '</span><button>' + (isPicked ? '✓ 已选' : '就用这个') + '</button></div><div class="g-stage"><div class="stage-host"></div></div>';
         grid.appendChild(tile);
         tile.querySelector('button').addEventListener('click', function () {
-          document.querySelectorAll('.g-tile').forEach(function (t) { t.classList.remove('picked'); });
+          document.querySelectorAll('.g-tile').forEach(function (t) { t.classList.remove('picked'); t.querySelector('.g-h button').textContent = '就用这个'; });
           tile.classList.add('picked'); th.main_scene = id; th._picked = true;
+          tile.querySelector('.g-h button').textContent = '✓ 已选';
           var look = GROUP_LOOK[s[1]];
           if (look) {
             ['fx', 'motion', 'celebrate'].forEach(function (k) { if (!touched[k]) th[k] = k === 'fx' ? look.fx.slice() : look[k]; });
@@ -193,9 +250,12 @@
             consoleUI(); applyAll(false);
           } else card();
           if (FX) FX.celebrate(th.celebrate);
+          showNext(s[0]);
         });
         var host = tile.querySelector('.stage-host');
-        insts.push({ id: id, inst: WB.part(id).mount(host, WB, { mode: 'main' }) || {} });
+        var x = { id: id, tile: tile, host: host, inst: null };
+        insts.push(x);
+        if (io) io.observe(tile); else mountInst(x);
     }
 
     function send() {
@@ -207,7 +267,7 @@
     }
     document.getElementById('g-go').addEventListener('click', send);
     document.getElementById('g-input').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) send(); });
-    window.addEventListener('resize', function () { insts.forEach(function (x) { if (x.inst.resize) x.inst.resize(); }); });
+    window.addEventListener('resize', function () { insts.forEach(function (x) { if (x.inst && x.inst.resize) x.inst.resize(); }); });
     WB.on('task', function (t) { if (t.status === 'done' && t.origin === 'boss' && FX) FX.celebrate(th.celebrate); });
 
     consoleUI();

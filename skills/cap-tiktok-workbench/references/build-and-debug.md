@@ -6,7 +6,7 @@
 
 1. 复制第 1 步用的行业模板（`<本技能文件夹>/assets/templates/<行业>.json`）成临时文件夹里的 `company.json`（生成器要求工作台文件夹是空的，不要先放进去），写入：
    - 视觉卡：`company.name`、`mark` 用名字上墙时的值，`theme` 用看图挑选页读到的 `window.WB_PICK.theme`（读不到就按老板发回的视觉卡那一行填）；
-   - 市场和岗位：按[定公司](interview.md)的两道题；
+   - 市场和岗位：老板在看图挑选页答过的，用 `window.WB_PICK.company`（`markets`、`roles`、`extra`）；没答的按[定公司](interview.md)的两道题；
    - 快捷指令、顶栏数字、口号、岗位画面：按[自动配好，不问](interview.md#自动配好不问)。
 2. 放在哪里：默认桌面上的“<公司名>-OPC工作台”文件夹，生成后告诉老板一声。那个文件夹已经有别的东西（不是这个工作台本身）时，才问一次放哪里。
 3. 卡片里有零件库做不到的画面，先按 [GitHub 侦察](github-scout.md)找零件，老板点头装好再生成。
