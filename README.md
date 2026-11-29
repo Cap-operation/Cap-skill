@@ -12,7 +12,7 @@
 npx skills add Cap-operation/Cap-skill
 ```
 
-按提示选择你使用的 AI 客户端，并**选中全部 24 个技能**（模块之间互相引用，需装在同一目录）。
+按提示选择你使用的 AI 客户端，并**选中全部 25 个技能**（模块之间互相引用，需装在同一目录）。
 
 **手动安装（只需 Git 和 Python 3）**：
 
@@ -32,7 +32,7 @@ py -3 scripts\install.py install --dest %USERPROFILE%\.claude\skills --dry-run
 py -3 scripts\install.py install --dest %USERPROFILE%\.claude\skills
 ```
 
-PowerShell 里把 `%USERPROFILE%` 换成 `$HOME`。装好后运行一次 `status`（见下文“检查更新”），确认 24 个模块都是“已是最新”。
+PowerShell 里把 `%USERPROFILE%` 换成 `$HOME`。装好后运行一次 `status`（见下文“检查更新”），确认 25 个模块都是“已是最新”。
 
 `--dest` 换成你的客户端技能目录：Claude Code 为 `~/.claude/skills`；Codex 等客户端以其文档中的技能目录为准。安装器不会删除任何文件：遇到你改过的模块会停下报告冲突；旧版 `captain-tiktok*` 只在加 `--disable-legacy` 时移入备份目录。回滚：
 
@@ -89,6 +89,7 @@ python3 scripts/install.py install --dest ~/.claude/skills   # 更新
 | `cap-tiktok-knowledge` | Obsidian搭建 | Obsidian 知识库：讲清好处、跨境电商学员推荐框架、需求诊断、资料加工、星空图谱、长期复用 |
 | `cap-tiktok-learning` | 船长自学大师 | 一对一交互式学习：学习计划、一课一个文件、检查站、按回答推进、下次接着学；学会的可沉淀进知识库 |
 | `cap-tiktok-shop` | 店铺经营主线 | 市场、主体、注册、合规、上线、定价、达人、履约、财务 |
+| `cap-tiktok-payments` | 船长收款大师 | 跨境收款：主体怎么选、收款工具对比、开户清单、结汇额度（个人 5 万美元便利化额度、跨境电商货款不占额度的条件）、冻结排查、合规红线 |
 | `cap-tiktok-operations` | 运营诊断 | TikTok 账号功能与平台提示 |
 | `cap-tiktok-prep` | 课前准备 | 学员课前固定流程 |
 | `cap-tiktok-computer-prep` 等 6 个 | 基础模块 | 电脑、手机、Apple ID、小火箭与树洞、IP 购买与检测 |

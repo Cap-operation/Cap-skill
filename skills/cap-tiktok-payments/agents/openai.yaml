@@ -1,0 +1,4 @@
+interface:
+  display_name: "船长收款大师"
+  short_description: "跨境电商收款：主体怎么选、收款工具对比、开户清单、结汇额度、冻结排查、合规红线"
+  default_prompt: "使用 $cap-tiktok-payments，帮我把海外平台的钱合规收回来：先问我卖在哪些平台，再推荐收款工具、讲清结汇额度和开户要准备什么。"
