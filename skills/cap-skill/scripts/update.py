@@ -426,7 +426,7 @@ def apply(args):
                 'conflicts': conflicts,
                 'backup': backup,
                 'linked': linked,
-                'note': '更新完成。新开一个对话后新版才生效。',
+                'note': '更新完成。Claude Code 里不用新开对话：这个对话里还没用过的大师，再用就是新版；已经用过的，说一句“重新读一遍某某大师”就按新规则做。其他客户端（如 Codex）新开一个对话最稳。',
             }
             if conflicts:
                 payload['note'] += '有模块被用户改过，没有替换，见 conflicts。'
@@ -446,7 +446,7 @@ def apply(args):
         'created': record.get('created', []),
         'conflicts': record.get('conflicts', []),
         'backup': str(dest / BACKUP / record['stamp']) if replaced else None,
-        'note': '更新完成。新开一个对话后新版才生效。',
+        'note': '更新完成。Claude Code 里不用新开对话：这个对话里还没用过的大师，再用就是新版；已经用过的，说一句“重新读一遍某某大师”就按新规则做。其他客户端（如 Codex）新开一个对话最稳。',
     }
     if payload['conflicts']:
         payload['note'] += '有模块被用户改过，没有替换，见 conflicts。'
