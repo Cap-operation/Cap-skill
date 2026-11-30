@@ -171,9 +171,9 @@
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function card() {
       var pick = function (k) { var d = DIMS.find(function (x) { return x.key === k; }); return [].concat(th[k]).map(function (v) { var o = d.opts.find(function (x) { return x[0] === v; }); return o ? o[1] : v; }).join('+') || '干净'; };
-      document.getElementById('g-card').innerHTML = '<b>我的视觉卡</b><span>名字：' + esc((cfg.company && cfg.company.name) || '我的 OPC 公司') + '</span><span>主场景：' + (th._picked ? (names[th.main_scene] || th.main_scene) : '还没选') + '</span><span>配色：' + pick('palette') +
+      document.getElementById('g-card').innerHTML = '<b>我的视觉卡</b><span>名字：' + esc((cfg.company && cfg.company.name) || '我的 OPC 公司') + '</span><span>首页画面：' + (th._picked ? (names[th.main_scene] || th.main_scene) : '还没选') + '</span><span>配色：' + pick('palette') +
         (th.accent ? '</span><span>品牌色：' + th.accent : '') + '</span><span>背景：' + pick('fx') + '</span><span>动感：' + pick('motion') + '</span><span>庆祝：' + pick('celebrate') + '</span><span>开场：' + pick('opening') +
-        '</span>' + (th._picked ? '<a class="go" style="text-decoration:none;padding:6px 14px;border-radius:9px" href="' + esc(pickUrl()) + '">下一步：挑配色 →</a>' : '<span style="color:var(--muted)">→ 先在下面挑一个主场景，点“就用这个”</span>');
+        '</span>' + (th._picked ? '<a class="go" style="text-decoration:none;padding:6px 14px;border-radius:9px" href="' + esc(pickUrl()) + '">下一步：挑配色 →</a>' : '<span style="color:var(--muted)">→ 先在下面挑一个首页画面，点“就用这个”</span>');
       var nextGo = document.getElementById('g-next-go');
       if (nextGo) nextGo.href = pickUrl();
     }

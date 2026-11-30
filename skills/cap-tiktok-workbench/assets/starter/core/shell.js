@@ -12,7 +12,7 @@
     'cap-skill': '船长总入口', 'cap-tiktok-selection': '选品大师', 'cap-tiktok-breakdown': '拆解大师', 'cap-tiktok-marketing': '营销大师',
     'cap-tiktok-ads': '投流大师', 'cap-tiktok-service': '客服大师', 'cap-tiktok-shop': '店铺经营主线', 'cap-tiktok-listing': '上架大师',
     'cap-tiktok-site': '建站大师', 'cap-tiktok-social': '社媒大师', 'cap-tiktok-traffic': '流量大师', 'cap-tiktok-roles': '岗位大师',
-    'cap-tiktok-workbench': '工作台大师'
+    'cap-tiktok-workbench': '工作台大师', 'cap-tiktok-payments': '收款大师'
   };
   function masterName(skill) { return MASTER[skill] || (skill ? '对应的船长大师' : ''); }
 
@@ -268,9 +268,9 @@
         '<div class="drawer-side">' +
           '<h4>每天负责</h4><ul>' + (r.duties || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
           '<h4>交付成果</h4><ul>' + (r.outputs || []).map(function (d) { return '<li>' + esc(d) + '</li>'; }).join('') + '</ul>' +
-          '<h4>数据插座</h4><div class="socket">现在：<b>' + (src ? '已接通' : '模拟数据') + '</b><br>' +
+          '<h4>数据从哪来</h4><div class="socket">现在：<b>' + (src ? '已接通' : '模拟数据') + '</b><br>' +
           (r.socket ? '以后接：' + esc(r.socket) : '以后可接真实后台；先把画面调满意再接') + '</div>' +
-          '<h4>执行插座</h4><div class="socket">现在：<b>' + (WB.isConnected(r) ? '已接通 · 老板派的活交给' + esc(masterName(r.executor && r.executor.skill) || '真实执行') : '模拟干活') + '</b><br>' +
+          '<h4>活由谁来干</h4><div class="socket">现在：<b>' + (WB.isConnected(r) ? '已接通 · 老板派的活交给' + esc(masterName(r.executor && r.executor.skill) || '真实执行') : '模拟干活') + '</b><br>' +
           (WB.isConnected(r) ? '你派的活先进任务箱，处理完结果回到这里' : r.executor && r.executor.skill ? '以后由 <b>' + esc(masterName(r.executor.skill)) + '</b> 真的去做' : (r.executor && r.executor.note ? esc(r.executor.note) : '以后可交给对应的船长大师真的去做')) + '</div>' +
           '<h4>最近任务</h4><div id="wb-role-tasks"></div>' +
         '</div></div>';
@@ -318,7 +318,7 @@
     var r = WB.roleById(t.roleId);
     var el = document.createElement('div');
     el.className = 'toast';
-    el.innerHTML = '<b>' + esc(r ? r.name : '') + ' 完成了老板的任务</b><div>' + esc(t.result || t.title) + '</div><small>' + (t.source === 'live' ? '真实执行结果' : '模拟成果 · 执行插座接通后换成真实产出') + '</small>';
+    el.innerHTML = '<b>' + esc(r ? r.name : '') + ' 完成了老板的任务</b><div>' + esc(t.result || t.title) + '</div><small>' + (t.source === 'live' ? '真实执行结果' : '模拟成果 · 以后接通了换成真的') + '</small>';
     $('#wb-toasts').appendChild(el);
     setTimeout(function () { el.remove(); }, 5200);
   }

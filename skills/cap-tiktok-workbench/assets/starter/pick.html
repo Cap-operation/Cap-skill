@@ -127,9 +127,13 @@
     var co = {
       regions: REGIONS.filter(function (g) { return g[2].some(function (c) { return tplMarkets.indexOf(c) !== -1; }); }).map(function (g) { return g[0]; }),
       roles: tplRoles.map(function (r) { return r.id; }),
-      extra: '', answered: false
+      extra: '', answered: false, defaulted: false,
+      channel: (cfg.company && cfg.company.industry) || 'tiktok-shop'
     };
-    if (!TUNING) STEPS.push({ key: 'company', name: '定公司', title: '② 定公司：卖到哪、要哪些 AI 岗位', hint: '按你现在的行业先勾好了，点一下就能加上或去掉' });
+    var CO0 = JSON.parse(JSON.stringify(co));
+    // 卖货渠道：和行业模板一一对应；老板在这里改了，AI 回对话后按新渠道换模板
+    var CHANNELS = [['tiktok-shop', 'TikTok Shop 跨境店'], ['shopify', '独立站'], ['amazon', '亚马逊等平台'], ['factory', '外贸工厂 / B2B']];
+    if (!TUNING) STEPS.push({ key: 'company', name: '定公司', title: '② 定公司：在哪卖、卖到哪、要哪些 AI 岗位', hint: '先按推荐勾好了，点一下就能加上或去掉；不想改就点最下面“不改了，就按推荐的”' });
     if (TUNING) document.getElementById('p-road').innerHTML = '<span>① 看样子 ✓</span><i>→</i><span>② 定公司 ✓</span><i>→</i><b>③ 调到满意 · 现在</b><i>→</i><span>④ 交付</span>';
     // 这个画面所在组推荐的配色排在前面（和 references/visual-discovery.md 的“气质 → 自动配置”表一致）
     var GROUP_PALETTES = { 'pixel-office': ['aurora', 'jade'], 'globe': ['aurora', 'jade'], 'neon-grid': ['neon'], 'neural-galaxy': ['neon'],
@@ -159,7 +163,7 @@
       return 'index.html?' + p.toString();
     }
     function cardLine() {
-      return '名字 ' + NAME + '｜主场景 ' + (SCENES[pick.main_scene] || pick.main_scene) + '｜配色 ' + labelOf('palette', pick.palette) + (pick.accent ? '（品牌色 ' + pick.accent + '）' : '') +
+      return '名字 ' + NAME + '｜首页画面 ' + (SCENES[pick.main_scene] || pick.main_scene) + '｜配色 ' + labelOf('palette', pick.palette) + (pick.accent ? '（品牌色 ' + pick.accent + '）' : '') +
         '｜背景 ' + labelOf('fx', pick.fx) + '｜动感 ' + labelOf('motion', pick.motion) + '｜庆祝 ' + labelOf('celebrate', pick.celebrate) + '｜开场 ' + labelOf('opening', pick.opening);
     }
     function coMarkets() {
@@ -175,7 +179,8 @@
     function coLine() {
       var names = coMarkets().map(function (c) { return COUNTRY[c] || c; });
       var roles = ['统筹助理'].concat(co.roles.map(function (id) { var o = roleOpts.filter(function (x) { return x[0] === id; })[0]; return o ? (o[3] || o[2]) : id; }));
-      return '市场 ' + (names.join('、') || '未选') + (co.extra ? '（老板补充：' + co.extra + '）' : '') + '｜AI 岗位 ' + roles.length + ' 个：' + roles.join('、');
+      var ch = CHANNELS.filter(function (x) { return x[0] === co.channel; })[0];
+      return '卖货渠道 ' + (ch ? ch[1] : co.channel) + '｜市场 ' + (names.join('、') || '未选') + (co.extra ? '（老板补充：' + co.extra + '）' : '') + '｜AI 岗位 ' + roles.length + ' 个：' + roles.join('、');
     }
     function header() {
       document.documentElement.setAttribute('data-palette', pick.palette);
@@ -186,6 +191,16 @@
       }).join('') + '<span class="' + (step >= STEPS.length ? 'now' : '') + '">完成</span>';
       document.getElementById('p-card').innerHTML = '<b>我的视觉卡</b>' + esc(cardLine()) +
         (!TUNING && STEPS[step] && STEPS[step].key === 'company' || co.answered ? '<br><b>我的公司卡</b>' + esc(coLine()) : '');
+      publish(step >= STEPS.length);
+    }
+    // 每点一下都把当前选择写到 window.WB_PICK：老板停在半路回对话说“然后呢”，AI 也读得到（done 为 false 表示还没点到完成页）
+    function publish(done) {
+      var line = '我的视觉卡：' + cardLine() + (TUNING ? '' : '\n我的公司卡：' + coLine());
+      window.WB_PICK = { theme: JSON.parse(JSON.stringify(pick)), line: line, done: !!done,
+        at: step >= STEPS.length ? 'done' : STEPS[step].key,
+        company: TUNING ? null : { channel: co.channel, markets: coMarkets(), regions: co.regions.slice(), roles: ['chief'].concat(co.roles),
+          extra: co.extra, confirmed: co.answered, defaulted: co.defaulted } };
+      try { localStorage.setItem('wb-visual-card', JSON.stringify(window.WB_PICK)); } catch (e) {}
     }
     function fit() {
       frames.forEach(function (f) { var w = f.parentNode.clientWidth; f.style.transform = 'scale(' + (w / 1280) + ')'; });
@@ -253,10 +268,11 @@
       document.getElementById('p-skip').style.display = 'none';
       var box = document.createElement('div'); box.className = 'p-co';
       box.innerHTML =
+        '<section><h2>主要在哪里卖货？<small>选一个</small></h2><div class="p-opts" id="co-channel"></div><p class="p-warn" id="co-chnote" style="color:var(--muted)"></p></section>' +
         '<section><h2>主要卖到哪些地方？<small>可多选</small></h2><div class="p-opts" id="co-regions"></div>' +
         '<input type="text" id="co-extra" maxlength="60" placeholder="有具体国家可以写在这里（可不填），比如：只做美国和英国" /></section>' +
         '<section><h2>想要哪几个 AI 岗位？<small>可多选 · 选中的会变成办公室里的小人</small></h2><div class="p-opts" id="co-roles"></div></section>' +
-        '<div class="p-act"><button class="go" id="co-done">选好了，下一步</button><button class="plain" id="co-later">先跳过，到对话里再说</button><span class="p-warn" id="co-warn"></span></div>';
+        '<div class="p-act"><button class="go" id="co-done">选好了，下一步</button><button class="plain" id="co-later">不改了，就按推荐的</button><span class="p-warn" id="co-warn"></span></div>';
       grid.appendChild(box);
       function chip(host, id, label, sub, on, locked) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'p-opt'; b.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -264,6 +280,16 @@
         if (locked) b.disabled = true;
         b.dataset.id = id; host.appendChild(b); return b;
       }
+      var chBox = box.querySelector('#co-channel');
+      CHANNELS.forEach(function (c) { chip(chBox, c[0], c[1], '', co.channel === c[0]); });
+      function chNote() { box.querySelector('#co-chnote').textContent = co.channel !== CO0.channel ? '换了卖货渠道：市场和岗位回对话后按这个渠道的推荐重新配，下面两题不用再点；想自己指定，回对话告诉 AI。' : ''; }
+      chBox.addEventListener('click', function (e) {
+        var b = e.target.closest('.p-opt'); if (!b) return;
+        co.channel = b.dataset.id;
+        chBox.querySelectorAll('.p-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        chNote(); header();
+      });
+      chNote();
       var rg = box.querySelector('#co-regions');
       REGIONS.forEach(function (g) {
         var mine = g[2].filter(function (c) { return tplMarkets.indexOf(c) !== -1; });
@@ -287,32 +313,29 @@
       box.querySelector('#co-done').addEventListener('click', function () {
         if (!co.regions.length && !co.extra) { box.querySelector('#co-warn').textContent = '先点一个地方，或在框里写国家'; return; }
         if (!co.roles.length) { box.querySelector('#co-warn').textContent = '除了统筹助理，至少再选一个岗位'; return; }
-        co.answered = true; step++; render();
+        co.answered = true; co.defaulted = false; step++; render();
       });
-      box.querySelector('#co-later').addEventListener('click', function () { co.answered = false; step++; render(); });
+      // 不改了：回到模板推荐的勾选，直接往下走；AI 回对话后不再用文字把这几题重问一遍
+      box.querySelector('#co-later').addEventListener('click', function () {
+        var keep = co.channel; co = JSON.parse(JSON.stringify(CO0)); co.channel = keep; co.answered = true; co.defaulted = true; step++; render();
+      });
     }
 
     function finish() {
       document.getElementById('p-nav').style.display = 'none';
-      var both = !TUNING && co.answered;
-      document.getElementById('p-title').textContent = both ? '都选好了' : '视觉挑好了';
+      var both = !TUNING;
+      document.getElementById('p-title').textContent = both ? '都选好了' : '挑好了';
       document.getElementById('p-hint').textContent = '下面是你选的样子，随时还能换';
-      var line = '我的视觉卡：' + cardLine() + (both ? '\n我的公司卡：' + coLine() : '');
-      window.WB_PICK = { theme: JSON.parse(JSON.stringify(pick)), line: line, done: true,
-        company: both ? { markets: coMarkets(), regions: co.regions.slice(), roles: ['chief'].concat(co.roles), extra: co.extra } : null };
-      try { localStorage.setItem('wb-visual-card', JSON.stringify(window.WB_PICK)); } catch (e) {}
-      if (!TUNING) document.getElementById('p-road').innerHTML = both
-        ? '<span>① 看样子 ✓</span><i>→</i><span>② 定公司 ✓</span><i>→</i><b>③ 调到满意 · 生成后开始</b><i>→</i><span>④ 交付</span>'
-        : '<span>① 看样子 ✓</span><i>→</i><b>② 定公司 · 下一步</b><i>→</i><span>③ 调到满意</span><i>→</i><span>④ 交付</span>';
+      publish(true);
+      var line = window.WB_PICK.line;
+      if (both) document.getElementById('p-road').innerHTML = '<span>① 看样子 ✓</span><i>→</i><b>② 定公司 · 回对话生成</b><i>→</i><span>③ 调到满意</span><i>→</i><span>④ 交付</span>';
       var box = document.createElement('div'); box.className = 'p-done';
-      // 网页没法自己通知 Claude：这里把“下一步要做什么”说成一个动作，并给一键复制
+      // 网页没法自己通知对话里的 AI：这里把“下一步要做什么”说成一个动作，并给一键复制
       box.innerHTML = (TUNING
-        ? '<h2>挑好了 ✓</h2><p class="p-say">回到对话框，发一句 <b>选好了</b>。Claude 会把这些改到你的正式工作台上，再给你看。</p>'
-        : both
-          ? '<h2>第 1、2 步都选好了 ✓</h2><p class="p-say">下一步：回到对话框，发一句 <b>选好了</b>。Claude 会直接生成你的正式工作台，打开给你看。</p>'
-          : '<h2>第 1 步完成 ✓</h2><p class="p-say">下一步：回到对话框，发一句 <b>选好了</b>。Claude 会接着问你卖到哪里、要哪几个 AI 岗位，然后生成正式工作台。</p>') +
+        ? '<h2>挑好了 ✓</h2><p class="p-say">回到对话框，发一句 <b>选好了</b>。AI 会把这些改到你的正式工作台上，再给你看。</p>'
+        : '<h2>都选好了 ✓</h2><p class="p-say">下一步：回到对话框，发一句 <b>选好了</b>。AI 会直接生成你的正式工作台，打开给你看。</p>') +
         '<p><button class="go" id="p-copy">复制“选好了”和' + (both ? '两张卡' : '视觉卡') + '</button> <button class="go" id="p-redo">重新挑</button></p>' +
-        '<p><code style="white-space:pre-wrap"></code></p><p style="color:var(--muted)">Claude 看不到这个页面时，点上面的复制按钮，粘贴到对话框发过去。</p>';
+        '<p><code style="white-space:pre-wrap"></code></p><p style="color:var(--muted)">AI 看不到这个页面时，点上面的复制按钮，粘贴到对话框发过去。</p>';
       box.querySelector('code').textContent = line;
       grid.appendChild(box);
       var tile = document.createElement('section'); tile.className = 'p-tile big picked';
@@ -338,7 +361,7 @@
           navigator.clipboard.writeText(msg).then(function () { btn.textContent = '已复制，去对话框粘贴发送'; }, fail);
         } catch (err) { fail(); }
       });
-      box.querySelector('#p-redo').addEventListener('click', function () { step = 0; render(); });
+      box.querySelector('#p-redo').addEventListener('click', function () { step = 0; render(); });  // 重新挑只回到第一项，已经确认过的公司题不清掉
     }
 
     document.getElementById('p-back').addEventListener('click', function () {
