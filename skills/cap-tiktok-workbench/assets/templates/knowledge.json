@@ -1,0 +1,285 @@
+{
+ "schema": "cap-workbench/1",
+ "company": {
+  "name": "示例 · 知识付费工作室",
+  "slogan": "一个人 · 六个 AI 岗位 · 把本事变成课",
+  "mark": "示",
+  "industry": "knowledge",
+  "markets": [],
+  "team_size": 1,
+  "audience": "self",
+  "origin": "CN"
+ },
+ "theme": {
+  "main_scene": "neural-galaxy",
+  "palette": "amber",
+  "role_default": "data-vortex",
+  "fx": [
+   "aurora",
+   "stars"
+  ],
+  "motion": "calm",
+  "celebrate": "fireworks",
+  "opening": "reveal"
+ },
+ "roles": [
+  {
+   "id": "chief",
+   "name": "统筹助理",
+   "title": "把你的一句话拆成每个岗位的活",
+   "mark": "统",
+   "keywords": [
+    "安排",
+    "计划",
+    "汇总",
+    "日报",
+    "周报",
+    "统筹",
+    "进度",
+    "总结"
+   ],
+   "duties": [
+    "拆解你的指令",
+    "汇总各岗位进度",
+    "整理今日日报"
+   ],
+   "outputs": [
+    "任务拆解单",
+    "今日日报"
+   ],
+   "module": "node-matrix",
+   "executor": {
+    "skill": "cap-skill",
+    "connected": false
+   }
+  },
+  {
+   "id": "course",
+   "name": "课程研发",
+   "title": "把经验整理成课",
+   "mark": "课",
+   "keywords": [
+    "课程",
+    "课件",
+    "大纲",
+    "讲义",
+    "录课",
+    "教案",
+    "知识点"
+   ],
+   "duties": [
+    "整理课程大纲",
+    "把案例写成讲义",
+    "更新课件"
+   ],
+   "outputs": [
+    "课程大纲",
+    "讲义"
+   ],
+   "module": "node-matrix",
+   "executor": {
+    "skill": "cap-tiktok-learning",
+    "connected": false
+   }
+  },
+  {
+   "id": "content",
+   "name": "引流内容",
+   "title": "短视频、文章、直播预告",
+   "mark": "引",
+   "keywords": [
+    "引流",
+    "短视频",
+    "文章",
+    "直播",
+    "预告",
+    "海报",
+    "文案"
+   ],
+   "duties": [
+    "写引流短视频脚本",
+    "写直播预告",
+    "改公众号文章"
+   ],
+   "outputs": [
+    "引流脚本",
+    "直播预告"
+   ],
+   "module": "pipeline",
+   "executor": {
+    "skill": "cap-tiktok-breakdown",
+    "connected": false
+   }
+  },
+  {
+   "id": "sales",
+   "name": "咨询转化",
+   "title": "跟线索、答疑、报名",
+   "mark": "询",
+   "keywords": [
+    "线索",
+    "咨询",
+    "报名",
+    "转化",
+    "跟进",
+    "成交",
+    "试听"
+   ],
+   "duties": [
+    "整理新线索",
+    "写答疑话术",
+    "跟进试听没报名的"
+   ],
+   "outputs": [
+    "线索跟进表",
+    "答疑话术"
+   ],
+   "module": "energy-flow",
+   "executor": {
+    "skill": "cap-tiktok-marketing",
+    "connected": false
+   }
+  },
+  {
+   "id": "service",
+   "name": "学员服务",
+   "title": "督学、答疑、收反馈",
+   "mark": "学",
+   "keywords": [
+    "学员",
+    "督学",
+    "作业",
+    "答疑",
+    "反馈",
+    "社群",
+    "续费"
+   ],
+   "duties": [
+    "提醒学员交作业",
+    "整理学员高频问题",
+    "收集课程反馈"
+   ],
+   "outputs": [
+    "督学表",
+    "常见问题"
+   ],
+   "module": "data-vortex",
+   "executor": {
+    "skill": "",
+    "connected": false,
+    "note": "暂无对应模块，只模拟"
+   }
+  },
+  {
+   "id": "finance",
+   "name": "财务管家",
+   "title": "收款、分成、对账",
+   "mark": "财",
+   "keywords": [
+    "收款",
+    "对账",
+    "分成",
+    "退款",
+    "收入",
+    "流水",
+    "账"
+   ],
+   "duties": [
+    "核对今天的收款",
+    "算渠道分成",
+    "标记退款"
+   ],
+   "outputs": [
+    "收款日报",
+    "分成表"
+   ],
+   "module": "neon-grid",
+   "executor": {
+    "skill": "cap-tiktok-roles",
+    "connected": false
+   }
+  }
+ ],
+ "kpis": [
+  {
+   "key": "leads",
+   "label": "新增线索",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 12,
+    "min": 0,
+    "step": 2,
+    "trend": 0.3
+   }
+  },
+  {
+   "key": "trial",
+   "label": "试听人数",
+   "unit": "人",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 30,
+    "min": 0,
+    "step": 3
+   }
+  },
+  {
+   "key": "deals",
+   "label": "报名人数",
+   "unit": "人",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 2,
+    "perTask": 1,
+    "roles": [
+     "sales"
+    ]
+   }
+  },
+  {
+   "key": "hw",
+   "label": "作业提交",
+   "unit": "份",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 40,
+    "min": 0,
+    "step": 4
+   }
+  },
+  {
+   "key": "done",
+   "label": "AI 完成任务",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 0,
+    "perTask": 1
+   }
+  }
+ ],
+ "flows": [],
+ "commands": {
+  "presets": [
+   "把这次直播整理成一节课的大纲",
+   "写 3 条引流短视频脚本",
+   "列出试听了还没报名的人",
+   "汇总学员这周问得最多的问题"
+  ]
+ },
+ "sim": {
+  "speed": 1
+ },
+ "live": {
+  "enabled": false,
+  "url": "data/live.json",
+  "interval": 10000,
+  "outbox": "/api/outbox"
+ }
+}

@@ -2,7 +2,7 @@
  "schema": "cap-workbench/1",
  "company": {
   "name": "示例 · 独立站品牌",
-  "slogan": "三个人 · 七个 AI 岗位 · 卖向欧美",
+  "slogan": "三个人 · 十个 AI 岗位 · 卖向欧美",
   "mark": "示",
   "industry": "shopify",
   "markets": [
@@ -54,6 +54,36 @@
    "module": "node-matrix",
    "executor": {
     "skill": "cap-skill",
+    "connected": false
+   }
+  },
+  {
+   "id": "position",
+   "name": "市场定位",
+   "title": "卖给谁、凭什么、卖多少钱",
+   "mark": "定",
+   "keywords": [
+    "定位",
+    "人群",
+    "卖点",
+    "差异",
+    "价格带",
+    "竞品定位",
+    "卖给谁",
+    "市场"
+   ],
+   "duties": [
+    "定目标人群和使用场景",
+    "对比竞品找差异点",
+    "定价格带"
+   ],
+   "outputs": [
+    "定位卡",
+    "竞品对比"
+   ],
+   "module": "neural-galaxy",
+   "executor": {
+    "skill": "cap-tiktok-marketing",
     "connected": false
    }
   },
@@ -242,6 +272,70 @@
     "skill": "cap-tiktok-roles",
     "connected": false
    }
+  },
+  {
+   "id": "creative",
+   "name": "素材专家",
+   "title": "主图、场景图、短视频",
+   "mark": "素",
+   "keywords": [
+    "素材",
+    "主图",
+    "场景图",
+    "图片",
+    "生图",
+    "视频",
+    "生视频",
+    "画面",
+    "海报",
+    "模特图"
+   ],
+   "duties": [
+    "做商品主图和场景图",
+    "用商品图生成短视频",
+    "检查素材和卖点对不对得上"
+   ],
+   "outputs": [
+    "主图组",
+    "短视频素材"
+   ],
+   "module": "neon-grid",
+   "executor": {
+    "skill": "cap-comet",
+    "connected": false
+   }
+  },
+  {
+   "id": "account",
+   "name": "账号诊断",
+   "title": "看账号哪里出了问题",
+   "mark": "诊",
+   "keywords": [
+    "账号",
+    "诊断",
+    "限流",
+    "0播放",
+    "不推荐",
+    "涨粉",
+    "主页",
+    "违规",
+    "封号",
+    "权重"
+   ],
+   "duties": [
+    "检查账号主页和基础设置",
+    "看最近作品的数据哪里掉了",
+    "列出要改的三件事"
+   ],
+   "outputs": [
+    "账号诊断单",
+    "改进清单"
+   ],
+   "module": "data-vortex",
+   "executor": {
+    "skill": "cap-tiktok-social",
+    "connected": false
+   }
   }
  ],
  "kpis": [
@@ -309,10 +403,11 @@
  "commands": {
   "placeholder": "一句话派活，比如：看下德国站这周转化",
   "presets": [
-   "看下德国站这周转化",
-   "给新款咖啡机找 3 个竞品",
-   "整理昨天的差评",
-   "查一下美国仓库存"
+   "帮我定位这个品牌卖给谁",
+   "给新款找 3 个竞品",
+   "给落地页做 3 张场景图",
+   "诊断一下我的 Instagram 账号",
+   "给新品搭一个落地页"
   ]
  },
  "sim": {

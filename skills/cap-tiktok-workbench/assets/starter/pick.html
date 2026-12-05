@@ -114,10 +114,16 @@
       ['me', '中东', ['AE', 'SA']], ['latam', '拉美', ['MX', 'BR']], ['jpkr', '日韩', ['JP', 'KR']], ['oc', '澳新', ['AU', 'NZ']]];
     var COUNTRY = { MY: '马来西亚', TH: '泰国', PH: '菲律宾', VN: '越南', ID: '印尼', SG: '新加坡', US: '美国', CA: '加拿大', GB: '英国', DE: '德国', FR: '法国', PL: '波兰',
       AE: '阿联酋', SA: '沙特', MX: '墨西哥', BR: '巴西', JP: '日本', KR: '韩国', AU: '澳大利亚', NZ: '新西兰' };
-    var ROLE_LIB = [['scout', '找品选品', '选品专家'], ['content', '做内容视频', '内容专家'], ['ads', '投广告', '投流专家'], ['kol', '找达人合作', '达人经理'],
+    var ROLE_LIB = [['position', '市场定位', '市场定位'], ['scout', '找品选品', '选品专家'], ['creative', '做图做视频素材', '素材专家'], ['account', '账号诊断', '账号诊断'], ['content', '做内容视频', '内容专家'], ['ads', '投广告', '投流专家'], ['kol', '找达人合作', '达人经理'],
       ['service', '回客户和售后', '客服专家'], ['store', '上架和店铺', '店铺运营'], ['finance', '对账算利润', '财务管家'], ['supply', '发货和供应链', '供应链管家'], ['site', '独立站和落地页', '独立站专家']];
     var tplRoles = (cfg.roles || []).filter(function (r) { return r.id !== 'chief'; });
-    var roleOpts = ROLE_LIB.map(function (x) {
+    // 电商以外的场景（自媒体、学习、投资研究等）不问“在哪卖、卖到哪”，岗位只列这个场景模板里的
+    // 场景名和 references/scenario-discovery.md 的“场景 → 模板”表一致；加场景时两处一起改
+    var SCENES = { agency: '出海服务商', creator: '海外自媒体 / 个人 IP', knowledge: '出海培训 / 咨询', study: '学习 / 考证 / 研究',
+      invest: '投资研究（只做研究）', freelance: '自由职业 / 接海外单' };
+    var IND0 = (cfg.company && cfg.company.industry) || 'tiktok-shop';
+    var SELLING = !SCENES[IND0];
+    var roleOpts = !SELLING ? tplRoles.map(function (r) { return [r.id, r.name, (r.duties && r.duties[0]) || r.name, r.name]; }) : ROLE_LIB.map(function (x) {
       var tr = tplRoles.filter(function (r) { return r.id === x[0]; })[0];
       // 模板把这个岗位改了名（如亚马逊的“Listing 专家”）：按钮上用模板的名字，下面写它每天干的第一件事
       if (tr && tr.name !== x[2]) return [x[0], tr.name, (tr.duties && tr.duties[0]) || tr.name, tr.name];
@@ -132,8 +138,8 @@
     };
     var CO0 = JSON.parse(JSON.stringify(co));
     // 卖货渠道：和行业模板一一对应；老板在这里改了，AI 回对话后按新渠道换模板
-    var CHANNELS = [['tiktok-shop', 'TikTok Shop 跨境店'], ['shopify', '独立站'], ['amazon', '亚马逊等平台'], ['factory', '外贸工厂 / B2B']];
-    if (!TUNING) STEPS.push({ key: 'company', name: '定公司', title: '② 定公司：在哪卖、卖到哪、要哪些 AI 岗位', hint: '先按推荐勾好了，点一下就能加上或去掉；不想改就点最下面“不改了，就按推荐的”' });
+    var CHANNELS = [['tiktok-shop', 'TikTok Shop 跨境店'], ['live', 'TikTok 跨境直播'], ['shopify', '独立站'], ['amazon', '亚马逊等平台'], ['factory', '外贸工厂 / B2B']];
+    if (!TUNING) STEPS.push({ key: 'company', name: '定公司', title: SELLING ? '② 定公司：在哪卖、卖到哪、要哪些 AI 岗位' : '② 定公司：要哪些 AI 岗位', hint: '先按推荐勾好了，点一下就能加上或去掉；不想改就点最下面“不改了，就按推荐的”' });
     if (TUNING) document.getElementById('p-road').innerHTML = '<span>① 看样子 ✓</span><i>→</i><span>② 定公司 ✓</span><i>→</i><b>③ 调到满意 · 现在</b><i>→</i><span>④ 交付</span>';
     // 这个画面所在组推荐的配色排在前面（和 references/visual-discovery.md 的“气质 → 自动配置”表一致）
     var GROUP_PALETTES = { 'pixel-office': ['aurora', 'jade'], 'globe': ['aurora', 'jade'], 'neon-grid': ['neon'], 'neural-galaxy': ['neon'],
@@ -179,6 +185,7 @@
     function coLine() {
       var names = coMarkets().map(function (c) { return COUNTRY[c] || c; });
       var roles = ['统筹助理'].concat(co.roles.map(function (id) { var o = roleOpts.filter(function (x) { return x[0] === id; })[0]; return o ? (o[3] || o[2]) : id; }));
+      if (!SELLING) return '场景 ' + (SCENES[co.channel] || co.channel) + (co.extra ? '（老板补充：' + co.extra + '）' : '') + '｜AI 岗位 ' + roles.length + ' 个：' + roles.join('、');
       var ch = CHANNELS.filter(function (x) { return x[0] === co.channel; })[0];
       return '卖货渠道 ' + (ch ? ch[1] : co.channel) + '｜市场 ' + (names.join('、') || '未选') + (co.extra ? '（老板补充：' + co.extra + '）' : '') + '｜AI 岗位 ' + roles.length + ' 个：' + roles.join('、');
     }
@@ -267,7 +274,11 @@
       document.getElementById('p-road').innerHTML = '<span>① 看样子 ✓</span><i>→</i><b>② 定公司 · 现在</b><i>→</i><span>③ 调到满意</span><i>→</i><span>④ 交付</span>';
       document.getElementById('p-skip').style.display = 'none';
       var box = document.createElement('div'); box.className = 'p-co';
-      box.innerHTML =
+      box.innerHTML = !SELLING ?
+        '<section><h2>你的场景：' + esc(SCENES[co.channel] || co.channel) + '<small>想换场景，回对话说一声</small></h2>' +
+        '<input type="text" id="co-extra" maxlength="60" placeholder="还想补充什么可以写在这里（可不填），比如：主要做 YouTube / 服务 10 个跨境客户 / 在备考 CPA" /></section>' +
+        '<section><h2>想要哪几个 AI 岗位？<small>可多选 · 选中的会变成办公室里的小人</small></h2><div class="p-opts" id="co-roles"></div></section>' +
+        '<div class="p-act"><button class="go" id="co-done">选好了，下一步</button><button class="plain" id="co-later">不改了，就按推荐的</button><span class="p-warn" id="co-warn"></span></div>' :
         '<section><h2>主要在哪里卖货？<small>选一个</small></h2><div class="p-opts" id="co-channel"></div><p class="p-warn" id="co-chnote" style="color:var(--muted)"></p></section>' +
         '<section><h2>主要卖到哪些地方？<small>可多选</small></h2><div class="p-opts" id="co-regions"></div>' +
         '<input type="text" id="co-extra" maxlength="60" placeholder="有具体国家可以写在这里（可不填），比如：只做美国和英国" /></section>' +
@@ -280,7 +291,7 @@
         if (locked) b.disabled = true;
         b.dataset.id = id; host.appendChild(b); return b;
       }
-      var chBox = box.querySelector('#co-channel');
+      var chBox = box.querySelector('#co-channel') || document.createElement('div');
       CHANNELS.forEach(function (c) { chip(chBox, c[0], c[1], '', co.channel === c[0]); });
       function chNote() { box.querySelector('#co-chnote').textContent = co.channel !== CO0.channel ? '换了卖货渠道：市场和岗位回对话后按这个渠道的推荐重新配，下面两题不用再点；想自己指定，回对话告诉 AI。' : ''; }
       chBox.addEventListener('click', function (e) {
@@ -289,8 +300,8 @@
         chBox.querySelectorAll('.p-opt').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         chNote(); header();
       });
-      chNote();
-      var rg = box.querySelector('#co-regions');
+      if (SELLING) chNote();
+      var rg = box.querySelector('#co-regions') || document.createElement('div');
       REGIONS.forEach(function (g) {
         var mine = g[2].filter(function (c) { return tplMarkets.indexOf(c) !== -1; });
         chip(rg, g[0], g[1], (mine.length ? mine : g[2].slice(0, 4)).map(function (c) { return COUNTRY[c] || c; }).join('、'), co.regions.indexOf(g[0]) !== -1);
@@ -311,7 +322,7 @@
       var ex = box.querySelector('#co-extra'); ex.value = co.extra;
       ex.addEventListener('input', function () { co.extra = ex.value.trim(); header(); });
       box.querySelector('#co-done').addEventListener('click', function () {
-        if (!co.regions.length && !co.extra) { box.querySelector('#co-warn').textContent = '先点一个地方，或在框里写国家'; return; }
+        if (SELLING && !co.regions.length && !co.extra) { box.querySelector('#co-warn').textContent = '先点一个地方，或在框里写国家'; return; }
         if (!co.roles.length) { box.querySelector('#co-warn').textContent = '除了统筹助理，至少再选一个岗位'; return; }
         co.answered = true; co.defaulted = false; step++; render();
       });

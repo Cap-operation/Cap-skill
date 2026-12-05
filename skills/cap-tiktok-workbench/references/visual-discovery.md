@@ -10,7 +10,7 @@
 
 ## 第一分钟：直接给看
 
-老板一开口（哪怕只说了“我想搭个工作台”），先猜一个最接近的行业模板生成画廊，不先问问题。
+第 0 步[摸清楚](scenario-discovery.md)读回定位卡后，按定位卡里的模板生成画廊。老板一开口就要先看效果的，按他话里最接近的场景先生成，一边看一边补问第 0 步三题。
 
 生成前先确认这台电脑有 Python 3：运行 `python3 --version`（Windows 用 `py -3 --version`，下面所有命令里的 `python3` 在 Windows 上都换成 `py -3`）。没有就先按[没有 Python](setup-troubleshoot.md#没有-python)装好，再生成；跟老板只说一句“先装一个小工具，装好马上给你看”。`<本技能文件夹>` 指 `cap-tiktok-workbench` 这个技能所在的文件夹，不是老板当前打开的文件夹。
 
@@ -26,11 +26,18 @@ python3 <本技能文件夹>/scripts/new_workbench.py --template tiktok-shop --o
 | 独立站、Shopify、品牌站、欧美 | `shopify` |
 | 亚马逊、Listing、FBA | `amazon` |
 | 工厂、外贸、询盘、B2B、供应链 | `factory` |
-| 没说 | `tiktok-shop` |
+| 直播、主播、直播间 | `live` |
+| 服务商、代运营、培训机构、货代、海外仓 | `agency` |
+| 海外自媒体、博主、个人 IP、YouTube、Instagram | `creator` |
+| 知识付费、培训、咨询、讲课 | `knowledge` |
+| 学习、考证、读书、做研究 | `study` |
+| 炒股、基金、投资研究 | `invest` |
+| 自由职业、接单、设计、编程、翻译 | `freelance` |
+| 没说 | 先问第 0 步第一题；他要先看，用 `tiktok-shop` 并照实说“先按 TikTok 跨境店的样子拼的” |
 
 对话里已经定过卖到哪些国家的（包括用户说“你定”后按默认讲的美国）：不直接用模板里预置的市场，先把模板复制成临时的 `company.json`，把 `company.markets` 改成已定的国家，再用 `--company <这个文件> --out <临时文件夹> --gallery` 生成，画廊和后面“定公司”页预勾的就是他定过的市场。
 
-打开 `gallery.html`（怎么打开见 [SKILL.md 宿主与工具](../SKILL.md#宿主与工具)：内置浏览器先起本机服务再开 http 地址；没有浏览器就告诉他双击），用[开场那句话](../SKILL.md#开场先给看一句话讲路线)讲路线，然后马上问名字。
+打开 `gallery.html`（怎么打开见 [SKILL.md 宿主与工具](../SKILL.md#宿主与工具)：内置浏览器先起本机服务再开 http 地址；没有浏览器就告诉他双击），用[开场那句话](../SKILL.md#开场一句话讲路线先摸清楚)讲路线，然后马上问名字。
 
 ## 名字上墙
 

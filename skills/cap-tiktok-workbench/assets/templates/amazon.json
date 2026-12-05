@@ -2,7 +2,7 @@
  "schema": "cap-workbench/1",
  "company": {
   "name": "示例 · 亚马逊卖家",
-  "slogan": "一个人 · 五个 AI 岗位 · 主攻美国站",
+  "slogan": "一个人 · 九个 AI 岗位 · 主攻美国站",
   "mark": "示",
   "industry": "amazon",
   "markets": [
@@ -54,6 +54,36 @@
    "module": "node-matrix",
    "executor": {
     "skill": "cap-skill",
+    "connected": false
+   }
+  },
+  {
+   "id": "position",
+   "name": "市场定位",
+   "title": "卖给谁、凭什么、卖多少钱",
+   "mark": "定",
+   "keywords": [
+    "定位",
+    "人群",
+    "卖点",
+    "差异",
+    "价格带",
+    "竞品定位",
+    "卖给谁",
+    "市场"
+   ],
+   "duties": [
+    "定目标人群和使用场景",
+    "对比竞品找差异点",
+    "定价格带"
+   ],
+   "outputs": [
+    "定位卡",
+    "竞品对比"
+   ],
+   "module": "neural-galaxy",
+   "executor": {
+    "skill": "cap-tiktok-marketing",
     "connected": false
    }
   },
@@ -191,6 +221,98 @@
     "skill": "cap-tiktok-service",
     "connected": false
    }
+  },
+  {
+   "id": "creative",
+   "name": "素材专家",
+   "title": "主图、场景图、短视频",
+   "mark": "素",
+   "keywords": [
+    "素材",
+    "主图",
+    "场景图",
+    "图片",
+    "生图",
+    "视频",
+    "生视频",
+    "画面",
+    "海报",
+    "模特图"
+   ],
+   "duties": [
+    "做商品主图和场景图",
+    "用商品图生成短视频",
+    "检查素材和卖点对不对得上"
+   ],
+   "outputs": [
+    "主图组",
+    "短视频素材"
+   ],
+   "module": "neon-grid",
+   "executor": {
+    "skill": "cap-comet",
+    "connected": false
+   }
+  },
+  {
+   "id": "account",
+   "name": "账号诊断",
+   "title": "看账号哪里出了问题",
+   "mark": "诊",
+   "keywords": [
+    "账号",
+    "诊断",
+    "限流",
+    "0播放",
+    "不推荐",
+    "涨粉",
+    "主页",
+    "违规",
+    "封号",
+    "权重"
+   ],
+   "duties": [
+    "检查账号主页和基础设置",
+    "看最近作品的数据哪里掉了",
+    "列出要改的三件事"
+   ],
+   "outputs": [
+    "账号诊断单",
+    "改进清单"
+   ],
+   "module": "data-vortex",
+   "executor": {
+    "skill": "cap-tiktok-social",
+    "connected": false
+   }
+  },
+  {
+   "id": "site",
+   "name": "独立站专家",
+   "title": "建站、落地页、转化",
+   "mark": "站",
+   "keywords": [
+    "独立站",
+    "shopify",
+    "网站",
+    "落地页",
+    "转化",
+    "建站"
+   ],
+   "duties": [
+    "搭站点结构和首页",
+    "做商品落地页",
+    "检查支付和配送设置"
+   ],
+   "outputs": [
+    "站点方案",
+    "改版清单"
+   ],
+   "module": "energy-flow",
+   "executor": {
+    "skill": "cap-tiktok-site",
+    "connected": false
+   }
   }
  ],
  "kpis": [
@@ -259,10 +381,11 @@
  "flows": [],
  "commands": {
   "presets": [
-   "看下美国站昨天的 ACOS",
-   "给新品写一版五点描述",
-   "整理本周新差评",
-   "找 3 个同类竞品"
+   "帮我定位这个产品卖给谁",
+   "找 3 个同类竞品",
+   "给新品做 7 张 Listing 图",
+   "诊断一下我的 Instagram 账号",
+   "给品牌搭一个独立站"
   ]
  },
  "sim": {

@@ -45,7 +45,9 @@
 | 选品专家、供应链管家 | `globe` | `data-vortex` |
 | 内容专家、店铺运营 | `pipeline` | `energy-flow` |
 | 投流专家、独立站专家 | `energy-flow` | `node-matrix` |
-| 达人经理 | `neural-galaxy` | `globe` |
+| 达人经理、市场定位 | `neural-galaxy` | `globe` |
+| 素材专家 | `neon-grid` | `pipeline` |
+| 账号诊断 | `data-vortex` | `node-matrix` |
 | 客服专家 | `data-vortex` | `pipeline` |
 | 财务管家 | `neon-grid` | `energy-flow` |
 | 模板外的新岗位 | 按“它最像哪类工作”套上面一行 | — |

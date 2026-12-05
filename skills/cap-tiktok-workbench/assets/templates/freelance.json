@@ -1,0 +1,254 @@
+{
+ "schema": "cap-workbench/1",
+ "company": {
+  "name": "示例 · 自由职业工作台",
+  "slogan": "一个人 · 五个 AI 岗位 · 单子不断",
+  "mark": "示",
+  "industry": "freelance",
+  "markets": [],
+  "team_size": 1,
+  "audience": "self",
+  "origin": "CN"
+ },
+ "theme": {
+  "main_scene": "energy-flow",
+  "palette": "ice",
+  "role_default": "node-matrix",
+  "fx": [
+   "grid",
+   "stars"
+  ],
+  "motion": "normal",
+  "celebrate": "comet",
+  "opening": "boot"
+ },
+ "roles": [
+  {
+   "id": "chief",
+   "name": "统筹助理",
+   "title": "把你的一句话拆成每个岗位的活",
+   "mark": "统",
+   "keywords": [
+    "安排",
+    "计划",
+    "汇总",
+    "日报",
+    "周报",
+    "统筹",
+    "进度",
+    "总结"
+   ],
+   "duties": [
+    "拆解你的指令",
+    "汇总各岗位进度",
+    "整理今日日报"
+   ],
+   "outputs": [
+    "任务拆解单",
+    "今日日报"
+   ],
+   "module": "node-matrix",
+   "executor": {
+    "skill": "cap-skill",
+    "connected": false
+   }
+  },
+  {
+   "id": "leads",
+   "name": "找单助理",
+   "title": "找需求、筛客户",
+   "mark": "找",
+   "keywords": [
+    "接单",
+    "找客户",
+    "需求",
+    "平台",
+    "线索",
+    "投标",
+    "作品集"
+   ],
+   "duties": [
+    "筛一遍今天的新需求",
+    "更新作品集",
+    "整理潜在客户"
+   ],
+   "outputs": [
+    "需求清单",
+    "作品集更新"
+   ],
+   "module": "globe",
+   "executor": {
+    "skill": "cap-tiktok-social",
+    "connected": false
+   }
+  },
+  {
+   "id": "proposal",
+   "name": "方案报价",
+   "title": "写方案、算报价",
+   "mark": "报",
+   "keywords": [
+    "报价",
+    "方案",
+    "提案",
+    "合同",
+    "预算",
+    "工期",
+    "估价"
+   ],
+   "duties": [
+    "写一份项目方案",
+    "按工时算报价",
+    "整理合同要点"
+   ],
+   "outputs": [
+    "方案",
+    "报价单"
+   ],
+   "module": "pipeline",
+   "executor": {
+    "skill": "cap-tiktok-roles",
+    "connected": false
+   }
+  },
+  {
+   "id": "delivery",
+   "name": "项目交付",
+   "title": "排期、进度、验收",
+   "mark": "交",
+   "keywords": [
+    "交付",
+    "进度",
+    "排期",
+    "验收",
+    "修改",
+    "里程碑",
+    "截止"
+   ],
+   "duties": [
+    "排这周的项目进度",
+    "整理客户的修改意见",
+    "准备验收清单"
+   ],
+   "outputs": [
+    "进度表",
+    "验收清单"
+   ],
+   "module": "data-vortex",
+   "executor": {
+    "skill": "",
+    "connected": false,
+    "note": "暂无对应模块，只模拟"
+   }
+  },
+  {
+   "id": "finance",
+   "name": "收款管家",
+   "title": "开票、催款、记账",
+   "mark": "款",
+   "keywords": [
+    "收款",
+    "催款",
+    "发票",
+    "记账",
+    "定金",
+    "尾款",
+    "账"
+   ],
+   "duties": [
+    "列出快到期的尾款",
+    "写一封客气的催款信",
+    "记今天的收支"
+   ],
+   "outputs": [
+    "收款表",
+    "催款信"
+   ],
+   "module": "neon-grid",
+   "executor": {
+    "skill": "cap-tiktok-roles",
+    "connected": false
+   }
+  }
+ ],
+ "kpis": [
+  {
+   "key": "leads",
+   "label": "新需求",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 6,
+    "min": 0,
+    "step": 1,
+    "trend": 0.3
+   }
+  },
+  {
+   "key": "active",
+   "label": "在做项目",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 3,
+    "min": 0,
+    "step": 0
+   }
+  },
+  {
+   "key": "due",
+   "label": "待收款（元）",
+   "unit": "元",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 18000,
+    "min": 0,
+    "step": 500
+   }
+  },
+  {
+   "key": "ontime",
+   "label": "按时交付",
+   "unit": "%",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 92,
+    "min": 0,
+    "step": 1
+   }
+  },
+  {
+   "key": "done",
+   "label": "AI 完成任务",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 0,
+    "perTask": 1
+   }
+  }
+ ],
+ "flows": [],
+ "commands": {
+  "presets": [
+   "筛一下今天的新需求",
+   "给这个项目写方案和报价",
+   "排这周的交付进度",
+   "列出快到期的尾款"
+  ]
+ },
+ "sim": {
+  "speed": 1
+ },
+ "live": {
+  "enabled": false,
+  "url": "data/live.json",
+  "interval": 10000,
+  "outbox": "/api/outbox"
+ }
+}

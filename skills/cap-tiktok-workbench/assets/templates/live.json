@@ -1,0 +1,456 @@
+{
+ "schema": "cap-workbench/1",
+ "company": {
+  "name": "示例 · TikTok 跨境直播间",
+  "slogan": "一个直播间 · 十一个 AI 岗位 · 播向全球",
+  "mark": "示",
+  "industry": "live",
+  "markets": [
+   "US",
+   "GB",
+   "MY",
+   "TH"
+  ],
+  "team_size": 3,
+  "audience": "team",
+  "origin": "CN"
+ },
+ "theme": {
+  "main_scene": "neon-grid",
+  "palette": "neon",
+  "role_default": "energy-flow",
+  "fx": [
+   "grid",
+   "bokeh"
+  ],
+  "motion": "wild",
+  "celebrate": "fireworks",
+  "opening": "boot"
+ },
+ "roles": [
+  {
+   "id": "chief",
+   "name": "统筹助理",
+   "title": "把你的一句话拆成每个岗位的活",
+   "mark": "统",
+   "keywords": [
+    "安排",
+    "计划",
+    "汇总",
+    "日报",
+    "周报",
+    "统筹",
+    "进度",
+    "总结"
+   ],
+   "duties": [
+    "拆解你的指令",
+    "汇总各岗位进度",
+    "整理今日日报"
+   ],
+   "outputs": [
+    "任务拆解单",
+    "今日日报"
+   ],
+   "module": "node-matrix",
+   "executor": {
+    "skill": "cap-skill",
+    "connected": false
+   }
+  },
+  {
+   "id": "position",
+   "name": "市场定位",
+   "title": "卖给谁、凭什么、卖多少钱",
+   "mark": "定",
+   "keywords": [
+    "定位",
+    "人群",
+    "卖点",
+    "差异",
+    "价格带",
+    "竞品定位",
+    "卖给谁",
+    "市场"
+   ],
+   "duties": [
+    "定目标人群和使用场景",
+    "对比竞品找差异点",
+    "定价格带"
+   ],
+   "outputs": [
+    "定位卡",
+    "竞品对比"
+   ],
+   "module": "neural-galaxy",
+   "executor": {
+    "skill": "cap-tiktok-marketing",
+    "connected": false
+   }
+  },
+  {
+   "id": "scout",
+   "name": "排品专家",
+   "title": "选品、排品、定福利款",
+   "mark": "排",
+   "keywords": [
+    "选品",
+    "排品",
+    "福利款",
+    "引流款",
+    "利润款",
+    "爆品",
+    "货盘"
+   ],
+   "duties": [
+    "定今晚的排品顺序",
+    "挑福利款和利润款",
+    "对比同类直播间的货盘"
+   ],
+   "outputs": [
+    "排品表",
+    "货盘对比"
+   ],
+   "module": "globe",
+   "executor": {
+    "skill": "cap-tiktok-selection",
+    "connected": false
+   }
+  },
+  {
+   "id": "content",
+   "name": "话术编导",
+   "title": "开场、讲品、逼单话术",
+   "mark": "话",
+   "keywords": [
+    "话术",
+    "脚本",
+    "开场",
+    "讲品",
+    "逼单",
+    "口播",
+    "英文",
+    "翻译"
+   ],
+   "duties": [
+    "写今晚每个品的讲解话术",
+    "改开场 30 秒",
+    "出英文版对照"
+   ],
+   "outputs": [
+    "直播脚本",
+    "话术卡"
+   ],
+   "module": "pipeline",
+   "flow": "live",
+   "executor": {
+    "skill": "cap-tiktok-breakdown",
+    "connected": false
+   }
+  },
+  {
+   "id": "store",
+   "name": "场控运营",
+   "title": "开播设置、上下架、互动",
+   "mark": "控",
+   "keywords": [
+    "场控",
+    "上架",
+    "下架",
+    "开播",
+    "互动",
+    "秒杀",
+    "优惠券",
+    "直播间"
+   ],
+   "duties": [
+    "检查开播前的商品和优惠券",
+    "整理场控节奏表",
+    "记录直播间突发情况"
+   ],
+   "outputs": [
+    "开播检查单",
+    "场控节奏表"
+   ],
+   "module": "energy-flow",
+   "executor": {
+    "skill": "cap-tiktok-shop",
+    "connected": false
+   }
+  },
+  {
+   "id": "ads",
+   "name": "直播投流",
+   "title": "直播加热、看 ROAS",
+   "mark": "投",
+   "keywords": [
+    "投流",
+    "加热",
+    "gmv max",
+    "live",
+    "roas",
+    "预算",
+    "花费",
+    "广告"
+   ],
+   "duties": [
+    "核对昨晚直播的投放花费",
+    "找出亏钱的时段",
+    "给出今晚的加热建议"
+   ],
+   "outputs": [
+    "投流日报",
+    "加热建议"
+   ],
+   "module": "node-matrix",
+   "executor": {
+    "skill": "cap-tiktok-ads",
+    "connected": false
+   }
+  },
+  {
+   "id": "review",
+   "name": "直播复盘",
+   "title": "场观、转化、每个品卖得怎样",
+   "mark": "复",
+   "keywords": [
+    "复盘",
+    "场观",
+    "转化",
+    "停留",
+    "数据",
+    "哪个品",
+    "卖得"
+   ],
+   "duties": [
+    "拆昨晚的直播数据",
+    "找出掉人最多的时段",
+    "写下一场要改的三件事"
+   ],
+   "outputs": [
+    "直播复盘",
+    "改进清单"
+   ],
+   "module": "data-vortex",
+   "executor": {
+    "skill": "cap-tiktok-shop",
+    "connected": false
+   }
+  },
+  {
+   "id": "service",
+   "name": "客服专家",
+   "title": "直播后的订单和售后",
+   "mark": "客",
+   "keywords": [
+    "客服",
+    "买家",
+    "售后",
+    "退款",
+    "差评",
+    "消息",
+    "回复"
+   ],
+   "duties": [
+    "回复直播后的买家消息",
+    "整理退款原因",
+    "更新常见问题"
+   ],
+   "outputs": [
+    "售后清单",
+    "客服话术"
+   ],
+   "module": "neural-galaxy",
+   "executor": {
+    "skill": "cap-tiktok-service",
+    "connected": false
+   }
+  },
+  {
+   "id": "creative",
+   "name": "素材专家",
+   "title": "主图、场景图、短视频",
+   "mark": "素",
+   "keywords": [
+    "素材",
+    "主图",
+    "场景图",
+    "图片",
+    "生图",
+    "视频",
+    "生视频",
+    "画面",
+    "海报",
+    "模特图"
+   ],
+   "duties": [
+    "做商品主图和场景图",
+    "用商品图生成短视频",
+    "检查素材和卖点对不对得上"
+   ],
+   "outputs": [
+    "主图组",
+    "短视频素材"
+   ],
+   "module": "neon-grid",
+   "executor": {
+    "skill": "cap-comet",
+    "connected": false
+   }
+  },
+  {
+   "id": "account",
+   "name": "账号诊断",
+   "title": "看账号哪里出了问题",
+   "mark": "诊",
+   "keywords": [
+    "账号",
+    "诊断",
+    "限流",
+    "0播放",
+    "不推荐",
+    "涨粉",
+    "主页",
+    "违规",
+    "封号",
+    "权重"
+   ],
+   "duties": [
+    "检查账号主页和基础设置",
+    "看最近作品的数据哪里掉了",
+    "列出要改的三件事"
+   ],
+   "outputs": [
+    "账号诊断单",
+    "改进清单"
+   ],
+   "module": "data-vortex",
+   "executor": {
+    "skill": "cap-tiktok-operations",
+    "connected": false
+   }
+  },
+  {
+   "id": "site",
+   "name": "独立站专家",
+   "title": "建站、落地页、转化",
+   "mark": "站",
+   "keywords": [
+    "独立站",
+    "shopify",
+    "网站",
+    "落地页",
+    "转化",
+    "建站"
+   ],
+   "duties": [
+    "搭站点结构和首页",
+    "做商品落地页",
+    "检查支付和配送设置"
+   ],
+   "outputs": [
+    "站点方案",
+    "改版清单"
+   ],
+   "module": "energy-flow",
+   "executor": {
+    "skill": "cap-tiktok-site",
+    "connected": false
+   }
+  }
+ ],
+ "kpis": [
+  {
+   "key": "gmv",
+   "label": "直播成交（美元）",
+   "format": "money",
+   "prefix": "$",
+   "sim": {
+    "start": 2400,
+    "min": 0,
+    "step": 120,
+    "trend": 0.3
+   }
+  },
+  {
+   "key": "viewers",
+   "label": "场观",
+   "unit": "人",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 8600,
+    "min": 0,
+    "step": 400,
+    "trend": 0.3
+   }
+  },
+  {
+   "key": "orders",
+   "label": "直播订单",
+   "unit": "单",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 64,
+    "min": 0,
+    "step": 4,
+    "trend": 0.3
+   }
+  },
+  {
+   "key": "roas",
+   "label": "直播 ROAS",
+   "format": "num",
+   "decimals": 2,
+   "sim": {
+    "start": 2.6,
+    "min": 0.8,
+    "max": 6,
+    "step": 0.1
+   }
+  },
+  {
+   "key": "done",
+   "label": "AI 完成任务",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 0,
+    "perTask": 1
+   }
+  }
+ ],
+ "flows": [
+  {
+   "id": "live",
+   "name": "直播生产线",
+   "stages": [
+    "选品",
+    "排品",
+    "话术",
+    "开播",
+    "复盘"
+   ]
+  }
+ ],
+ "commands": {
+  "presets": [
+   "帮我定位这个直播间卖给谁",
+   "给今晚的直播排 8 个品",
+   "给福利款做 3 张直播间贴片图",
+   "诊断一下我的直播账号",
+   "写开场 30 秒的英文话术"
+  ]
+ },
+ "sim": {
+  "speed": 1
+ },
+ "live": {
+  "enabled": false,
+  "url": "data/live.json",
+  "interval": 10000,
+  "outbox": "/api/outbox"
+ }
+}

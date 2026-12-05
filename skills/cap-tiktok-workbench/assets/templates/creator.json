@@ -1,0 +1,368 @@
+{
+ "schema": "cap-workbench/1",
+ "company": {
+  "name": "示例 · 自媒体工作室",
+  "slogan": "一个人 · 八个 AI 岗位 · 内容做向全球",
+  "mark": "示",
+  "industry": "creator",
+  "markets": [],
+  "team_size": 1,
+  "audience": "self",
+  "origin": "CN"
+ },
+ "theme": {
+  "main_scene": "pipeline",
+  "palette": "neon",
+  "role_default": "energy-flow",
+  "fx": [
+   "bokeh",
+   "stars"
+  ],
+  "motion": "normal",
+  "celebrate": "confetti",
+  "opening": "reveal"
+ },
+ "roles": [
+  {
+   "id": "chief",
+   "name": "统筹助理",
+   "title": "把你的一句话拆成每个岗位的活",
+   "mark": "统",
+   "keywords": [
+    "安排",
+    "计划",
+    "汇总",
+    "日报",
+    "周报",
+    "统筹",
+    "进度",
+    "总结"
+   ],
+   "duties": [
+    "拆解你的指令",
+    "汇总各岗位进度",
+    "整理今日日报"
+   ],
+   "outputs": [
+    "任务拆解单",
+    "今日日报"
+   ],
+   "module": "node-matrix",
+   "executor": {
+    "skill": "cap-skill",
+    "connected": false
+   }
+  },
+  {
+   "id": "position",
+   "name": "市场定位",
+   "title": "卖给谁、凭什么、卖多少钱",
+   "mark": "定",
+   "keywords": [
+    "定位",
+    "人群",
+    "卖点",
+    "差异",
+    "价格带",
+    "竞品定位",
+    "卖给谁",
+    "市场"
+   ],
+   "duties": [
+    "定目标人群和使用场景",
+    "对比竞品找差异点",
+    "定价格带"
+   ],
+   "outputs": [
+    "定位卡",
+    "竞品对比"
+   ],
+   "module": "neural-galaxy",
+   "executor": {
+    "skill": "cap-tiktok-marketing",
+    "connected": false
+   }
+  },
+  {
+   "id": "topic",
+   "name": "选题策划",
+   "title": "盯热点、攒选题",
+   "mark": "题",
+   "keywords": [
+    "选题",
+    "热点",
+    "趋势",
+    "爆款",
+    "对标",
+    "灵感",
+    "话题"
+   ],
+   "duties": [
+    "扫一遍今天的热点",
+    "拆对标账号的爆款",
+    "整理选题库"
+   ],
+   "outputs": [
+    "选题清单",
+    "对标拆解"
+   ],
+   "module": "globe",
+   "executor": {
+    "skill": "cap-tiktok-social",
+    "connected": false
+   }
+  },
+  {
+   "id": "content",
+   "name": "脚本文案",
+   "title": "开头钩子、口播、标题",
+   "mark": "稿",
+   "keywords": [
+    "脚本",
+    "文案",
+    "口播",
+    "钩子",
+    "标题",
+    "封面",
+    "改写"
+   ],
+   "duties": [
+    "写口播稿",
+    "改开头钩子",
+    "起标题和封面字"
+   ],
+   "outputs": [
+    "口播稿",
+    "标题合集"
+   ],
+   "module": "pipeline",
+   "flow": "content",
+   "executor": {
+    "skill": "cap-tiktok-breakdown",
+    "connected": false
+   }
+  },
+  {
+   "id": "fans",
+   "name": "粉丝运营",
+   "title": "回评论、看数据、维护粉丝",
+   "mark": "粉",
+   "keywords": [
+    "评论",
+    "粉丝",
+    "私信",
+    "数据",
+    "播放",
+    "复盘",
+    "涨粉"
+   ],
+   "duties": [
+    "回复高赞评论",
+    "看昨天的播放数据",
+    "写一周复盘"
+   ],
+   "outputs": [
+    "评论回复稿",
+    "数据周报"
+   ],
+   "module": "data-vortex",
+   "executor": {
+    "skill": "cap-tiktok-social",
+    "connected": false
+   }
+  },
+  {
+   "id": "biz",
+   "name": "商务合作",
+   "title": "接商单、谈合作",
+   "mark": "商",
+   "keywords": [
+    "商单",
+    "合作",
+    "品牌",
+    "报价",
+    "广告",
+    "带货",
+    "变现"
+   ],
+   "duties": [
+    "整理合作线索",
+    "写报价和合作方案",
+    "跟进交付进度"
+   ],
+   "outputs": [
+    "合作线索表",
+    "报价单"
+   ],
+   "module": "neural-galaxy",
+   "executor": {
+    "skill": "cap-tiktok-marketing",
+    "connected": false
+   }
+  },
+  {
+   "id": "account",
+   "name": "账号诊断",
+   "title": "看账号哪里出了问题",
+   "mark": "诊",
+   "keywords": [
+    "账号",
+    "诊断",
+    "限流",
+    "0播放",
+    "不推荐",
+    "涨粉",
+    "主页",
+    "违规",
+    "封号",
+    "权重"
+   ],
+   "duties": [
+    "检查账号主页和基础设置",
+    "看最近作品的数据哪里掉了",
+    "列出要改的三件事"
+   ],
+   "outputs": [
+    "账号诊断单",
+    "改进清单"
+   ],
+   "module": "data-vortex",
+   "executor": {
+    "skill": "cap-tiktok-social",
+    "connected": false
+   }
+  },
+  {
+   "id": "creative",
+   "name": "素材专家",
+   "title": "主图、场景图、短视频",
+   "mark": "素",
+   "keywords": [
+    "素材",
+    "主图",
+    "场景图",
+    "图片",
+    "生图",
+    "视频",
+    "生视频",
+    "画面",
+    "海报",
+    "模特图"
+   ],
+   "duties": [
+    "做商品主图和场景图",
+    "用商品图生成短视频",
+    "检查素材和卖点对不对得上"
+   ],
+   "outputs": [
+    "主图组",
+    "短视频素材"
+   ],
+   "module": "neon-grid",
+   "executor": {
+    "skill": "cap-comet",
+    "connected": false
+   }
+  }
+ ],
+ "kpis": [
+  {
+   "key": "posts",
+   "label": "今日发布",
+   "unit": "条",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 2,
+    "min": 0,
+    "step": 1,
+    "roles": [
+     "content",
+     "creative"
+    ]
+   }
+  },
+  {
+   "key": "views",
+   "label": "今日播放",
+   "unit": "次",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 12000,
+    "min": 0,
+    "step": 900,
+    "trend": 0.4
+   }
+  },
+  {
+   "key": "fans",
+   "label": "新增粉丝",
+   "unit": "人",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 80,
+    "min": 0,
+    "step": 12,
+    "trend": 0.3
+   }
+  },
+  {
+   "key": "leads",
+   "label": "合作线索",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 1,
+    "perTask": 1,
+    "roles": [
+     "biz"
+    ]
+   }
+  },
+  {
+   "key": "done",
+   "label": "AI 完成任务",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 0,
+    "perTask": 1
+   }
+  }
+ ],
+ "flows": [
+  {
+   "id": "content",
+   "name": "内容生产线",
+   "stages": [
+    "选题",
+    "脚本",
+    "拍剪",
+    "检查",
+    "发布"
+   ]
+  }
+ ],
+ "commands": {
+  "presets": [
+   "帮我定位这个号做给谁看",
+   "找 5 个海外今天能做的选题",
+   "给这期内容做封面和 1 条短视频",
+   "诊断一下我的 YouTube 账号",
+   "把这条爆款改成我的英文口播稿"
+  ]
+ },
+ "sim": {
+  "speed": 1
+ },
+ "live": {
+  "enabled": false,
+  "url": "data/live.json",
+  "interval": 10000,
+  "outbox": "/api/outbox"
+ }
+}

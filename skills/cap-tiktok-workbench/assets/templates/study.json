@@ -1,0 +1,257 @@
+{
+ "schema": "cap-workbench/1",
+ "company": {
+  "name": "示例 · 学习研究室",
+  "slogan": "一个人 · 五个 AI 岗位 · 每天进步一点",
+  "mark": "示",
+  "industry": "study",
+  "markets": [],
+  "team_size": 1,
+  "audience": "self",
+  "origin": "CN"
+ },
+ "theme": {
+  "main_scene": "neural-galaxy",
+  "palette": "aurora",
+  "role_default": "node-matrix",
+  "fx": [
+   "stars",
+   "aurora"
+  ],
+  "motion": "calm",
+  "celebrate": "comet",
+  "opening": "reveal"
+ },
+ "roles": [
+  {
+   "id": "chief",
+   "name": "统筹助理",
+   "title": "把你的目标拆成每天能做完的事",
+   "mark": "统",
+   "keywords": [
+    "安排",
+    "计划",
+    "汇总",
+    "日报",
+    "周报",
+    "统筹",
+    "进度",
+    "总结"
+   ],
+   "duties": [
+    "拆解你的指令",
+    "汇总各岗位进度",
+    "整理今日日报"
+   ],
+   "outputs": [
+    "任务拆解单",
+    "今日日报"
+   ],
+   "module": "node-matrix",
+   "executor": {
+    "skill": "cap-tiktok-learning",
+    "connected": false
+   }
+  },
+  {
+   "id": "plan",
+   "name": "学习规划",
+   "title": "定计划、排进度",
+   "mark": "规",
+   "keywords": [
+    "计划",
+    "规划",
+    "进度",
+    "考试",
+    "目标",
+    "安排",
+    "日程"
+   ],
+   "duties": [
+    "排这周的学习计划",
+    "检查进度有没有落下",
+    "调整考前冲刺安排"
+   ],
+   "outputs": [
+    "周计划",
+    "进度表"
+   ],
+   "module": "energy-flow",
+   "executor": {
+    "skill": "cap-tiktok-learning",
+    "connected": false
+   }
+  },
+  {
+   "id": "reader",
+   "name": "资料精读",
+   "title": "读书、读论文、读文档",
+   "mark": "读",
+   "keywords": [
+    "读",
+    "书",
+    "论文",
+    "文档",
+    "资料",
+    "摘要",
+    "总结",
+    "讲解"
+   ],
+   "duties": [
+    "精读一章并写摘要",
+    "把难懂的地方讲成白话",
+    "列出要查证的说法"
+   ],
+   "outputs": [
+    "章节摘要",
+    "白话讲解"
+   ],
+   "module": "globe",
+   "executor": {
+    "skill": "cap-tiktok-learning",
+    "connected": false
+   }
+  },
+  {
+   "id": "notes",
+   "name": "笔记管家",
+   "title": "整理笔记、连成知识网",
+   "mark": "记",
+   "keywords": [
+    "笔记",
+    "知识库",
+    "obsidian",
+    "整理",
+    "卡片",
+    "复习",
+    "归档"
+   ],
+   "duties": [
+    "把今天的笔记归档",
+    "给笔记加链接",
+    "生成复习卡片"
+   ],
+   "outputs": [
+    "知识笔记",
+    "复习卡片"
+   ],
+   "module": "neural-galaxy",
+   "executor": {
+    "skill": "cap-tiktok-knowledge",
+    "connected": false
+   }
+  },
+  {
+   "id": "quiz",
+   "name": "陪练教练",
+   "title": "出题、批改、查漏",
+   "mark": "练",
+   "keywords": [
+    "练习",
+    "刷题",
+    "考我",
+    "测验",
+    "错题",
+    "批改",
+    "模拟考"
+   ],
+   "duties": [
+    "按今天学的出 5 道题",
+    "批改并讲错题",
+    "整理错题本"
+   ],
+   "outputs": [
+    "练习题",
+    "错题本"
+   ],
+   "module": "data-vortex",
+   "executor": {
+    "skill": "cap-tiktok-learning",
+    "connected": false
+   }
+  }
+ ],
+ "kpis": [
+  {
+   "key": "mins",
+   "label": "今日学习",
+   "unit": "分钟",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 45,
+    "min": 0,
+    "step": 5,
+    "trend": 0.4
+   }
+  },
+  {
+   "key": "lessons",
+   "label": "完成课时",
+   "unit": "节",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 1,
+    "perTask": 1,
+    "roles": [
+     "reader",
+     "quiz"
+    ]
+   }
+  },
+  {
+   "key": "acc",
+   "label": "练习正确率",
+   "unit": "%",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 72,
+    "min": 0,
+    "step": 2
+   }
+  },
+  {
+   "key": "streak",
+   "label": "连续打卡",
+   "unit": "天",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 6,
+    "min": 0,
+    "step": 0
+   }
+  },
+  {
+   "key": "done",
+   "label": "AI 完成任务",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 0,
+    "perTask": 1
+   }
+  }
+ ],
+ "flows": [],
+ "commands": {
+  "presets": [
+   "帮我排这周的学习计划",
+   "把这一章讲成白话",
+   "按今天学的考我 5 道题",
+   "把今天的笔记整理进知识库"
+  ]
+ },
+ "sim": {
+  "speed": 1
+ },
+ "live": {
+  "enabled": false,
+  "url": "data/live.json",
+  "interval": 10000,
+  "outbox": "/api/outbox"
+ }
+}

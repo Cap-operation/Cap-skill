@@ -1,0 +1,259 @@
+{
+ "schema": "cap-workbench/1",
+ "company": {
+  "name": "示例 · 投资研究室",
+  "slogan": "一个人 · 五个 AI 岗位 · 只做研究不喊单",
+  "mark": "示",
+  "industry": "invest",
+  "markets": [],
+  "team_size": 1,
+  "audience": "self",
+  "origin": "CN"
+ },
+ "theme": {
+  "main_scene": "data-vortex",
+  "palette": "cyber",
+  "role_default": "energy-flow",
+  "fx": [
+   "grid",
+   "scan"
+  ],
+  "motion": "calm",
+  "celebrate": "comet",
+  "opening": "boot"
+ },
+ "roles": [
+  {
+   "id": "chief",
+   "name": "统筹助理",
+   "title": "把你的一句话拆成研究任务",
+   "mark": "统",
+   "keywords": [
+    "安排",
+    "计划",
+    "汇总",
+    "日报",
+    "周报",
+    "统筹",
+    "进度",
+    "总结"
+   ],
+   "duties": [
+    "拆解你的指令",
+    "汇总各岗位进度",
+    "整理今日日报"
+   ],
+   "outputs": [
+    "任务拆解单",
+    "今日日报"
+   ],
+   "module": "node-matrix",
+   "executor": {
+    "skill": "",
+    "connected": false,
+    "note": "统筹由当前 AI 直接做；不给买卖建议"
+   }
+  },
+  {
+   "id": "news",
+   "name": "资讯速递",
+   "title": "公告、新闻、政策汇总",
+   "mark": "讯",
+   "keywords": [
+    "新闻",
+    "公告",
+    "政策",
+    "资讯",
+    "财报",
+    "快讯",
+    "消息"
+   ],
+   "duties": [
+    "汇总自选股今天的公告",
+    "整理行业新闻",
+    "标出要细看的消息"
+   ],
+   "outputs": [
+    "资讯早报",
+    "公告摘要"
+   ],
+   "module": "globe",
+   "executor": {
+    "skill": "",
+    "connected": false,
+    "note": "暂无对应模块，只模拟；只汇总公开信息，不给买卖建议"
+   }
+  },
+  {
+   "id": "research",
+   "name": "研究助理",
+   "title": "读财报、拆行业、做对比",
+   "mark": "研",
+   "keywords": [
+    "财报",
+    "研究",
+    "行业",
+    "估值",
+    "对比",
+    "基本面",
+    "研报"
+   ],
+   "duties": [
+    "读一份财报并列出关键数字",
+    "整理行业对比表",
+    "列出还没查清的问题"
+   ],
+   "outputs": [
+    "财报要点",
+    "行业对比表"
+   ],
+   "module": "neon-grid",
+   "executor": {
+    "skill": "",
+    "connected": false,
+    "note": "暂无对应模块，只模拟；只做研究整理，不给买卖建议"
+   }
+  },
+  {
+   "id": "journal",
+   "name": "复盘记录",
+   "title": "交易日记、复盘、纠错",
+   "mark": "复",
+   "keywords": [
+    "复盘",
+    "日记",
+    "记录",
+    "错误",
+    "总结",
+    "交割单",
+    "回顾"
+   ],
+   "duties": [
+    "按你的交割单写复盘",
+    "找出重复犯的错",
+    "更新复盘模板"
+   ],
+   "outputs": [
+    "复盘笔记",
+    "错误清单"
+   ],
+   "module": "node-matrix",
+   "executor": {
+    "skill": "cap-tiktok-knowledge",
+    "connected": false
+   }
+  },
+  {
+   "id": "rules",
+   "name": "纪律检查",
+   "title": "对照你自己定的规则",
+   "mark": "纪",
+   "keywords": [
+    "纪律",
+    "规则",
+    "仓位",
+    "止损",
+    "风控",
+    "检查",
+    "计划"
+   ],
+   "duties": [
+    "对照你写下的规则检查今天的操作",
+    "提醒没执行的计划",
+    "统计违反纪律的次数"
+   ],
+   "outputs": [
+    "纪律检查单"
+   ],
+   "module": "energy-flow",
+   "executor": {
+    "skill": "",
+    "connected": false,
+    "note": "暂无对应模块，只模拟；只对照你自己写的规则，不替你决定买卖"
+   }
+  }
+ ],
+ "kpis": [
+  {
+   "key": "news",
+   "label": "今日资讯",
+   "unit": "条",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 24,
+    "min": 0,
+    "step": 3
+   }
+  },
+  {
+   "key": "watch",
+   "label": "自选关注",
+   "unit": "只",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 18,
+    "min": 0,
+    "step": 0
+   }
+  },
+  {
+   "key": "notes",
+   "label": "复盘篇数",
+   "unit": "篇",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 1,
+    "perTask": 1,
+    "roles": [
+     "journal"
+    ]
+   }
+  },
+  {
+   "key": "rules",
+   "label": "纪律检查",
+   "unit": "次",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 3,
+    "perTask": 1,
+    "roles": [
+     "rules"
+    ]
+   }
+  },
+  {
+   "key": "done",
+   "label": "AI 完成任务",
+   "unit": "个",
+   "format": "int",
+   "decimals": 0,
+   "sim": {
+    "start": 0,
+    "perTask": 1
+   }
+  }
+ ],
+ "flows": [],
+ "commands": {
+  "presets": [
+   "汇总自选股今天的公告",
+   "读这份财报列出关键数字",
+   "按我的交割单写今天的复盘",
+   "对照我的规则检查今天的操作"
+  ]
+ },
+ "sim": {
+  "speed": 1
+ },
+ "live": {
+  "enabled": false,
+  "url": "data/live.json",
+  "interval": 10000,
+  "outbox": "/api/outbox"
+ }
+}

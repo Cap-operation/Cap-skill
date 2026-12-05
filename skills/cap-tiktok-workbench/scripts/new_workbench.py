@@ -36,6 +36,8 @@ SKILLS_DIR = HERE.parent.parent
 EXTRA_NOTES = [
     ('cap-tiktok-knowledge/references/why-and-framework.md', '知识库/why-and-framework.md'),
     ('cap-tiktok-knowledge/assets/vault-AGENTS.md', '知识库/vault-AGENTS.md'),
+    ('cap-tiktok-knowledge/references/opc-five-steps.md', '知识库/opc-five-steps.md'),
+    ('cap-tiktok-knowledge/assets/reuse-review.md', '知识库/reuse-review.md'),
     ('cap-tiktok-learning/assets/learning-folder/AGENTS.md', '自学/learning-AGENTS.md'),
 ]
 PALETTES = {'cyber', 'neon', 'aurora', 'amber', 'jade', 'ice'}
