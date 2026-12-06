@@ -1,0 +1,4 @@
+interface:
+  display_name: "船长OKR大师"
+  short_description: "AI OPC 跨境出海的 OKR：定季度目标、写可量的关键结果、拆给 AI 岗位、每周跟进、季末打分复盘"
+  default_prompt: "使用 $cap-tiktok-okr，帮我定这个季度的 OKR：先问我在做什么、这个季度最想改变哪件事，再给我目标和关键结果的候选，每个关键结果写清怎么量、数从哪来、交给哪个 AI 岗位。"

@@ -1,7 +1,7 @@
 {
   "product": "Cap-skill v4.0",
   "install_slug": "cap-skill",
-  "version": "4.6.0",
+  "version": "4.7.0",
   "groups": [
     {
       "name": "开店上货",
@@ -34,7 +34,8 @@
       "name": "公司管理",
       "modules": [
         "cap-tiktok-workbench",
-        "cap-tiktok-roles"
+        "cap-tiktok-roles",
+        "cap-tiktok-okr"
       ]
     },
     {
@@ -146,6 +147,15 @@
     {
       "slug": "cap-tiktok-roles",
       "display_name": "船长岗位大师",
+      "kind": "business",
+      "legacy_slug": null,
+      "requires": [
+        "cap-skill"
+      ]
+    },
+    {
+      "slug": "cap-tiktok-okr",
+      "display_name": "船长OKR大师",
       "kind": "business",
       "legacy_slug": null,
       "requires": [

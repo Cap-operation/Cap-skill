@@ -39,6 +39,10 @@ EXTRA_NOTES = [
     ('cap-tiktok-knowledge/references/opc-five-steps.md', '知识库/opc-five-steps.md'),
     ('cap-tiktok-knowledge/assets/reuse-review.md', '知识库/reuse-review.md'),
     ('cap-tiktok-learning/assets/learning-folder/AGENTS.md', '自学/learning-AGENTS.md'),
+    ('cap-tiktok-okr/references/okr-method.md', 'OKR/okr-method.md'),
+    ('cap-tiktok-okr/references/opc-okr-library.md', 'OKR/opc-okr-library.md'),
+    ('cap-tiktok-okr/references/check-in-and-review.md', 'OKR/check-in-and-review.md'),
+    ('cap-tiktok-okr/assets/okr-template.md', 'OKR/okr-template.md'),
 ]
 PALETTES = {'cyber', 'neon', 'aurora', 'amber', 'jade', 'ice'}
 KEEP_ON_UPDATE = {'data/live.json', 'vendor', 'connectors/local_config.json'}

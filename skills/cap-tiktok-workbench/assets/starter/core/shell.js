@@ -12,7 +12,7 @@
     'cap-skill': '船长总入口', 'cap-tiktok-selection': '选品大师', 'cap-tiktok-breakdown': '拆解大师', 'cap-tiktok-marketing': '营销大师',
     'cap-tiktok-ads': '投流大师', 'cap-tiktok-service': '客服大师', 'cap-tiktok-shop': '店铺经营主线', 'cap-tiktok-listing': '上架大师',
     'cap-tiktok-site': '建站大师', 'cap-tiktok-social': '社媒大师', 'cap-tiktok-traffic': '流量大师', 'cap-tiktok-roles': '岗位大师',
-    'cap-tiktok-workbench': '工作台大师', 'cap-tiktok-payments': '收款大师',
+    'cap-tiktok-workbench': '工作台大师', 'cap-tiktok-payments': '收款大师', 'cap-tiktok-okr': 'OKR大师',
     'cap-tiktok-learning': '自学大师', 'cap-tiktok-knowledge': 'Obsidian搭建', 'cap-tiktok-operations': '运营诊断', 'cap-comet': '素材大师'
   };
   function masterName(skill) { return MASTER[skill] || (skill ? '对应的船长大师' : ''); }

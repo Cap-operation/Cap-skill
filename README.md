@@ -12,7 +12,7 @@
 npx skills add Cap-operation/Cap-skill
 ```
 
-按提示选择你使用的 AI 客户端，并**选中全部 25 个技能**（模块之间互相引用，需装在同一目录）。
+按提示选择你使用的 AI 客户端，并**选中全部 26 个技能**（模块之间互相引用，需装在同一目录）。
 
 **手动安装（只需 Git 和 Python 3）**：
 
@@ -32,7 +32,7 @@ py -3 scripts\install.py install --dest %USERPROFILE%\.claude\skills --dry-run
 py -3 scripts\install.py install --dest %USERPROFILE%\.claude\skills
 ```
 
-PowerShell 里把 `%USERPROFILE%` 换成 `$HOME`。装好后运行一次 `status`（见下文“检查更新”），确认 25 个模块都是“已是最新”。
+PowerShell 里把 `%USERPROFILE%` 换成 `$HOME`。装好后运行一次 `status`（见下文“检查更新”），确认 26 个模块都是“已是最新”。
 
 `--dest` 换成你的客户端技能目录：Claude Code 为 `~/.claude/skills`；Codex 等客户端以其文档中的技能目录为准。安装器不会删除任何文件：遇到你改过的模块会停下报告冲突；旧版 `captain-tiktok*` 只在加 `--disable-legacy` 时移入备份目录。回滚：
 
@@ -81,11 +81,12 @@ python3 scripts/install.py install --dest ~/.claude/skills   # 更新
 | `cap-tiktok-listing` | 船长上架大师 | 商品采集、优化、核价、经 DSers 推送到 Shopify / Wix；TikTok Shop 只出资料包，原生上架由店铺经营负责 |
 | `cap-tiktok-ads` | 船长投流大师 | TikTok 官方广告 MCP、Ads/Smart+、GMV Max、分析与授权执行；Meta、Google、亚马逊等平台报表只读诊断 |
 | `cap-tiktok-service` | 船长客服大师 | 客服十能力域、Chatwoot、知识库、人工交接 |
-| `cap-tiktok-workbench` | 船长工作台大师 | 按四步走：看样子（挂上公司名字，挑首页画面和配色）→ 定公司（市场和 AI 岗位，直接生成）→ 调到满意 → 交付；用零件库和 GitHub 开源项目拼出炫酷的 OPC 工作台，先模拟调试，交付后可选接数据插座和执行插座 |
+| `cap-tiktok-workbench` | 船长工作台大师 | 按八步走：摸清楚（定位卡）→ 看样子 → 定公司 → 调到满意 → 交付 → 接工具 → 自检 → 知识库；11 个出海场景模板，跨境卖货默认带市场定位、选品、素材制作、账号诊断、独立站五个核心岗位 |
 | `cap-tiktok-traffic` | 船长流量大师 | 独立站 SEO 与 GEO：被谷歌搜到、被 ChatGPT 等 AI 推荐；中文体检结论与修复清单；随包 SEO 33 项、GEO 16 项方法，另装完整版检测程序时自动抓取打分 |
 | `cap-tiktok-marketing` | 船长营销大师 | 客户研究、卖点、文案、促销定价、转化优化、邮件短信、上新与复购（27 项方法） |
 | `cap-tiktok-social` | 船长社媒大师 | 找爆款与趋势、拆竞品和达人、挖评论、Instagram 与 YouTube 运营（37 项方法） |
 | `cap-tiktok-roles` | 船长岗位大师 | 经营报告、现金流、库存、对账、采购、合同初审、招聘与 SOP（43 项方法） |
+| `cap-tiktok-okr` | 船长OKR大师 | 季度 OKR：按出海场景库给目标和关键结果候选，每个关键结果写清怎么量、数从哪来、交给哪个 AI 岗位；每周跟进、季末打分复盘、存进知识库 |
 | `cap-tiktok-knowledge` | Obsidian搭建 | Obsidian 知识库：讲清好处、跨境电商学员推荐框架、需求诊断、资料加工、星空图谱、长期复用 |
 | `cap-tiktok-learning` | 船长自学大师 | 一对一交互式学习：学习计划、一课一个文件、检查站、按回答推进、下次接着学；学会的可沉淀进知识库 |
 | `cap-tiktok-shop` | 店铺经营主线 | 市场、主体、注册、合规、上线、定价、达人、履约、财务 |

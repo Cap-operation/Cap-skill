@@ -13,6 +13,7 @@ description: "船长岗位大师：把跨境电商公司的后台岗位 AI 化�
 - **钱怎么分**：TikTok Shop 的结算、回款、订单利润归[店铺经营主线](../cap-tiktok-shop/SKILL.md)的财务（[finance-sop](../cap-tiktok-shop/references/finance-sop.md)）；公司层面的多渠道月结、现金流、预算归本模块，其中 TikTok Shop 那部分直接引用店铺篇的结算口径和[利润口径](../cap-skill/references/profit.md)，不另算一套。
 - **货从哪来**：找货源、比供应商、拿样谈价归本模块的采购（供应商资质核查、供应商评估、采购优化、供应商管理）；[选品大师](../cap-tiktok-selection/SKILL.md)只评估商品值不值得卖。
 - 把这些岗位做成工作台上的 AI 员工，归[工作台大师](../cap-tiktok-workbench/SKILL.md)。
+- 定季度 OKR、每周 OKR 跟进、季末打分归[OKR大师](../cap-tiktok-okr/SKILL.md)；本模块的绩效评估不直接拿 OKR 分数定奖金。
 
 ## Cap 规则（覆盖参考库原文）
 
