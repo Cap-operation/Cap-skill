@@ -1,12 +1,13 @@
 {
   "product": "Cap-skill v4.0",
   "install_slug": "cap-skill",
-  "version": "4.8.0",
+  "version": "4.9.0",
   "groups": [
     {
       "name": "开店上货",
       "modules": [
         "cap-tiktok-selection",
+        "cap-tiktok-customs",
         "cap-tiktok-site",
         "cap-tiktok-listing",
         "cap-tiktok-shop",
@@ -58,6 +59,15 @@
     {
       "slug": "cap-tiktok-selection",
       "display_name": "船长选品大师",
+      "kind": "business",
+      "legacy_slug": null,
+      "requires": [
+        "cap-skill"
+      ]
+    },
+    {
+      "slug": "cap-tiktok-customs",
+      "display_name": "船长海关大师",
       "kind": "business",
       "legacy_slug": null,
       "requires": [

@@ -67,6 +67,7 @@ description: "船长选品大师。为 TikTok Shop 或独立站跨境商家按�
 - 第一层：TikTok Shop 卖家中心、搜索分析、Creative Center 等官方数据与当前规则；用户自己的后台导出和真实记录。
 - 第二层：FastMoss 等第三方研究数据，属估值，不是官方结算。
 - FastMoss 是**可选**依赖，不随本包分发，需另行安装与登录；用法见 [FastMoss 适配](references/fastmoss-adapter.md)。
+- 国家级的进口盘子、走势和来源国：需要时交给[船长海关大师](../cap-tiktok-customs/SKILL.md)取各国海关统计，结果作为第 3、4、6 环节的一条独立证据。它是品类口径（6 位 HS 编码）的官方统计，不代表平台销量，不能单独撑起结论；评分仍只按本模块的评分文件。
 
 降级路径：
 

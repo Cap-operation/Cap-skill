@@ -12,7 +12,7 @@
 npx skills add Cap-operation/Cap-skill
 ```
 
-按提示选择你使用的 AI 客户端，并**选中全部 27 个技能**（模块之间互相引用，需装在同一目录）。
+按提示选择你使用的 AI 客户端，并**选中全部 28 个技能**（模块之间互相引用，需装在同一目录）。
 
 **手动安装（只需 Git 和 Python 3）**：
 
@@ -32,7 +32,7 @@ py -3 scripts\install.py install --dest %USERPROFILE%\.claude\skills --dry-run
 py -3 scripts\install.py install --dest %USERPROFILE%\.claude\skills
 ```
 
-PowerShell 里把 `%USERPROFILE%` 换成 `$HOME`。装好后运行一次 `status`（见下文“检查更新”），确认 27 个模块都是“已是最新”。
+PowerShell 里把 `%USERPROFILE%` 换成 `$HOME`。装好后运行一次 `status`（见下文“检查更新”），确认 28 个模块都是“已是最新”。
 
 `--dest` 换成你的客户端技能目录：Claude Code 为 `~/.claude/skills`；Codex 等客户端以其文档中的技能目录为准。安装器不会删除任何文件：遇到你改过的模块会停下报告冲突；旧版 `captain-tiktok*` 只在加 `--disable-legacy` 时移入备份目录。回滚：
 
@@ -76,6 +76,7 @@ python3 scripts/install.py install --dest ~/.claude/skills   # 更新
 |---|---|---|
 | `cap-skill` | 总入口 | 场景判断、路由、共用规则（交接约定、利润口径、宿主适配） |
 | `cap-tiktok-selection` | 船长选品大师 | 八环节选品、100 分评分、FastMoss 可选 |
+| `cap-tiktok-customs` | 船长海关大师 | 查各国海关统计：目标国近几年进口多少、涨没涨、从哪进、中国占多少，中国出口去向，全球进口国排名，找 HS 编码；数据来自联合国商品贸易统计数据库，只到国家和 6 位编码，不花钱、不用另装程序 |
 | `cap-tiktok-breakdown` | 船长拆解大师 | 参考文案拆解、钩子、中文口播、多版本 |
 | `cap-tiktok-creative` | 船长素材大师 | 商品主图、场景图、AI 短视频、混剪带货成片和字幕；用自己的模型 Key，报价点头才生成；素材程序随模块带着，第一次用时装到主目录的 `CaptainBackup`，Key 和作品不进技能文件夹 |
 | `cap-tiktok-site` | 船长建站大师 | 独立站 / 承接页，Shopify 与 Sites 分路径 |
