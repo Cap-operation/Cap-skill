@@ -1,7 +1,7 @@
 {
   "product": "Cap-skill v4.0",
   "install_slug": "cap-skill",
-  "version": "4.7.0",
+  "version": "4.8.0",
   "groups": [
     {
       "name": "开店上货",
@@ -17,6 +17,7 @@
       "name": "内容引流",
       "modules": [
         "cap-tiktok-breakdown",
+        "cap-tiktok-creative",
         "cap-tiktok-social",
         "cap-tiktok-marketing",
         "cap-tiktok-ads",
@@ -66,6 +67,15 @@
     {
       "slug": "cap-tiktok-breakdown",
       "display_name": "船长拆解大师",
+      "kind": "business",
+      "legacy_slug": null,
+      "requires": [
+        "cap-skill"
+      ]
+    },
+    {
+      "slug": "cap-tiktok-creative",
+      "display_name": "船长素材大师",
       "kind": "business",
       "legacy_slug": null,
       "requires": [
@@ -155,7 +165,7 @@
     },
     {
       "slug": "cap-tiktok-okr",
-      "display_name": "船长OKR大师",
+      "display_name": "船长OKR管理大师",
       "kind": "business",
       "legacy_slug": null,
       "requires": [
@@ -164,7 +174,7 @@
     },
     {
       "slug": "cap-tiktok-knowledge",
-      "display_name": "Obsidian搭建",
+      "display_name": "船长知识库大师",
       "kind": "business",
       "legacy_slug": null,
       "requires": [

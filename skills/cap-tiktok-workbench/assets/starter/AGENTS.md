@@ -46,7 +46,7 @@
 | 搭知识库：好处怎么讲、推荐框架、放进知识库的规矩 | `给AI看的说明/知识库/why-and-framework.md`、`给AI看的说明/知识库/vault-AGENTS.md` |
 | 一对一自学的规矩 | `给AI看的说明/自学/learning-AGENTS.md` |
 | 自检：四个维度、怎么写改进方案 | `给AI看的说明/self-check.md` |
-| 素材专家怎么真的出图出视频（素材大师 + APIMart、仙宫云 ComfyUI） | `给AI看的说明/connect-creative.md` |
+| 素材专家怎么真的出图出视频（船长素材大师、仙宫云 ComfyUI） | `给AI看的说明/connect-creative.md` |
 | 不是卖货的场景接什么（自媒体、学习、投资研究等） | `给AI看的说明/connect-beyond-ecommerce.md` |
 | 定位卡是什么、投资研究的边界 | `给AI看的说明/scenario-discovery.md` |
 | 定 OKR、每周跟进、季末打分 | `给AI看的说明/OKR/okr-method.md`、`给AI看的说明/OKR/opc-okr-library.md`、`给AI看的说明/OKR/check-in-and-review.md`、`给AI看的说明/OKR/okr-template.md` |
@@ -117,7 +117,7 @@
 4. **接进工作台**：在本文件夹的 `CLAUDE.md`“老板自己的长期要求”下写上知识库路径和“派活前先查知识库、标出处、没有就说没有”；快捷指令加一条“按我的知识库：……”；说明书记知识库位置。
 5. **感受帮助**：拿同一个真问题，不看知识库答一次、只用知识库答一次，并排给他看，指出哪几条用上了他自己的做法和出处；问他哪份拿去就能用，记进知识库的 `复盘/`。差别不明显就照实说，回第 1 步补资料。
 
-装了 Cap-skill 的，也可以新开一个对话说“带我搭知识库”，由「Obsidian搭建」带着做。
+装了 Cap-skill 的，也可以新开一个对话说“带我搭知识库”，由「船长知识库大师」带着做。
 
 ## 路线 7：用 AI 一对一自学（3 步）
 

@@ -87,7 +87,7 @@ AI 岗位（6 个小人）：统筹助理｜选品专家｜内容专家｜投流
 | 统筹助理 | `cap-skill` | 拆解指令、汇总日报 | — |
 | 市场定位 | `cap-tiktok-marketing`（TikTok Shop 的店铺定位和资金按店铺经营主线的定位与资金） | 人群、卖点、差异点、价格带草案 | — |
 | 选品专家 | `cap-tiktok-selection` | 候选清单、评分、测试方案 | 采购、拿样 |
-| 素材专家 | `cap-comet`（船长素材大师，要单独安装，不在 Cap-skill 安装包里）；没装时只模拟 | 出图方案、提示词、预估费用 | 每次真实生成（会扣 APIMart 余额或仙宫云机时费） |
+| 素材专家 | `cap-tiktok-creative`（船长素材大师，在 Cap-skill 安装包里；旧工作台里写的 `cap-comet` 也按它对接）；素材程序没装好、没填 Key 时只模拟 | 出图方案、提示词、预估费用 | 每次真实生成（会扣 APIMart 余额或仙宫云机时费） |
 | 账号诊断 | 按平台：TikTok 账号 → `cap-tiktok-operations`；Instagram、YouTube 等 → `cap-tiktok-social` | 诊断单、改进清单 | 改账号设置、发布 |
 | 内容专家 | `cap-tiktok-breakdown` | 脚本、钩子、多版本 | 发布 |
 | 亚马逊模板的 Listing 专家（`id` 是 `content`） | `cap-tiktok-marketing` | 标题、五点、A+ 文案初稿 | 写入亚马逊后台 |

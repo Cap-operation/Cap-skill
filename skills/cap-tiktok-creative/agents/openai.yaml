@@ -1,0 +1,4 @@
+interface:
+  display_name: "船长素材大师"
+  short_description: "商品主图、场景图、AI 短视频、混剪带货成片；用自己的模型 Key，报价点头才生成"
+  default_prompt: "使用 $cap-tiktok-creative，帮我把这件商品做成主图和场景图：先找到素材程序，看商品图，给两版方案和价格，等我点头再生成。"

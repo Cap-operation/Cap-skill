@@ -17,6 +17,7 @@
 | 项目 | 许可 | 打包位置与改动 |
 |---|---|---|
 | [Claw-Empire](https://github.com/GreenSheep01201/claw-empire)（GreenSheep01201，提交 `66a24ea7df2435ef897c48c147deb7ec572c01c2`） | Apache-2.0 | `skills/cap-tiktok-workbench/assets/parts/pixel-office/`：家具绘制代码（经船长OPC工作台从 PixiJS 改写为 Canvas 2D，再改为按岗位数自动布局）与 60 张角色像素图（等比缩小到 160px 高，未改画面内容）。完整许可证在该目录 `LICENSE`，来源说明在 `part.js` 文件头。原工作台中的第三方动漫形象图未打包。 |
+| 船长电商素材产出大师 0.3.17 独立版（船长电商的合作老师制作） | 包内没有单独的许可证文件；由船长电商取得后随本模块分发 | `skills/cap-tiktok-creative/assets/creative-program.zip`：原样打包，未解开、未改动（SHA-256 `741ea2667bd07271cce322e20ae765bebf8ad1e3db1c6186257c3c8ba15da2f2`），第一次使用时由模块的安装脚本解到使用者本机。程序运行时用使用者自己的模型接口账户；Mac 上首次运行可能按程序自带的校验值下载一份 Python 运行环境。 |
 
 | [claude-seo](https://github.com/AgriciDaniel/claude-seo)（AgriciDaniel，提交 `cca7e4a`） | MIT | `skills/cap-tiktok-traffic/references/library/claude-seo/`：33 项技能与 19 个子助手的 Markdown 正文（删去了原作者要求在结果末尾附加的社群推广段落） |
 | [geo-seo-claude](https://github.com/zubair-trabzada/geo-seo-claude)（Zubair Trabzada，提交 `989cae0`） | MIT | `skills/cap-tiktok-traffic/references/library/geo-seo-claude/`：16 项技能与 5 个子助手 |
