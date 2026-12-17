@@ -12,7 +12,7 @@
 npx skills add Cap-operation/Cap-skill
 ```
 
-按提示选择你使用的 AI 客户端，并**选中全部 28 个技能**（模块之间互相引用，需装在同一目录）。
+按提示选择你使用的 AI 客户端，并**选中全部 29 个技能**（模块之间互相引用，需装在同一目录）。
 
 **手动安装（只需 Git 和 Python 3）**：
 
@@ -32,7 +32,7 @@ py -3 scripts\install.py install --dest %USERPROFILE%\.claude\skills --dry-run
 py -3 scripts\install.py install --dest %USERPROFILE%\.claude\skills
 ```
 
-PowerShell 里把 `%USERPROFILE%` 换成 `$HOME`。装好后运行一次 `status`（见下文“检查更新”），确认 28 个模块都是“已是最新”。
+PowerShell 里把 `%USERPROFILE%` 换成 `$HOME`。装好后运行一次 `status`（见下文“检查更新”），确认 29 个模块都是“已是最新”。
 
 `--dest` 换成你的客户端技能目录：Claude Code 为 `~/.claude/skills`；Codex 等客户端以其文档中的技能目录为准。安装器不会删除任何文件：遇到你改过的模块会停下报告冲突；旧版 `captain-tiktok*` 只在加 `--disable-legacy` 时移入备份目录。回滚：
 
@@ -89,6 +89,7 @@ python3 scripts/install.py install --dest ~/.claude/skills   # 更新
 | `cap-tiktok-social` | 船长社媒大师 | 找爆款与趋势、拆竞品和达人、挖评论、Instagram 与 YouTube 运营（37 项方法） |
 | `cap-tiktok-roles` | 船长岗位大师 | 经营报告、现金流、库存、对账、采购、合同初审、招聘与 SOP（43 项方法） |
 | `cap-tiktok-okr` | 船长OKR管理大师 | 季度 OKR：按出海场景库给目标和关键结果候选，每个关键结果写清怎么量、数从哪来、交给哪个 AI 岗位；每周跟进、季末打分复盘、存进知识库 |
+| `cap-tiktok-handoff` | 以防万一 | 防止 AI 上做的项目丢失：激活一次，把本机 Claude Code 和 Codex 的对话按项目整理成交接说明和总表，抢救只在隐藏临时区和网页上的成果，装上“干完活自动记进度”等三条规矩和每周补漏的定时任务；账号到期、换 Codex、换电脑都能接着干 |
 | `cap-tiktok-knowledge` | 船长知识库大师 | Obsidian 知识库：讲清好处、跨境电商学员推荐框架、需求诊断、资料加工、星空图谱、长期复用 |
 | `cap-tiktok-learning` | 船长自学大师 | 一对一交互式学习：学习计划、一课一个文件、检查站、按回答推进、下次接着学；学会的可沉淀进知识库 |
 | `cap-tiktok-shop` | 店铺经营主线 | 市场、主体、注册、合规、上线、定价、达人、履约、财务 |

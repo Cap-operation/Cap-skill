@@ -1,0 +1,4 @@
+interface:
+  display_name: "以防万一"
+  short_description: "防止 AI 上做的项目丢失：按项目整理交接说明，装好自动记进度的规矩，账号到期、换 Codex、换电脑都能接着干"
+  default_prompt: "使用 $cap-tiktok-handoff，帮我激活以防万一：先体检，再把这台电脑上的 AI 对话按项目整理成交接说明，装好规矩和定时任务，最后告诉我哪些项目做到一半。"
