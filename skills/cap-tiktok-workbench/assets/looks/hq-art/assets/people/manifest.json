@@ -1,0 +1,1673 @@
+{
+  "version": 1,
+  "units": "1 = 人物身高（脚底到头顶约 0.95–1.0），glTF Y 向上，脚底在原点，人物面朝 +Z",
+  "skeleton": {
+    "shared": true,
+    "bones": [
+      "root",
+      "hips",
+      "spine",
+      "chest",
+      "neck",
+      "head",
+      "upper_arm.L",
+      "forearm.L",
+      "hand.L",
+      "prop.L",
+      "upper_arm.R",
+      "forearm.R",
+      "hand.R",
+      "prop.R",
+      "card",
+      "cup",
+      "thigh.L",
+      "shin.L",
+      "foot.L",
+      "thigh.R",
+      "shin.R",
+      "foot.R"
+    ],
+    "note": "所有模型骨头名字、层级、静止位置完全一样，一个模型的动作可以直接给另一个模型用。three.js 加载后节点名里的点会被去掉（prop.L → propL，upper_arm.L → upper_armL），用 getObjectByName 时注意。"
+  },
+  "materials": {
+    "body": "顶点色（COLOR_0），粗糙度 0.6",
+    "glow": "顶点色 + 自发光（光圈、总调度的指南针）；老板没有光圈，只有 body"
+  },
+  "seated": {
+    "seat_top": 0.145,
+    "keyboard_top": 0.3,
+    "note": "typing / stretch 是坐姿：胯部下降 0.14，脚仍踩在地面（y=0）；凳面高 0.145、键盘面高约 0.30、桌子在人前方约 0.2"
+  },
+  "in_place": "walk 是原地踏步（不带位移），由网页移动模型；1 秒走两步（左右各一步）",
+  "card_cup": "card_item / cup_item 是两个独立小网格（共用 body 材质），顶点色白色：改颜色就改它们 geometry 的 color 属性，显示/隐藏用 .visible；动作里也会按 default_visible_in_clips 自动缩放显示",
+  "clips": [
+    {
+      "name": "idle",
+      "seconds": 2.0,
+      "loop": true,
+      "desc": "站立呼吸转头（大师举着手持物，员工双手下垂）"
+    },
+    {
+      "name": "typing",
+      "seconds": 1.0,
+      "loop": true,
+      "desc": "坐姿打字"
+    },
+    {
+      "name": "walk",
+      "seconds": 1.0,
+      "loop": true,
+      "desc": "走路，双手胸前拿卡片"
+    },
+    {
+      "name": "handover",
+      "seconds": 0.8,
+      "loop": false,
+      "desc": "伸右手递出卡片再收回"
+    },
+    {
+      "name": "drink",
+      "seconds": 1.5,
+      "loop": false,
+      "desc": "站着端杯喝一口"
+    },
+    {
+      "name": "stretch",
+      "seconds": 1.5,
+      "loop": false,
+      "desc": "坐着伸懒腰"
+    },
+    {
+      "name": "point",
+      "seconds": 1.2,
+      "loop": true,
+      "desc": "站着右手指向前方"
+    },
+    {
+      "name": "nod",
+      "seconds": 0.8,
+      "loop": false,
+      "desc": "点头两下"
+    }
+  ],
+  "room_note": "大师房间号取自文件名编号（master-15 → 15），员工和老板未分配（null），请按楼层实际改",
+  "models": [
+    {
+      "file": "master-15.glb",
+      "id": "master-15",
+      "role": "master",
+      "label": "市场分析",
+      "room": 15,
+      "gender": "f",
+      "halo": true,
+      "height": 0.965,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 7500,
+      "materials": 2,
+      "bytes": 290384,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "clipboard"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "master-03.glb",
+      "id": "master-03",
+      "role": "master",
+      "label": "选品",
+      "room": 3,
+      "gender": "m",
+      "halo": true,
+      "height": 1.006,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 7896,
+      "materials": 2,
+      "bytes": 300568,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "cards",
+            "magnifier"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "master-04.glb",
+      "id": "master-04",
+      "role": "master",
+      "label": "素材",
+      "room": 4,
+      "gender": "m",
+      "halo": true,
+      "height": 0.997,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 7724,
+      "materials": 2,
+      "bytes": 295612,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "camera",
+            "bag"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "master-05.glb",
+      "id": "master-05",
+      "role": "master",
+      "label": "投流",
+      "room": 5,
+      "gender": "f",
+      "halo": true,
+      "height": 0.965,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 7344,
+      "materials": 2,
+      "bytes": 286352,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "tablet"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "master-12.glb",
+      "id": "master-12",
+      "role": "master",
+      "label": "自媒体",
+      "room": 12,
+      "gender": "f",
+      "halo": true,
+      "height": 0.965,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 7300,
+      "materials": 2,
+      "bytes": 285224,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "phone"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "master-08.glb",
+      "id": "master-08",
+      "role": "master",
+      "label": "知识库",
+      "room": 8,
+      "gender": "f",
+      "halo": true,
+      "height": 0.965,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 7464,
+      "materials": 2,
+      "bytes": 289376,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "books"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "master-06.glb",
+      "id": "master-06",
+      "role": "master",
+      "label": "总调度",
+      "room": 6,
+      "gender": "m",
+      "halo": true,
+      "height": 0.962,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 7116,
+      "materials": 2,
+      "bytes": 280592,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "compass"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "master-10.glb",
+      "id": "master-10",
+      "role": "master",
+      "label": "客户管理",
+      "room": 10,
+      "gender": "f",
+      "halo": true,
+      "height": 0.999,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 7808,
+      "materials": 2,
+      "bytes": 297992,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "tablet"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "master-07.glb",
+      "id": "master-07",
+      "role": "master",
+      "label": "财务",
+      "room": 7,
+      "gender": "m",
+      "halo": true,
+      "height": 0.962,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 7064,
+      "materials": 2,
+      "bytes": 279628,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "calculator",
+            "folder"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "master-11.glb",
+      "id": "master-11",
+      "role": "master",
+      "label": "独立站",
+      "room": 11,
+      "gender": "m",
+      "halo": true,
+      "height": 0.962,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 6904,
+      "materials": 2,
+      "bytes": 275500,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        },
+        "props": {
+          "bones": [
+            "prop.L",
+            "prop.R"
+          ],
+          "items": [
+            "laptop"
+          ],
+          "default_visible_in_clips": [
+            "idle"
+          ],
+          "note": "大师手持物在主网格里，挂在这两根骨头上，其余动作里骨头缩成 0.001 藏起来"
+        }
+      },
+      "idle_pose": "举着手持物（大师专用）",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "staff-m1.glb",
+      "id": "staff-m1",
+      "role": "staff",
+      "label": "员工·白衬衫",
+      "room": null,
+      "gender": "m",
+      "halo": true,
+      "height": 0.961,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 3078,
+      "materials": 2,
+      "bytes": 183576,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        }
+      },
+      "idle_pose": "双手自然下垂",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "staff-m2.glb",
+      "id": "staff-m2",
+      "role": "staff",
+      "label": "员工·浅蓝衬衫",
+      "room": null,
+      "gender": "m",
+      "halo": true,
+      "height": 0.998,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 3178,
+      "materials": 2,
+      "bytes": 186052,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        }
+      },
+      "idle_pose": "双手自然下垂",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "staff-m3.glb",
+      "id": "staff-m3",
+      "role": "staff",
+      "label": "员工·灰针织衫",
+      "room": null,
+      "gender": "m",
+      "halo": true,
+      "height": 0.961,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 3006,
+      "materials": 2,
+      "bytes": 181700,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        }
+      },
+      "idle_pose": "双手自然下垂",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "staff-m4.glb",
+      "id": "staff-m4",
+      "role": "staff",
+      "label": "员工·藏青西装",
+      "room": null,
+      "gender": "m",
+      "halo": true,
+      "height": 0.961,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 3282,
+      "materials": 2,
+      "bytes": 188848,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        }
+      },
+      "idle_pose": "双手自然下垂",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "staff-f1.glb",
+      "id": "staff-f1",
+      "role": "staff",
+      "label": "员工·白衬衫半裙",
+      "room": null,
+      "gender": "f",
+      "halo": true,
+      "height": 0.964,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 3310,
+      "materials": 2,
+      "bytes": 189596,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        }
+      },
+      "idle_pose": "双手自然下垂",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "staff-f2.glb",
+      "id": "staff-f2",
+      "role": "staff",
+      "label": "员工·浅蓝衬衫",
+      "room": null,
+      "gender": "f",
+      "halo": true,
+      "height": 0.962,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 3294,
+      "materials": 2,
+      "bytes": 188920,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        }
+      },
+      "idle_pose": "双手自然下垂",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "staff-f3.glb",
+      "id": "staff-f3",
+      "role": "staff",
+      "label": "员工·灰针织衫半裙",
+      "room": null,
+      "gender": "f",
+      "halo": true,
+      "height": 0.962,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 3342,
+      "materials": 2,
+      "bytes": 190000,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        }
+      },
+      "idle_pose": "双手自然下垂",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "staff-f4.glb",
+      "id": "staff-f4",
+      "role": "staff",
+      "label": "员工·藏青西装",
+      "room": null,
+      "gender": "f",
+      "halo": true,
+      "height": 0.964,
+      "height_with_halo": 1.068,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 3394,
+      "materials": 2,
+      "bytes": 191920,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        }
+      },
+      "idle_pose": "双手自然下垂",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "file": "boss.glb",
+      "id": "boss",
+      "role": "boss",
+      "label": "老板",
+      "room": null,
+      "gender": "m",
+      "halo": false,
+      "height": 0.961,
+      "height_with_halo": null,
+      "seat_top": 0.145,
+      "keyboard_top": 0.3,
+      "tris": 3266,
+      "materials": 1,
+      "bytes": 187904,
+      "hideable": {
+        "card": {
+          "mesh": "card_item",
+          "bone": "card",
+          "default_visible_in_clips": [
+            "walk",
+            "handover"
+          ]
+        },
+        "cup": {
+          "mesh": "cup_item",
+          "bone": "cup",
+          "default_visible_in_clips": [
+            "drink"
+          ]
+        }
+      },
+      "idle_pose": "双手自然下垂",
+      "clips": [
+        {
+          "name": "idle",
+          "seconds": 2.0,
+          "loop": true
+        },
+        {
+          "name": "typing",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "seconds": 1.0,
+          "loop": true
+        },
+        {
+          "name": "handover",
+          "seconds": 0.8,
+          "loop": false
+        },
+        {
+          "name": "drink",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "stretch",
+          "seconds": 1.5,
+          "loop": false
+        },
+        {
+          "name": "point",
+          "seconds": 1.2,
+          "loop": true
+        },
+        {
+          "name": "nod",
+          "seconds": 0.8,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}

@@ -2,7 +2,7 @@ window.WB_COMPANY = {
   "schema": "cap-workbench/1",
   "company": {
     "name": "DEMO 宠物饰品出海",
-    "slogan": "一个人 · 六个 AI 岗位 · 卖向东南亚",
+    "slogan": "一个人 · 六个 AI 岗位 · 卖向海外",
     "mark": "D",
     "industry": "tiktok-shop",
     "markets": ["MY", "TH", "PH"],
@@ -59,14 +59,14 @@ window.WB_COMPANY = {
     { "id": "content", "name": "内容生产线", "stages": ["素材", "脚本", "制作", "检验", "分发"] }
   ],
   "commands": {
-    "placeholder": "一句话给团队派活，比如：找 5 个马来西亚的爆品",
-    "presets": ["找 5 个马来西亚的爆品", "给新品写 3 条带货脚本", "看下今天广告花费", "整理昨天的差评", "算一下本周利润"]
+    "placeholder": "一句话给团队派活，比如：找 5 个能先测的新品",
+    "presets": ["找 5 个能先测的新品", "给新品写 3 条带货脚本", "看下今天广告花费", "整理昨天的差评", "算一下本周利润"]
   },
   "sim": {
     "speed": 1,
     "autoGap": 14000,
     "seedTasks": [
-      { "roleId": "scout", "title": "扫描马来西亚宠物类目热销榜" },
+      { "roleId": "scout", "title": "扫描目标市场热销榜" },
       { "roleId": "content", "title": "改写猫咪项圈爆款脚本" }
     ]
   },

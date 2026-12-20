@@ -98,7 +98,7 @@
         '</section>' +
       '</main>' +
       '<footer class="wb-cmd"><span class="wb-cmd-label">老板下令 ›</span>' +
-        '<input id="wb-input" placeholder="' + esc((c.commands && c.commands.placeholder) || '一句话给团队派活，比如：找 5 个马来西亚的爆品') + '" maxlength="120" />' +
+        '<input id="wb-input" placeholder="' + esc((c.commands && c.commands.placeholder) || '一句话给团队派活，比如：找 5 个能先测的新品') + '" maxlength="120" />' +
         '<div class="chips" id="wb-presets"></div><button class="go" id="wb-go">派活</button></footer>' +
       '<div class="chooser" id="wb-chooser"></div>' +
       '<div class="drawer-mask" id="wb-mask"></div>' +

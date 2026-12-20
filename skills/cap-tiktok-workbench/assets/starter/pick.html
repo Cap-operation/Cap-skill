@@ -75,7 +75,12 @@
     var cfg = window.WB_COMPANY || {}, base = cfg.theme || {}, q = new URLSearchParams(location.search);
     var NAME = (cfg.company && cfg.company.name) || '我的 OPC 公司';
     function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-    var SCENES = { 'pixel-office': '像素办公室', 'globe': '全球市场', 'neon-grid': '霓虹赛博', 'neural-galaxy': '神经星河', 'data-vortex': '数据漩涡', 'node-matrix': '信号总线', 'energy-flow': '能量流体', 'pipeline': '流水线' };
+    var MAIN_SCENES = { 'pixel-office': '像素办公室', 'globe': '全球市场', 'neon-grid': '霓虹赛博', 'neural-galaxy': '神经星河', 'data-vortex': '数据漩涡', 'node-matrix': '信号总线', 'energy-flow': '能量流体', 'pipeline': '流水线' };
+    // 开场二选一定下的首页画面（theme.look）：hq-art/ 或 opc-pixel/ 里的整页画面，不再回画廊换首页
+    var LOOK = base.look || '';
+    var LOOK_NAMES = { 'hq-art': '2027船长3D工作台', 'opc-pixel': '船长OPC超级个体' };
+    // pick.html?only=company：只问第 2 步（卖到哪、要哪些岗位），开场选过画面时用
+    var ONLY_CO = q.get('only') === 'company';
     // 从风格画廊带过来的选择优先，其次是公司配置
     var pick = {
       main_scene: q.get('scene') || base.main_scene || 'pixel-office',
@@ -105,9 +110,10 @@
     var want = (q.get('steps') || 'palette').split(',');
     STEPS = STEPS.filter(function (s) { return want.indexOf(s.key) !== -1; });
     if (!STEPS.length) STEPS = ALL_STEPS.slice(0, 1);
+    if (ONLY_CO) STEPS = [];
     // 第 3 步“调到满意”时也用这一页并排比较，地址总是带 steps（只换配色也写 steps=palette）；
     // 从风格画廊过来的第 1 步不带 steps。路线条和完成提示按这个区分
-    var TUNING = q.has('steps');
+    var TUNING = q.has('steps') && !ONLY_CO;
     // 第 1 步挑完配色，接着在网页里答第 2 步的两道题（卖到哪、要哪些岗位），老板回对话只说一句“选好了”
     // 选项和 references/interview.md 的“两道题”“岗位模板”一致；改了那里要一起改
     var REGIONS = [['sea', '东南亚', ['MY', 'TH', 'PH', 'VN', 'ID', 'SG']], ['west', '欧美', ['US', 'GB', 'DE', 'FR', 'CA', 'PL']],
@@ -169,7 +175,8 @@
       return 'index.html?' + p.toString();
     }
     function cardLine() {
-      return '名字 ' + NAME + '｜首页画面 ' + (SCENES[pick.main_scene] || pick.main_scene) + '｜配色 ' + labelOf('palette', pick.palette) + (pick.accent ? '（品牌色 ' + pick.accent + '）' : '') +
+      if (LOOK_NAMES[LOOK]) return '名字 ' + NAME + '｜首页画面 ' + LOOK_NAMES[LOOK];
+      return '名字 ' + NAME + '｜首页画面 ' + (MAIN_SCENES[pick.main_scene] || pick.main_scene) + '｜配色 ' + labelOf('palette', pick.palette) + (pick.accent ? '（品牌色 ' + pick.accent + '）' : '') +
         '｜背景 ' + labelOf('fx', pick.fx) + '｜动感 ' + labelOf('motion', pick.motion) + '｜庆祝 ' + labelOf('celebrate', pick.celebrate) + '｜开场 ' + labelOf('opening', pick.opening);
     }
     function coMarkets() {
@@ -223,9 +230,11 @@
       document.getElementById('p-skip').style.display = '';
       nav.style.display = '';
       document.getElementById('p-back').textContent = step > 0 ? '上一步' : '← 回去换首页画面';
+      // 首页画面是开场在对话里定的：第一项不再往回去画廊，想换回对话说一声
+      document.getElementById('p-back').style.display = step === 0 && (LOOK || ONLY_CO) ? 'none' : '';
       var s = STEPS[step];
       document.getElementById('p-title').textContent = s.title;
-      document.getElementById('p-hint').textContent = s.hint;
+      document.getElementById('p-hint').textContent = s.hint + (step === 0 && LOOK && LOOK_NAMES[LOOK] ? '（首页画面已定：' + LOOK_NAMES[LOOK] + '，想换回对话说一声）' : '');
       if (s.key === 'company') return renderCompany();
       s.opts.forEach(function (o) {
         var over = {}; over[s.key] = o[0];
@@ -352,7 +361,7 @@
       var tile = document.createElement('section'); tile.className = 'p-tile big picked';
       tile.innerHTML = '<div class="p-view"><iframe title="最终效果"></iframe></div>';
       grid.appendChild(tile);
-      var f = tile.querySelector('iframe'); f.src = src({ opening: pick.opening }); frames.push(f); fit();
+      var f = tile.querySelector('iframe'); f.src = LOOK_NAMES[LOOK] ? 'index.html' : src({ opening: pick.opening }); frames.push(f); fit();
       box.querySelector('#p-copy').addEventListener('click', function (e) {
         var btn = e.target, msg = '选好了。' + line;
         // 有的内置浏览器不给剪贴板接口：退回老办法复制，再不行就把那一行选中让老板自己复制

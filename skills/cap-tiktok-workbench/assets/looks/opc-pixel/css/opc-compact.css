@@ -1,0 +1,122 @@
+/* Compact navigation and progress by about 20%; give the office the space. */
+#dispatch-app.command-room{grid-template-rows:68px minmax(0,1fr) 171.2px}
+#dispatch-app.command-room .dispatch-layout{grid-template-columns:217.6px minmax(0,1fr);gap:16px}
+#dispatch-app.command-room .function-button{gap:5px;padding-left:4px;padding-right:6px}
+#dispatch-app.command-room .function-button strong{font-size:14.4px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#dispatch-app.command-room .function-button img{width:22.4px;height:22.4px}
+#dispatch-app.command-room .function-button .role-icon{font-size:11px;width:12px}
+#dispatch-app.command-room .function-button .function-number{font-size:9px}
+#dispatch-app.command-room .rail-heading h2{font-size:12px}
+#dispatch-app.command-room .rail-heading span{font-size:9px}
+#dispatch-app.command-room .function-button .personnel-mark{left:18px;width:11px;height:11px;font-size:8px}
+#dispatch-app.command-room .command-progress{padding:8px 0 10px}
+#dispatch-app.command-room .progress-heading{margin-bottom:7px;font-size:11px}
+#dispatch-app.command-room .progress-heading b{font-size:13px}
+#dispatch-app.command-room .progress-heading small{font-size:10px;color:#c2b1df}
+#dispatch-app.command-room #role-progress{gap:8px 10px}
+#dispatch-app.command-room .progress-item{padding:6px 8px}
+#dispatch-app.command-room .progress-top{grid-template-columns:20px minmax(0,1fr);gap:2px 6px;margin-bottom:6px}
+#dispatch-app.command-room .progress-top img{width:20px;height:25px}
+#dispatch-app.command-room .progress-top strong{font-size:10.5px}
+#dispatch-app.command-room .progress-percent{font-size:15px}
+#dispatch-app.command-room .progress-top .percent-unit{font-size:10px}
+#dispatch-app.command-room .progress-state{font-size:9px}
+#dispatch-app.command-room .progress-meter{height:4.8px}
+#dispatch-app.command-room .progress-meter i{transition:width .55s ease}
+#dispatch-app.command-room .progress-item[data-module=module-14] .personnel-mark{left:17px;top:21px;width:10px;height:10px;font-size:8px}
+/* Report card: another 10% reduction from the previous 73.6% width. */
+#dispatch-app.command-room #report-overlay{left:16.88%;right:16.88%;padding:10.8px 12.96px}
+#dispatch-app.command-room .report-scope{font-size:10.08px}
+#dispatch-app.command-room #report-sentence{font-size:clamp(12.24px,.972vw,18px);margin:4.32px 0 7.2px}
+#dispatch-app.command-room .report-actions{gap:14.4px}
+#dispatch-app.command-room .report-actions a{font-size:10.08px;padding:6.48px 12.24px}
+#dispatch-app.command-room .report-actions button{font-size:8.64px;padding:5.04px}
+@media(min-width:1700px){
+  #dispatch-app.command-room{grid-template-rows:82px minmax(0,1fr) 195.2px}
+  #dispatch-app.command-room .dispatch-layout{grid-template-columns:260.8px minmax(0,1fr);gap:22px}
+  #dispatch-app.command-room .function-button strong{font-size:18px}
+  #dispatch-app.command-room .function-button img{width:27.2px;height:27.2px}
+  #dispatch-app.command-room .function-button .function-number{font-size:10.4px}
+  #dispatch-app.command-room .progress-item{padding:8px 10px}
+  #dispatch-app.command-room .progress-top{grid-template-columns:23px minmax(0,1fr);gap:3px 8px;margin-bottom:8px}
+  #dispatch-app.command-room .progress-top img{width:23px;height:28px}
+  #dispatch-app.command-room .progress-top strong{font-size:13px}
+  #dispatch-app.command-room .progress-percent{font-size:19px}
+  #dispatch-app.command-room .progress-top .percent-unit{font-size:12px}
+  #dispatch-app.command-room .progress-state{font-size:11px}
+  #dispatch-app.command-room .progress-meter{height:6.4px}
+  #dispatch-app.command-room .progress-heading b{font-size:14px}
+  #dispatch-app.command-room .progress-heading{font-size:12px}
+  #dispatch-app.command-room .progress-heading small{font-size:11px}
+  #dispatch-app.command-room .report-scope{font-size:12.96px}
+  #dispatch-app.command-room .report-actions a{font-size:11.52px;padding:7.92px 14.4px}
+}
+@media(max-height:760px) and (min-width:901px){
+  #dispatch-app.command-room{grid-template-rows:60px minmax(0,1fr) 158.4px}
+  #dispatch-app.command-room .function-button img{width:20px;height:20px}
+  #dispatch-app.command-room .command-progress{padding-top:7px;padding-bottom:8px}
+  #dispatch-app.command-room .progress-item{padding:5px 7px}
+}
+@media(min-width:901px) and (max-width:1150px){
+  #dispatch-app.command-room .dispatch-layout{grid-template-columns:193.6px minmax(0,1fr);gap:11px}
+  #dispatch-app.command-room .function-button strong{font-size:13.2px}
+  #dispatch-app.command-room .progress-top{grid-template-columns:18px minmax(0,1fr);gap:2px 5px}
+  #dispatch-app.command-room .progress-top img{width:18px;height:22px}
+  #dispatch-app.command-room .progress-top strong{font-size:9.5px}
+  #dispatch-app.command-room .progress-percent{font-size:13.6px}
+  #dispatch-app.command-room .progress-state{font-size:8px}
+  #dispatch-app.command-room #role-progress{gap:8px}
+  #dispatch-app.command-room .progress-item{padding-left:6px;padding-right:6px}
+}
+@media(max-width:900px){
+  #dispatch-app.command-room{grid-template-rows:76px auto auto}
+  #dispatch-app.command-room #function-buttons{grid-auto-rows:38.4px}
+  #dispatch-app.command-room .function-button strong{font-size:14.4px}
+  #dispatch-app.command-room .progress-item{min-height:58px}
+  #dispatch-app.command-room .progress-top strong{font-size:11px}
+  #dispatch-app.command-room .command-progress{padding:11px 0 16px}
+}
+@media(max-width:520px){
+  #dispatch-app.command-room #report-overlay{left:12.2%;right:12.2%;padding:9.36px}
+  #dispatch-app.command-room #report-sentence{font-size:12.24px}
+}
+@media(prefers-reduced-motion:reduce){#dispatch-app.command-room .progress-meter i{transition:none}}
+
+/* Center the captain's instruction; local music replaces manual report action. */
+#dispatch-app.command-room .office-main{grid-template-rows:62px minmax(0,1fr) 22px}
+#dispatch-app.command-room .office-title-row{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr) 100px;gap:8px;align-items:center}
+#dispatch-app.command-room .office-intro{grid-column:2;text-align:center;min-width:0}
+#dispatch-app.command-room .office-title-row h1{font-size:clamp(14px,1.3vw,22px);line-height:1.55;text-align:center;margin:0;text-wrap:balance;color:#f6f1ff}
+#dispatch-app.command-room .music-widget{grid-column:3;justify-self:end;position:relative;z-index:12}
+#dispatch-app.command-room #music-toggle{border:1px solid #a78bfa70;background:#221b35;color:#e9dbff;border-radius:5px;padding:9px 14px;font:inherit;font-size:12px;font-weight:500;line-height:1.3;cursor:pointer;white-space:nowrap}
+#dispatch-app.command-room #music-toggle span{font-size:17px;color:#c4a5ff;vertical-align:-1px}
+#dispatch-app.command-room #music-toggle[aria-expanded=true],#dispatch-app.command-room #music-toggle.is-playing{background:#332448;border-color:#c4a5ff;box-shadow:0 0 15px #a78bfa25}
+#dispatch-app.command-room #music-panel{position:absolute;right:0;top:calc(100% + 10px);width:280px;padding:16px;background:#171521f5;border:1px solid #a78bfa70;border-radius:8px;box-shadow:0 16px 40px #0009;color:#eee8f8;backdrop-filter:blur(12px)}
+#dispatch-app.command-room #music-panel[hidden]{display:none}
+#dispatch-app.command-room .music-heading{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#c6b5df;letter-spacing:1px;margin-bottom:10px}
+#dispatch-app.command-room #music-close{font-size:20px;color:#c6b5df;padding:0 2px;line-height:1;background:none;border:0;cursor:pointer}
+#dispatch-app.command-room #music-title{display:block;font-size:17px;font-weight:600}
+#dispatch-app.command-room #music-note{font-size:11px;color:#b9adc9;line-height:1.5;margin:6px 0 13px}
+#dispatch-app.command-room .music-controls{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+#dispatch-app.command-room .music-controls button{border:1px solid #a78bfa50;background:#342546;color:#eee4ff;border-radius:4px;padding:7px 10px;font-size:11px;cursor:pointer}
+#dispatch-app.command-room .music-controls button:disabled{opacity:.45;cursor:default}
+#dispatch-app.command-room #music-loop{background:transparent;color:#cbb8e5;padding:6px}
+#dispatch-app.command-room #music-loop[aria-pressed=true]{border-color:#c4a5ff;color:#eadcff}
+#dispatch-app.command-room #music-time{margin-left:auto;color:#c2b3d3;font:10px/1.3 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#dispatch-app.command-room #music-panel input[type=range]{width:100%;height:14px;accent-color:#b493ff;margin:0;cursor:pointer}
+#dispatch-app.command-room .music-seek-label{font-size:10px;color:#aa9ebd;display:block;margin-bottom:4px}
+#dispatch-app.command-room .music-volume{display:block;margin-top:12px}
+#dispatch-app.command-room .music-volume span{display:flex;justify-content:space-between;color:#c6b5df;font-size:11px;margin-bottom:5px}
+@media(min-width:1700px){#dispatch-app.command-room .office-main{grid-template-rows:72px minmax(0,1fr) 30px}#dispatch-app.command-room #music-toggle{font-size:14px;padding:10px 17px}}
+@media(max-width:900px){#dispatch-app.command-room .office-title-row{grid-template-columns:80px minmax(0,1fr) 80px;gap:4px}#dispatch-app.command-room .office-title-row h1{font-size:14px}#dispatch-app.command-room .office-main{grid-template-rows:72px minmax(0,1fr) 24px}#dispatch-app.command-room #music-toggle{padding:7px 10px}}
+@media(max-width:520px){#dispatch-app.command-room .office-title-row{grid-template-columns:60px minmax(0,1fr) 60px}#dispatch-app.command-room .office-title-row h1{font-size:12px}#dispatch-app.command-room #music-toggle{font-size:11px;padding:6px}#dispatch-app.command-room #music-panel{width:min(280px,calc(100vw - 50px))}}
+
+/* Project report card: another 20% reduction from the prior 66.24% width. */
+#dispatch-app.command-room #report-overlay{left:23.504%;right:23.504%;padding:8.64px 10.368px}
+#dispatch-app.command-room .report-scope{font-size:9px}
+#dispatch-app.command-room #report-sentence{font-size:clamp(12px,.9vw,16px);margin:3.5px 0 5.8px;line-height:1.5}
+#dispatch-app.command-room .report-actions{gap:11.52px}
+#dispatch-app.command-room .report-actions a{font-size:10px;padding:5.184px 9.792px}
+#dispatch-app.command-room .report-actions button{font-size:9px;padding:4px}
+@media(min-width:1700px){#dispatch-app.command-room .report-scope{font-size:10.368px}#dispatch-app.command-room .report-actions a{font-size:10px;padding:6.336px 11.52px}}
+@media(max-width:520px){#dispatch-app.command-room #report-overlay{left:19.76%;right:19.76%;padding:7.488px}#dispatch-app.command-room #report-sentence{font-size:12px}}

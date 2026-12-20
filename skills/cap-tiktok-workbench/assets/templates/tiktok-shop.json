@@ -2,7 +2,7 @@
  "schema": "cap-workbench/1",
  "company": {
   "name": "示例 · TikTok 跨境店",
-  "slogan": "一个人 · 十个 AI 岗位 · 卖向东南亚",
+  "slogan": "一个人 · 十个 AI 岗位 · 卖向{市场}",
   "mark": "示",
   "industry": "tiktok-shop",
   "markets": [
@@ -430,10 +430,10 @@
   }
  ],
  "commands": {
-  "placeholder": "一句话给团队派活，比如：找 5 个马来西亚的爆品",
+  "placeholder": "一句话给团队派活，比如：找 5 个{市场}的{品类}爆品",
   "presets": [
    "帮我定位这个产品卖给谁",
-   "找 5 个美国的爆品",
+   "找 5 个{市场}的{品类}爆品",
    "给新品做 3 张主图和 1 条短视频",
    "诊断一下我的 TikTok 账号",
    "搭一个承接 TikTok 流量的独立站"
@@ -445,11 +445,11 @@
   "seedTasks": [
    {
     "roleId": "scout",
-    "title": "扫描马来西亚宠物类目热销榜"
+    "title": "扫描{市场}{品类}类目热销榜"
    },
    {
     "roleId": "content",
-    "title": "改写猫咪项圈爆款脚本"
+    "title": "改写{品类}爆款脚本"
    }
   ]
  },

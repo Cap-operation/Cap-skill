@@ -1,0 +1,1 @@
+来源：three 0.187.0（MIT），取自 npm three@0.187.0 的 examples/jsm/，原样复制，只改了 import 路径（three 指向 ../../hq/vendor/three.module.js）。协议见 LICENSE-three.txt。

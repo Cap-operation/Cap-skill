@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b10">
+  <title>船长OPC超级个体</title>
+  <!-- 船长工作台大师 · 首页画面「船长OPC超级个体」。样式复制自船长OPC工作台（船长电商自有作品），
+       像素人物和家具画法来自 Claw-Empire（Apache-2.0，见 LICENSE-Apache-2.0.txt、NOTICE.txt）。
+       名字、岗位、项目组、颜色都从工作台的 ../data/company.js 读；进度和汇报都是模拟，界面标“模拟”。 -->
+  <link rel="stylesheet" href="css/dispatch.css">
+  <link rel="stylesheet" href="css/command.css">
+  <link rel="stylesheet" href="css/opc-refine.css">
+  <link rel="stylesheet" href="css/opc-compact.css">
+  <link rel="stylesheet" href="css/home-report.css">
+  <link rel="stylesheet" href="css/home-projector.css">
+  <link rel="stylesheet" href="opc.css">
+</head>
+<body>
+<main id="dispatch-app" class="command-room">
+  <header class="dispatch-header">
+    <div class="dispatch-brand"><img id="brand-sprite" src="sprites/12-D-1.png" alt=""><div><strong id="brand-name">船长OPC超级个体</strong><small id="brand-sub">OPC WORKBENCH</small></div></div>
+    <span class="header-note" id="header-note"></span>
+    <nav class="header-actions" aria-label="工作台工具">
+      <span class="sim-badge" title="进度和汇报都是模拟的，不是真实经营数据">● 模拟</span>
+      <a id="shell-link" class="shell-link" href="../index.html?shell=1" hidden>派活看板</a>
+      <button id="managed-mode" type="button" aria-pressed="true" title="自动安排岗位汇报">托管模式</button>
+      <button id="command-fullscreen" type="button">全屏</button>
+    </nav>
+  </header>
+  <div class="dispatch-layout">
+    <aside class="function-rail"><div class="rail-heading"><h2>功能岗位</h2><span id="rail-count"></span></div><nav id="function-buttons" aria-label="岗位"></nav></aside>
+    <section class="office-main" aria-labelledby="office-title">
+      <div class="office-title-row"><div class="office-intro"><h1 id="office-title"></h1></div></div>
+      <div id="dispatch-office-viewport">
+        <div class="office-halo" aria-hidden="true"></div>
+        <div id="office-scroll-surface"><div id="dispatch-office-fit"><canvas id="dispatch-office-canvas" aria-label="像素办公室"></canvas></div></div>
+        <section id="report-overlay" hidden aria-label="成果汇报"><span id="report-scope" class="report-scope">模拟汇报 · 未执行真实任务</span><h2 id="report-sentence" tabindex="0"></h2><div class="report-actions"><button id="close-report" type="button">收起</button></div></section>
+      </div>
+      <div class="office-caption"><span id="office-summary"></span><span id="component-state"></span></div>
+    </section>
+  </div>
+  <footer class="command-progress"><div class="progress-heading"><span><b id="progress-title"></b><small>工作进度 · 模拟</small></span><span id="approval-summary"></span></div><nav id="role-progress" aria-label="岗位进度"></nav></footer>
+  <div id="command-message" class="storage-error" role="status" hidden></div>
+</main>
+<script src="../data/company.js"></script>
+<script src="office.js"></script>
+<script src="opc.js"></script>
+</body>
+</html>

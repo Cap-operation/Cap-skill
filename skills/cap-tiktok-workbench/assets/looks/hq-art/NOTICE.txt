@@ -1,0 +1,15 @@
+2027船长3D工作台（船长工作台大师的首页画面）· 来源与许可
+
+1. 页面、样式和场景脚本（index.html、art.js、art.css、hq/hq.css）是船长电商自有作品「船长指挥室工作台」的 3D 总部，
+   改成按学员公司配置换名字、岗位和颜色；去掉了登录、公司后台、案例和外部链接。
+
+2. three.js（hq/vendor/three.module.js、three.core.js，vendor/ 下三个扩展文件）：
+   three@0.187.0，Copyright 2010-2025 three.js authors，MIT License（全文见 hq/vendor/LICENSE-three.txt、vendor/LICENSE-three.txt）。
+
+3. 字体（hq/fonts/）：Space Grotesk（Copyright 2020 The Space Grotesk Project Authors）、
+   JetBrains Mono（Copyright 2020 The JetBrains Mono Project Authors），均为 SIL Open Font License 1.1，
+   取自 npm @fontsource-variable 包，全文见 hq/fonts/OFL.txt。
+
+4. 人物模型（assets/people/）、房间图（assets/room-*.jpg）、地面贴图（assets/tex/）、头像（assets/masters/）是船长电商自有素材。
+
+5. 不带音乐、不联网、不接任何后台；画面上的进度、派活和汇报都是模拟。

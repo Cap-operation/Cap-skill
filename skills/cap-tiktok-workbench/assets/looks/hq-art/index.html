@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0c13">
+<title>2027船长3D工作台</title>
+<style>html,body{margin:0;background:#0a0c13}</style>
+<script>if (location.protocol === 'file:') { document.addEventListener('DOMContentLoaded', function () { var d = document.createElement('div'); d.id = 'file-guard'; d.setAttribute('style', 'position:fixed;inset:0;z-index:99999;background:#0a0c13;color:#ffe9bf;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;font:700 44px/1.5 system-ui,-apple-system,\'PingFang SC\',sans-serif'); d.innerHTML = '请回到文件夹，双击『启动工作台』打开 3D 画面<div style="font-size:24px;font-weight:500;color:#9aa3b8;margin-top:24px">Mac 双击「启动工作台.command」，Windows 双击「启动工作台.bat」。直接双击网页文件，浏览器不让 3D 画面读图和模型。</div>'; document.body.appendChild(d); }); window.__HQ_FILE = true; }</script>
+<link rel="stylesheet" href="hq/hq.css?v=20261216-hq13">
+<link rel="stylesheet" href="art.css?v=20261218-y1">
+</head>
+<body>
+<!-- 船长OPC 总部大屏 · 美术版候选（2026-12-16）：三维版，能 360 度转。Cap-skill 工作台大师随包版（2027船长3D工作台）：不带登录和后台，进度、动态都是页面里模拟的。 -->
+<div id="stage">
+  <canvas id="dust" aria-hidden="true"></canvas>
+</div>
+<div id="labels" aria-hidden="true"></div>
+
+<div id="hud">
+  <div class="rcol">
+  <header class="brand">
+        <h1><span class="en">Captain·2027</span><span class="row"><span class="zh">船长AI出海新航站</span></span></h1>
+    <p class="sub">每个OPC，都是一家跨国企业</p>
+    <p class="note"><span id="note-mode">模拟数据</span> · <span id="clock-sec">--:--:--</span></p>
+  </header>
+
+  <section class="total" aria-label="总进度">
+    <p class="cap">公司总进度 <small>10 个岗位平均</small></p>
+    <p class="big"><span id="total-num">0</span><i>%</i></p>
+    <div class="segbar" id="segbar"></div>
+    <dl class="stats">
+      <div><dt id="st-busy">0</dt><dd>岗位在忙</dd></div>
+      <div><dt>10</dt><dd>岗位就位</dd></div>
+      <div><dt>25</dt><dd>Cap Skill 智能体</dd></div>
+      <div><dt>175</dt><dd>项实战 Skill</dd></div>
+      <div><dt>17</dt><dd>位大师</dd></div>
+      <div><dt>628</dt><dd>份方法论文档</dd></div>
+    </dl>
+  </section>
+  <aside class="feed" aria-label="动态">
+    <p class="cap">动态 <small id="feed-scope" hidden>ALL</small></p>
+    <ol id="feed"></ol>
+  </aside>
+  </div>
+
+  <nav class="topbar" aria-label="总览">
+    <div class="pill" id="pill-overview">
+      <span class="dot"></span><b id="pill-busy">0</b> 个岗位在忙 <span class="sep">·</span> <b class="amber">10</b> 个岗位就位
+    </div>
+    <div class="pill focus" id="pill-focus" hidden>
+      <button class="btn" id="btn-back" type="button">← 全景</button>
+      <span class="no" id="focus-no">00</span><b id="focus-name"></b>
+      <button class="btn solid" id="btn-enter" type="button" style="display:none">进入岗位 →</button>
+    </div>
+    <div class="pill clock"><span class="moon">☾</span><b id="clock">--:--</b><small id="clock-part">实时</small></div>
+  </nav>
+
+  <div class="tools">
+    <button class="btn" id="btn-run" type="button" title="一张任务卡从前台出发走完整条线，镜头一路跟着">跑一单</button>
+    <button class="btn" id="btn-view" type="button" aria-pressed="false">视角 <b>全景</b></button>
+    <button class="btn" id="btn-home" type="button" title="回到初始视角（双击空白、Esc 或 0 也行）">复位</button>
+    <button class="btn" id="btn-full" type="button">全屏</button>
+  </div>
+
+
+
+  <footer class="bottom">
+    <div class="rowhead">
+      <p class="cap">岗位进度 <small class="hint">拖动转 · 滚轮缩放 · 双击复位 · 点房间进入</small></p>
+      <div class="tabs" id="tabs" role="group" aria-label="分组"></div>
+    </div>
+    <div class="cards" id="cards"></div>
+    <div class="rowhead second"><p class="cap" id="row2-cap">分组进度</p></div>
+    <div class="groups" id="groups"></div>
+    <div class="detail" id="detail" hidden></div>
+  </footer>
+
+  <div class="modal" id="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+      <img id="m-art" alt="" hidden>
+      <header>
+        <h2 id="m-title"></h2>
+        <button class="x" id="m-close" type="button" aria-label="关闭">×</button>
+        <p id="m-sum"></p>
+      </header>
+      <div class="mbody">
+        <div class="col">
+          <p class="fl">任务名称</p>
+          <input id="m-name" type="text" maxlength="60" autocomplete="off" placeholder="例如：颈霜新品上架">
+          <p class="fl">补充说明 <small>选填</small></p>
+          <textarea id="m-input" maxlength="2000" rows="2" placeholder="例如：品类颈霜，目标国家美国，预算 5 万"></textarea>
+          <p class="fl">任务类型</p>
+          <div class="chips" id="m-types"></div>
+          <p class="fl">流转预览</p>
+          <div class="flow" id="m-flow"></div>
+          <div class="two">
+            <div id="m-parts-box"><p class="fl">拆成几项 <b id="m-parts-n">3</b></p><input id="m-parts" type="range" min="1" max="8" step="1" value="3"></div>
+            <div><p class="fl">优先级</p><div class="seg" id="m-pri"><button type="button" data-v="0">普通</button><button type="button" data-v="1">加急 · 插队先派</button></div></div>
+          </div>
+        </div>
+        <aside class="col side">
+          <p class="fl">这个岗位谁来做</p>
+          <div class="seg" id="m-staff"><button type="button" data-v="ai">AI 智能体</button><button type="button" data-v="human">真人员工</button></div>
+          <input id="m-human" type="text" maxlength="12" autocomplete="off" placeholder="真人员工的名字" hidden>
+          <p class="fl">手上的活 <b id="m-count">0</b></p>
+          <ol id="m-tasks"></ol>
+        </aside>
+      </div>
+      <footer>
+        <span class="hint" id="m-hint">模拟派活：任务只在这次打开的页面里流转，刷新就清空。</span>
+        <button class="btn" id="m-enter" type="button" style="display:none">进入岗位页 →</button>
+        <button class="btn" id="m-cancel" type="button">取消</button>
+        <button class="btn solid" id="m-send" type="button">派活</button>
+      </footer>
+    </div>
+  </div>
+</div>
+
+<!-- 房间整屏画面：点房间进入，Esc 或“返回总部”回全景 -->
+<section id="roomview" hidden aria-label="房间">
+  <div id="rv-cam"><div id="rv-pic"><img id="rv-bg" alt="" draggable="false"><svg id="rv-svg" viewBox="0 0 1000 558" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg><div id="rv-fx"></div></div></div>
+  <canvas id="rv-dust" aria-hidden="true"></canvas>
+  <i class="rv-shade" aria-hidden="true"></i>
+  <button class="rv-back" id="rv-back" type="button">← 返回总部 <small>Esc</small></button>
+  <header class="rv-head"><p class="rv-crumb"><span id="rv-group"></span></p><h2><i id="rv-no"></i><span id="rv-name"></span></h2><p id="rv-sum"></p></header>
+  <aside class="rv-panel" id="rv-panel">
+    <button class="rv-mini" id="rv-mini" type="button" title="收起 / 展开这张卡"><i></i><span id="rv-mini-name"></span><b>收起</b></button>
+    <p class="rv-lamps" id="rv-lamps"><span data-s="work"><i></i>在岗干活</span><span data-s="wait"><i></i>等你批准</span><span data-s="carry"><i></i>正在送卡</span></p>
+    <div class="rv-top">
+      <div class="rv-face" id="rv-facebox"><i class="rv-glow"></i><i class="rv-halo"></i><img id="rv-face" alt="" draggable="false"></div>
+      <div class="rv-id">
+        <h3 id="rv-mname"></h3>
+        <p class="rv-sub" id="rv-sub"></p>
+        <p class="rv-intro" id="rv-intro"></p>
+      </div>
+    </div>
+    <section class="rv-sec"><p class="rv-k">进度 <b id="rv-done"></b></p><p class="rv-now" id="rv-now"></p><div class="rv-bar" id="rv-bar"></div></section>
+    <section class="rv-sec"><p class="rv-k">上下游</p><div class="rv-flow" id="rv-flow"></div></section>
+    <section class="rv-sec"><p class="rv-k">这间能做 <small>点一下就派这件事</small></p><div class="rv-can" id="rv-can"></div></section>
+    <section class="rv-sec"><p class="rv-k">最近交付</p><div class="rv-recent" id="rv-recent"></div></section>
+    <section class="rv-sec"><p class="rv-k">试试这样派活</p><div class="rv-try" id="rv-try"></div></section>
+    <section class="rv-sec rv-note"><p class="rv-k">提醒</p><ul id="rv-note"></ul></section>
+    <section class="rv-sec rv-hand"><p class="rv-k">手上的活 <b id="rv-count">0</b></p><ol id="rv-tasks"></ol></section>
+    <div class="rv-acts"><button class="btn solid" id="rv-send" type="button">派活</button><button class="btn" id="rv-enter" type="button" style="display:none">进入岗位页 →</button></div>
+    <div class="rv-nav"><button type="button" id="rv-prev">←<span></span></button><button type="button" id="rv-next"><span></span>→</button></div>
+  </aside>
+  <div id="rv-lb" hidden><img alt=""><p></p></div>
+  <div id="rv-card" hidden></div>
+  <p class="rv-tip">拖动转视角 · 滚轮缩放 · 点发亮的圆点 · ← → 切换房间 · Esc 返回总部</p>
+</section>
+
+<div id="hud2"></div>
+
+<noscript>总部大屏需要浏览器开启 JavaScript。</noscript>
+<!-- COMPANY:BEGIN --><!-- COMPANY:END -->
+<script>if (!window.__HQ_FILE) { var s = document.createElement('script'); s.type = 'module'; s.src = 'art.js?v=20261218-y1'; document.head.appendChild(s); }</script>
+</body>
+</html>

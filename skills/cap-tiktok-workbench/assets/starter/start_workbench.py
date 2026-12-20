@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """本机启动工作台（只在本机 127.0.0.1 上提供页面，不对外开放）。
 
-平时双击 index.html 就能看；接真实接口后（data/live.json 或本机接口）需要用这个脚本打开，
-因为浏览器不允许直接从 file:// 页面读取数据文件。
+老板平时双击「启动工作台」（Mac 启动工作台.command，Windows 启动工作台.bat）就会运行它并打开浏览器。
+首页是 2027船长3D工作台时必须这样打开；像素画面双击 index.html 也能看，但接真实接口后（data/live.json 或本机接口）
+也要用它打开，因为浏览器不允许直接从 file:// 页面读取图、模型和数据文件。
   python3 start_workbench.py            # 自动找空闲端口并打开浏览器
   python3 start_workbench.py --port 8771 --no-open
   python3 start_workbench.py --check    # 只检查环境
@@ -26,6 +27,15 @@ OUTBOX_FIELDS = ('id', 'title', 'roleId', 'roleName', 'skill', 'createdAt')
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
+    # 写死常用类型：有的电脑系统登记的类型不对（如 .js 成了 text/plain），3D 画面的模块脚本、模型、字体就会加载失败
+    extensions_map = {**http.server.SimpleHTTPRequestHandler.extensions_map,
+                      '.js': 'text/javascript', '.mjs': 'text/javascript', '.glb': 'model/gltf-binary',
+                      '.woff2': 'font/woff2', '.mp4': 'video/mp4', '.json': 'application/json'}
+
+    def guess_type(self, path):
+        ext = Path(str(path)).suffix.lower()
+        return self.extensions_map.get(ext) or super().guess_type(path)
+
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
         super().end_headers()

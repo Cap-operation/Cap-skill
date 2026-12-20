@@ -71,7 +71,7 @@ def card(c):
     if c['groups']:  # grouped card: masters and operation lines shown by group
         lines.append(f'{len(masters) + len(operations)} 位大师和经营主线，分 {len(c["groups"])} 组：')
         lines += [f'{name}：{"、".join(short(n) for n in members)}' for name, members in c['groups']]
-        lines.append('能帮你做的事，比如：挑商品、查海关进口数据、做商品图和带货视频、写带货文案、开 TikTok 小店、看广告数据、回买家消息、搭公司工作台、做财务和招聘、防止项目丢失')
+        lines.append('能帮你做的事，比如：挑商品、查海关进口数据、做商品图和带货视频、写带货文案、开 TikTok 小店、看广告数据、回买家消息、搭公司工作台（2027船长3D工作台或船长OPC超级个体）、做财务和招聘、防止项目丢失')
     else:
         lines += [f'{len(masters)} 位大师：{"、".join(masters)}',
                   f'{len(operations)} 条经营主线：{"、".join(operations)}']

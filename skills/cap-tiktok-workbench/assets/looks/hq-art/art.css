@@ -1,0 +1,404 @@
+/* 船长OPC 总部大屏 · 美术版候选（2026-12-16）。面板样式沿用 ../hq/hq.css，这里只写底图和叠加层。 */
+html,body{background:#05060a}
+#stage{position:fixed;inset:0;overflow:hidden;opacity:1;transition:none;background:radial-gradient(ellipse at 50% 46%,#0d1020 0%,#06070c 62%,#030406 100%)}
+#scene{position:absolute;left:0;top:0;transform-origin:0 0}
+#bg{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none;opacity:0;animation:none;filter:saturate(1.06) contrast(1.04);transition:filter .5s}
+#stage.ready #bg{opacity:1}
+#stage.focusing #bg{filter:saturate(.8) brightness(.62)}
+#stage.noart #bg{display:none}
+#rooms{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#fx,#sparks{position:absolute;inset:0;pointer-events:none}
+#dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:screen}
+
+/* 房间可点范围：平时透明，悬停描边发光；聚焦时其余房间压暗 */
+.room{fill:transparent;stroke:transparent;stroke-width:2;cursor:pointer;transition:fill .25s,stroke .25s;vector-effect:non-scaling-stroke}
+.room.hot,.room.sel{fill:color-mix(in srgb,var(--c) 16%,transparent);stroke:var(--c);filter:drop-shadow(0 0 6px var(--c))}
+.room.place{--c:#e8ecf6}
+.room.place.still{cursor:default}
+.room.place:not(.still):hover{fill:#ffffff14;stroke:#e8ecf6aa}
+.room.sel{fill:color-mix(in srgb,var(--c) 8%,transparent)}
+#stage.focusing .room.sel{fill:transparent}
+#stage.noart .room{stroke:color-mix(in srgb,var(--c,#888) 60%,transparent);fill:color-mix(in srgb,var(--c,#888) 10%,transparent)}
+#stage.grid .g1{stroke:#ffffff55;stroke-width:1;vector-effect:non-scaling-stroke}
+#stage.grid .g2{stroke:#ffffff22;stroke-width:1;vector-effect:non-scaling-stroke}
+#stage.grid .gt{fill:#fff;font:10px monospace;paint-order:stroke;stroke:#000;stroke-width:3px}
+#stage.grid .room{stroke:#ff3b3b;fill:#ff3b3b14}
+
+/* 房间呼吸光：叠加在灯光上，像屋里的屏幕和霓虹在亮暗起伏 */
+.glow{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 34%,transparent),color-mix(in srgb,var(--c) 10%,transparent) 55%,transparent);mix-blend-mode:screen;opacity:.35;animation:breathe 6s ease-in-out infinite;transition:opacity .4s}
+.glow.ping{animation:ping .9s ease-out}
+.glow.dim{opacity:0!important;animation:none}
+@keyframes breathe{0%,100%{opacity:.18}50%{opacity:.55}}
+@keyframes ping{0%{opacity:.95;transform:translate(-50%,-50%) scale(.85)}100%{opacity:.25;transform:translate(-50%,-50%) scale(1.08)}}
+
+/* 工位：头顶光圈（AI）和屏幕闪光 */
+.halo{position:absolute;width:calc(13px * var(--u,1));height:calc(4.5px * var(--u,1));transform:translate(-50%,-50%);border:1.5px solid var(--c);border-radius:50%;box-shadow:0 0 8px var(--c),inset 0 0 4px var(--c);opacity:.9;animation:bob 2.6s ease-in-out infinite}
+.halo.off{display:none}
+@keyframes bob{0%,100%{margin-top:0}50%{margin-top:calc(-2px * var(--u,1))}}
+.spark{position:absolute;width:calc(14px * var(--u,1));height:calc(8px * var(--u,1));transform:translate(-50%,-50%);border-radius:40%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 70%,#fff),transparent);mix-blend-mode:screen;opacity:0;animation:flick 3s steps(1,end) infinite}
+@keyframes flick{0%{opacity:.1}12%{opacity:.75}20%{opacity:.25}38%{opacity:.6}55%{opacity:.08}70%{opacity:.5}86%{opacity:.2}}
+
+/* 派单光弧 */
+.arc{fill:none;stroke:var(--c);stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 0 5px var(--c));vector-effect:non-scaling-stroke;opacity:.95;transition:opacity .8s;pointer-events:none}
+.arc.fade{opacity:0}
+.arcdot{fill:#fff;filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 12px var(--c));pointer-events:none}
+
+/* 走廊里的小人：圆润哑光的玩偶，和底图里的同一种 */
+.walker{position:absolute;width:calc(7px * var(--u,1));height:calc(15px * var(--u,1));transform:translate(-50%,-100%) scaleX(var(--dir,1))}
+.walker b{position:absolute;left:18%;top:0;width:64%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff,#c9cfdc 60%,#8d94a6)}
+.walker s{position:absolute;left:8%;top:40%;width:84%;height:60%;border-radius:45% 45% 30% 30%;background:linear-gradient(90deg,#9aa1b3,#e4e8f0 45%,#a7aebf);animation:step .5s ease-in-out infinite alternate}
+.walker::after{content:"";position:absolute;left:-20%;right:-20%;bottom:-8%;height:16%;border-radius:50%;background:#000a;filter:blur(2px);z-index:-1}
+.walker.ai::before{content:"";position:absolute;left:5%;right:5%;top:-22%;height:16%;border:2px solid #f5c451;border-radius:50%;box-shadow:0 0 6px #f5c451}
+.walker.still s{animation:none}
+@keyframes step{from{transform:translateY(0)}to{transform:translateY(-6%)}}
+
+/* 一道扫过整栋楼的光 */
+.sheen{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:soft-light;-webkit-mask-image:radial-gradient(ellipse 60% 64% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 60% 64% at 50% 50%,#000 55%,transparent 100%)}
+.sheen::before{content:"";position:absolute;top:-20%;bottom:-20%;width:18%;left:-30%;background:linear-gradient(100deg,transparent,#ffffff88,transparent);transform:skewX(-18deg);animation:sweep 11s ease-in-out infinite}
+@keyframes sweep{0%,62%{left:-30%}100%{left:120%}}
+
+/* 名称牌：沿用原来的牌子，压暗时一起淡下去 */
+.tag.faded{opacity:.28}
+.tag{backdrop-filter:blur(4px)}
+
+/* 悬停预览 */
+.peek{position:fixed;z-index:40;width:300px;padding:8px 8px 10px;border:1px solid color-mix(in srgb,var(--c) 45%,#ffffff22);border-radius:10px;background:#090b12f2;box-shadow:0 14px 40px #000c,0 0 24px color-mix(in srgb,var(--c) 25%,transparent);pointer-events:none;font-family:var(--sans);color:var(--tx)}
+.peek[hidden]{display:none}
+.peek img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:8px;background:#000}
+.peek img[hidden]{display:none}
+.peek p{margin:0 4px}
+.pk-h{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;letter-spacing:.06em}
+.pk-h i{font:700 11px var(--mono);font-style:normal;color:#11131a;background:var(--c);border-radius:4px;padding:2px 6px}
+.pk-s{margin-top:5px!important;font-size:12.5px;line-height:1.6;color:var(--mu)}
+.pk-k{margin-top:6px!important;font:500 11px var(--mono);letter-spacing:.12em;color:var(--dim)}
+
+/* 派活面板顶上的房间图 */
+#m-art{display:block;width:100%;height:11em;object-fit:cover;border-radius:.5em .5em 0 0;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);margin-bottom:-3em}
+#m-art[hidden]{display:none}
+
+@media (prefers-reduced-motion:reduce){.glow,.halo,.spark,.walker s,.sheen::before{animation:none}}
+
+/* 立体感（2026-12-16 用户说“不是很立体”）：整层轻微前倾 + 楼底投影光晕 + 跟着鼠标走的高光 */
+#stage,#labels{will-change:transform}
+.floor{display:none;position:absolute;left:4%;right:4%;top:60%;height:48%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,#f5c45133,#ffa53a18 45%,#4fe3d00d 70%,transparent);filter:blur(18px);transform:translateY(-10%) scaleY(.55);animation:floorpulse 7s ease-in-out infinite}
+@keyframes floorpulse{0%,100%{opacity:.7}50%{opacity:1}}
+/* 原来这里有 drop-shadow：底图是不透明的 JPG，阴影几乎看不见，放大重画时却最费时，去掉 */
+#scene::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(ellipse 45% 55% at var(--lx,50%) 30%,#ffffff40,transparent 70%)}
+@media (prefers-reduced-motion:reduce){.floor{animation:none}}
+
+/* 房间整屏画面（2026-12-16 用户要“点某一个房间才进入一个单独的画面”） */
+/* 房间：叠在三维房间上面的一层（透明，拖动和滚轮落到下面的三维画面；只有按钮和面板能点） */
+#roomview{position:fixed;inset:0;z-index:20;background:none;overflow:hidden;transition:opacity .4s;opacity:0;font-family:var(--sans);color:var(--tx);font-size:10px;pointer-events:none}
+#roomview.open{opacity:1}
+#roomview .rv-back,#roomview .rv-panel{pointer-events:auto}
+#roomview[hidden]{display:none}
+/* 房间画面：镜头推近后淡入铺满整屏，原图清晰，不压暗 */
+/* 房间近景：图铺满整屏，拖动轻微 3D 倾斜，滚轮缩放；热区和动态叠在同一层，跟着图一起动 */
+#rv-cam{position:absolute;inset:0;perspective:1600px;overflow:hidden;opacity:0;transition:opacity .45s ease;cursor:grab;touch-action:none}
+#roomview.img #rv-cam,#roomview.img #rv-dust{opacity:1}
+#roomview.img{pointer-events:auto}
+#rv-cam.grab{cursor:grabbing}
+#rv-pic{position:absolute;will-change:transform}
+#rv-bg{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+#rv-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#rv-svg .fx{pointer-events:none;mix-blend-mode:screen}
+#rv-svg .scan{opacity:.4}
+#rv-svg .neon{fill:none;stroke-width:7;stroke-linecap:round;opacity:.2;animation:rvbreath 3.6s ease-in-out infinite}
+@keyframes rvbreath{50%{opacity:.7}}
+#rv-svg .glow{transform-box:fill-box;transform-origin:center;animation:rvglow 3s ease-in-out infinite}
+@keyframes rvglow{0%,100%{opacity:.4;transform:scale(.9)}50%{opacity:.95;transform:scale(1.12)}}
+#rv-svg .dot{opacity:0;animation:rvdot 2.4s ease-in-out infinite}
+@keyframes rvdot{50%{opacity:.8}}
+#rv-svg .hs polygon{fill:transparent;stroke:transparent;stroke-width:2.5;vector-effect:non-scaling-stroke;cursor:pointer;transition:fill .2s,stroke .2s}
+#rv-svg .hs .on polygon,#rv-svg .hs .pick polygon{fill:color-mix(in srgb,var(--rc) 22%,transparent);stroke:color-mix(in srgb,var(--rc) 70%,#fff);stroke-width:3;filter:url(#rv-hsglow)}
+#rv-svg .mark{cursor:pointer}
+#rv-svg .mark .ring{fill:none;stroke:var(--rc);stroke-width:2;vector-effect:non-scaling-stroke;transform-box:fill-box;transform-origin:center;animation:rvring 2.2s ease-out infinite}
+#rv-svg .mark .core{fill:#fff;stroke:var(--rc);stroke-width:2.5;vector-effect:non-scaling-stroke}
+#rv-svg .mark.on .core,#rv-svg .mark.pick .core{fill:var(--rc)}
+@keyframes rvring{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2.4);opacity:0}}
+#rv-fx{position:absolute;inset:0;pointer-events:none;font-size:max(9px,.62vw)}
+.rv-float,.rv-fly{position:absolute;width:0;height:0}
+.rv-float b,.rv-fly b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);display:block;width:2.4em;height:1.5em;border-radius:.55em;background:var(--bc);box-shadow:0 0 1.1em var(--bc)}
+.rv-float b::after,.rv-fly b::after{content:'•••';position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:.8em;letter-spacing:.05em;line-height:1}
+.rv-float{opacity:0;animation:rvfloat 5.4s ease-out infinite}
+@keyframes rvfloat{0%{opacity:0;transform:translateY(0) scale(.7)}20%{opacity:.75}70%{opacity:.5}100%{opacity:0;transform:translateY(-3.2em) scale(1)}}
+.rv-fly{opacity:0;animation:rvfly 3.3s ease-in infinite}
+@keyframes rvfly{0%{left:var(--x0);top:var(--y0);opacity:0}15%{opacity:.9}80%{opacity:.9}100%{left:var(--x1);top:var(--y1);opacity:0}}
+.rv-say{position:absolute;margin:0;padding:.35em .85em;border-radius:1em;background:rgba(12,14,22,.84);border:1px solid var(--rc);color:#fff;font:500 1.3em var(--sans);white-space:nowrap;opacity:0;transform:translate(-50%,-100%) translateY(-.8em);transition:opacity .35s,transform .35s;box-shadow:0 0 1em color-mix(in srgb,var(--rc) 40%,transparent)}
+.rv-say.on{opacity:1;transform:translate(-50%,-100%) translateY(-1.6em)}
+#rv-dust{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .45s}
+#rv-card{position:absolute;z-index:4;width:22em;padding:1.1em 1.25em 1.2em;border-radius:12px;background:rgba(10,12,20,.93);border:1px solid var(--rc);box-shadow:0 0 2.4em color-mix(in srgb,var(--rc) 35%,transparent);backdrop-filter:blur(8px);font-size:13px;pointer-events:auto}
+#rv-card b{display:block;font-size:1.15em;color:var(--rc);margin-bottom:.45em;letter-spacing:.04em}
+#rv-card p{margin:0 0 1em;line-height:1.65;color:var(--tx)}
+#rv-card .btn{width:100%}
+#rv-card[hidden]{display:none}
+#roomview.snap,#roomview.snap #rv-cam,#roomview.snap #rv-dust{transition:none}
+.rv-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 30% at 0 0,#05060ab0,transparent 100%)} /* 只在左上标题后面淡淡一层，画面本身不压暗 */
+.rv-back{position:absolute;left:1.6em;top:1.4em;z-index:3;display:flex;align-items:center;gap:.8em;padding:.7em 1.3em;border:1px solid color-mix(in srgb,var(--c) 60%,#ffffff33);border-radius:99em;background:#0a0c13d9;color:var(--tx);font:600 1.5em var(--sans);letter-spacing:.08em;cursor:pointer;box-shadow:0 0 1.6em color-mix(in srgb,var(--c) 30%,transparent);backdrop-filter:blur(6px)}
+.rv-back small{font:500 .62em var(--mono);color:var(--dim);border:1px solid #ffffff2a;border-radius:.3em;padding:.1em .45em}
+.rv-back:hover{background:color-mix(in srgb,var(--c) 22%,#0a0c13)}
+.rv-head{position:absolute;left:1.8em;top:7.4em;z-index:2;max-width:42em;pointer-events:none}
+.rv-head p,.rv-head h2{margin:0}
+.rv-crumb{font:500 1.05em var(--mono);letter-spacing:.32em;color:var(--dim)}
+.rv-head h2{display:flex;align-items:center;gap:.5em;margin-top:.35em!important;font:800 4.4em/1.1 "PingFang SC",var(--sans);letter-spacing:.08em;text-shadow:0 0 .6em color-mix(in srgb,var(--c) 45%,transparent)}
+.rv-head h2 i{font:700 .38em var(--mono);font-style:normal;color:#11131a;background:var(--c);border-radius:.25em;padding:.25em .5em;box-shadow:0 0 1.2em var(--c)}
+#rv-sum{margin-top:.7em!important;font-size:1.55em;line-height:1.6;color:#dfe3ee;text-shadow:0 1px 6px #000}
+.rv-tip{position:absolute;left:50%;bottom:1.4em;transform:translateX(-50%);z-index:2;margin:0;font:500 1.1em var(--mono);letter-spacing:.24em;color:var(--dim)}
+body.in-room #hud>*:not(#modal){visibility:hidden}
+body.in-room #hud{background:none}
+body.in-room #labels{visibility:hidden}
+body.in-room #m-art{display:none}
+#hud{z-index:25}
+@media (prefers-reduced-motion:reduce){#roomview{transition:none}}
+body.in-room #stage{cursor:grab}
+
+body.still #roomview{transition:none}
+
+/* 缩放、拖动 */
+#stage{cursor:grab;touch-action:none}
+body.grabbing,body.grabbing *{cursor:grabbing!important}
+body.grabbing .room{pointer-events:none}
+body.cam-moving .tag{backdrop-filter:none}
+body.cam-moving .peek{display:none}
+#btn-home{opacity:.55;transition:opacity .2s}
+body.zoomed #btn-home{opacity:1;border-color:var(--gold,#f5c451);color:var(--gold,#f5c451)}
+
+/* 房间里的工作气泡大一点 */
+body.in-room #labels .bubble{font-size:15px;padding:.5em .9em;border-radius:1em}
+
+/* 同场景近景（2026-12-17）：面板顶上的大师人像、3D 里可点的热区圆点 */
+.hs3-layer{position:absolute;inset:0;pointer-events:none;z-index:1}
+.hs3{position:absolute;left:0;top:0;width:30px;height:30px;padding:0;border:0;background:none;cursor:pointer;pointer-events:auto}
+.hs3 i{position:absolute;inset:8px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--c),0 0 14px var(--c)}
+.hs3::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--c);animation:rvring 2.2s ease-out infinite}
+.hs3 span{position:absolute;left:34px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:.3em .8em;border-radius:1em;background:#0b0d14e6;border:1px solid var(--c);color:#fff;font:600 13px "PingFang SC",var(--sans);opacity:0;transition:opacity .2s;pointer-events:none}
+.hs3:hover span,.hs3.pick span{opacity:1}
+.hs3:hover i,.hs3.pick i{background:var(--c)}
+.hs3.gone{display:none}
+
+/* 动线（2026-12-17）：大师头顶说话、点跑腿的人弹出的小卡、动态可点、“跑一单”按钮 */
+#labels .bubble.rt{background:#0d1018ee;color:#fff;border:1.5px solid var(--c,#fff);box-shadow:0 0 1.2em color-mix(in srgb,var(--c,#fff) 40%,transparent),0 .2em .8em #0008;font-size:1.05em;z-index:3}
+.rcard{position:absolute;left:0;top:0;z-index:6;min-width:13em;padding:.75em .95em .8em;border-radius:.8em;background:#0d1018f2;border:1.5px solid var(--c,#7fd4ff);color:#e8ecf5;font-size:1.05em;line-height:1.5;box-shadow:0 .5em 1.8em #000a;pointer-events:auto;will-change:transform}
+.rcard b{font-size:1.15em;color:#fff;margin-right:.5em}.rcard i{font-style:normal;font-size:.85em;color:var(--c,#7fd4ff)}
+.rcard p{margin:.2em 0 0}.rcard p.w{font-size:.85em;color:#9aa3b8}
+.rcard button{margin-top:.55em;padding:.3em .9em;border-radius:1em;border:1px solid var(--c,#7fd4ff);background:transparent;color:var(--c,#7fd4ff);font:inherit;font-size:.9em;cursor:pointer}
+.rcard button:hover{background:color-mix(in srgb,var(--c,#7fd4ff) 18%,transparent)}
+.feed li.rt{pointer-events:auto;cursor:pointer}.feed li.rt:hover span{color:#fff;text-decoration:underline;text-underline-offset:.25em}
+#btn-run.on{border-color:#7fd4ff;color:#7fd4ff;box-shadow:0 0 1em #7fd4ff55}#btn-run.on b{font:500 .85em var(--mono);margin-left:.3em}
+body.still #labels .bubble{transition:none}
+/* ===== 房间右侧“数字员工”卡（2026-12-17 第二版）===== */
+.rv-panel{position:absolute;right:1.6em;top:7em;bottom:4.2em;z-index:2;width:34em;padding:1.3em 1.5em 1em;border:1px solid color-mix(in srgb,var(--c) 40%,#ffffff1f);border-radius:1em;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,#090b12e6),#090b12e6 30%);backdrop-filter:blur(10px);box-shadow:0 1.4em 4em #000b,inset 0 1px 0 color-mix(in srgb,var(--c) 30%,transparent);display:flex;flex-direction:column;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:#ffffff22 transparent;transition:height .3s,width .3s}
+.rv-panel ul,.rv-panel ol{margin:.4em 0 0;padding:0;list-style:none}
+.rv-mini{position:absolute;top:1.15em;right:1em;z-index:3;display:flex;align-items:center;gap:.5em;border:0;background:none;color:var(--mu);font:1.1em var(--sans);cursor:pointer;padding:.2em .3em}
+.rv-mini i{display:none;width:.7em;height:.7em;border-radius:50%;background:var(--c);box-shadow:0 0 .8em var(--c)}
+.rv-mini span{display:none;color:var(--tx);font-weight:700;letter-spacing:.06em}
+.rv-mini b{font-weight:400;border:1px solid #ffffff1f;border-radius:1em;padding:.1em .7em}
+.rv-mini:hover b{color:var(--tx);border-color:var(--c)}
+.rv-panel.mini{bottom:auto;width:auto;padding:0;overflow:hidden}
+.rv-panel.mini>*:not(.rv-mini){display:none}
+.rv-panel.mini .rv-mini{position:static;padding:.8em 1.1em;font-size:1.3em}
+.rv-panel.mini .rv-mini i,.rv-panel.mini .rv-mini span{display:block}
+.rv-top{display:flex;gap:1.1em;align-items:flex-end}
+.rv-face{position:relative;flex:0 0 10.5em;height:15em;opacity:0;transform:translateY(.6em);transition:opacity .45s,transform .45s}
+.rv-face.in{opacity:1;transform:none}
+.rv-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 .5em 1em #000a);animation:rvBreath 4.2s ease-in-out infinite}
+.rv-glow{position:absolute;left:50%;bottom:.4em;width:120%;height:70%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 42%,transparent),transparent);animation:rvGlow 4.2s ease-in-out infinite}
+.rv-halo{position:absolute;left:50%;top:1%;width:46%;height:9%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,#fff6d0cc,#ffd76a44 60%,transparent);filter:blur(2px);mix-blend-mode:screen;animation:rvHalo 2.6s ease-in-out infinite;z-index:1;pointer-events:none}
+@keyframes rvBreath{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-.45em) scale(1.012)}}
+@keyframes rvGlow{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes rvHalo{0%,100%{opacity:.35;transform:translateX(-50%) translateY(0)}50%{opacity:1;transform:translateX(-50%) translateY(-.45em)}}
+.rv-id{flex:1;min-width:0;padding-bottom:.3em}
+.rv-lamps{display:flex;flex-wrap:nowrap;gap:.35em;margin:0 5em .2em 0;font-size:1.05em}
+.rv-lamps span{display:flex;align-items:center;gap:.3em;padding:.12em .45em;border-radius:1em;border:1px solid #ffffff14;color:var(--dim);white-space:nowrap}
+.rv-lamps i{width:.6em;height:.6em;border-radius:50%;background:#ffffff26}
+.rv-lamps span.on{color:var(--tx);border-color:#ffffff33}
+.rv-lamps span[data-s=work].on i{background:#3ef08a;box-shadow:0 0 .7em #3ef08a}
+.rv-lamps span[data-s=wait].on i{background:#ffd23f;box-shadow:0 0 .7em #ffd23f;animation:rvBlink 1s infinite}
+.rv-lamps span[data-s=carry].on i{background:#7fd4ff;box-shadow:0 0 .7em #7fd4ff}
+@keyframes rvBlink{50%{opacity:.35}}
+.rv-id h3{margin:0;font:800 2.1em "PingFang SC",var(--sans);letter-spacing:.06em;color:var(--c);text-shadow:0 0 1.2em color-mix(in srgb,var(--c) 40%,transparent)}
+.rv-sub{margin:.25em 0 0;font:1.05em var(--mono);color:var(--mu);letter-spacing:.06em}
+.rv-intro{margin:.55em 0 0;font-size:1.2em;line-height:1.55;color:#d9dce6}
+.rv-intro b{color:var(--c)}
+.rv-sec{margin-top:.85em;padding-top:.75em;border-top:1px solid #ffffff10}
+.rv-k{margin:0;font-size:1.1em;letter-spacing:.14em;color:var(--mu);display:flex;justify-content:space-between;align-items:baseline;gap:1em}
+.rv-k b{color:var(--c);font:700 1.1em var(--mono);letter-spacing:.02em}
+.rv-k small{letter-spacing:.04em;color:var(--dim);font-size:.9em}
+.rv-now{margin:.35em 0 0;font-size:1.2em;color:#e6e9f2;line-height:1.45}
+.rv-now b{color:var(--tx)}
+.rv-now small{margin-left:.6em;color:var(--dim);font-family:var(--mono)}
+.rv-bar{margin-top:.45em;height:.4em;border-radius:1em;background:#ffffff14;overflow:hidden}
+.rv-bar::before{content:"";display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,#fff0),var(--c));box-shadow:0 0 1em var(--c);transition:width .6s}
+.rv-flow{display:flex;align-items:center;gap:.3em;margin-top:.5em}
+.rv-flow .col{display:flex;flex-direction:column;gap:.3em;align-items:center;flex:0 0 auto;min-width:6.4em}
+.rv-flow .col.me{min-width:7em}
+.rv-flow .ch{font-size:1.05em;padding:.25em .6em;border-radius:.4em;border:1px solid color-mix(in srgb,var(--k) 55%,transparent);color:color-mix(in srgb,var(--k) 75%,#fff);background:color-mix(in srgb,var(--k) 12%,transparent);white-space:nowrap}
+.rv-flow .ch.dim{--k:#5a6070;color:var(--dim)}
+.rv-flow .me .ch{font-size:1.25em;font-weight:700;padding:.35em .8em;box-shadow:0 0 1em color-mix(in srgb,var(--k) 35%,transparent)}
+.rv-flow em{font-style:normal;font-size:.95em;color:#ffd23f}
+.rv-flow .trk{position:relative;flex:1;height:2px;background:repeating-linear-gradient(90deg,#ffffff30 0 .5em,transparent .5em 1em);min-width:2em}
+.rv-flow .trk::after{content:"";position:absolute;right:-.2em;top:-.3em;border:.35em solid transparent;border-left-color:#ffffff50;border-right:0}
+.rv-flow .trk i{position:absolute;top:-.45em;left:0;width:1.1em;height:.8em;border-radius:.15em;background:#7fd4ff;box-shadow:0 0 .8em #7fd4ff;opacity:0}
+.rv-flow .trk.go i{opacity:1;animation:rvCard 1.8s linear infinite}
+@keyframes rvCard{from{left:0}to{left:calc(100% - 1.1em)}}
+.rv-can{display:grid;grid-template-columns:repeat(3,1fr);gap:.5em;margin-top:.5em}
+.rv-can button{display:flex;flex-direction:column;align-items:flex-start;gap:.35em;padding:.6em .65em;border-radius:.6em;border:1px solid #ffffff14;background:#ffffff08;color:#e6e9f2;font:1.1em/1.35 var(--sans);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.rv-can button i{font-style:normal;font-size:1.35em;line-height:1;color:var(--c)}
+.rv-can button:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);transform:translateY(-1px)}
+.rv-recent{margin-top:.5em}
+.rv-recent .th{display:grid;grid-template-columns:repeat(5,1fr);gap:.4em}
+.rv-recent .th button{padding:0;border:1px solid #ffffff1a;border-radius:.4em;overflow:hidden;background:#fff;aspect-ratio:1;cursor:zoom-in}
+.rv-recent .th img{width:100%;height:100%;object-fit:cover;display:block}
+.rv-recent .th button:hover{border-color:var(--c)}
+.rv-recent .ln{display:flex;justify-content:space-between;gap:.8em;width:100%;padding:.3em 0;border:0;background:none;color:#e6e9f2;font:1.15em/1.4 var(--sans);text-align:left;cursor:pointer;border-bottom:1px dashed #ffffff10}
+.rv-recent .ln small{flex:0 0 auto;color:var(--dim);font-family:var(--mono)}
+.rv-recent .ln:hover{color:var(--c)}
+.rv-panel .none{margin:.4em 0 0;color:var(--dim);font-size:1.15em}
+.rv-try{display:flex;flex-direction:column;gap:.35em;margin-top:.5em}
+.rv-try button{display:flex;justify-content:space-between;gap:.6em;padding:.45em .7em;border-radius:.5em;border:1px solid #ffffff12;background:none;color:#d9dce6;font:1.15em/1.4 var(--sans);text-align:left;cursor:pointer}
+.rv-try button b{color:var(--c);font-weight:400}
+.rv-try button:hover{border-color:var(--c);color:var(--tx)}
+#rv-note li{font-size:1.1em;line-height:1.55;color:#c9cdd8;padding-left:.9em;position:relative}
+#rv-note li::before{content:"";position:absolute;left:0;top:.7em;width:.35em;height:.35em;border-radius:50%;background:var(--c)}
+#rv-tasks li{font-size:1.15em;line-height:1.45;padding:.45em .6em;margin-top:.35em;border-left:3px solid var(--c);background:#ffffff0a;border-radius:.3em}
+#rv-tasks li b{color:#1a1205;background:var(--amber);border-radius:.3em;padding:0 .35em;font-size:.85em}
+#rv-tasks li small{display:block;color:var(--dim);font-size:.82em}
+#rv-tasks li.none{border-left-color:#ffffff22;color:var(--dim)}
+.rv-acts{margin-top:auto;padding-top:1em;display:grid;grid-template-columns:1.4fr 1fr;gap:.6em}
+.rv-acts .btn{font-size:1.25em;padding:.7em .8em;justify-content:center;text-align:center}
+.rv-nav{display:flex;justify-content:space-between;gap:.6em;margin-top:.7em}
+.rv-nav button{flex:1;min-width:0;display:flex;align-items:center;gap:.4em;padding:.35em .5em;border:1px solid #ffffff10;border-radius:.5em;background:none;color:var(--mu);font:1.05em var(--sans);cursor:pointer;white-space:nowrap;overflow:hidden}
+.rv-nav button span{overflow:hidden;text-overflow:ellipsis}
+.rv-nav #rv-next{justify-content:flex-end}
+.rv-nav button:hover{color:var(--tx);border-color:var(--c)}
+#rv-lb{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1em;background:#05060ae6;pointer-events:auto;cursor:zoom-out}
+#rv-lb[hidden]{display:none}
+#rv-lb img{max-width:70vw;max-height:78vh;border-radius:.6em;box-shadow:0 2em 5em #000}
+#rv-lb p{margin:0;color:var(--mu);font-size:1.3em}
+@media (max-height:960px){.rv-panel{top:6.2em;bottom:3.4em}.rv-face{flex-basis:9em;height:12.5em}.rv-sec{margin-top:.6em;padding-top:.55em}.rv-intro{font-size:1.12em}.rv-acts .btn{padding:.55em .7em}}
+/* ===== 首页大字版（2026-12-18 用户：“一、字小 二、下面的岗位名称不够明显……这些文字类的都放大百分之五十”）=====
+ * 整体放大在 art.js 的 fitHud（TXT = 1.5）；这里只调放大后要变的：看不清的小字放大或删掉、底部岗位进度改两排、左右面板收紧不压楼。 */
+#hud .brand{top:.9em}
+#hud .brand h1{margin-top:0!important}
+#hud .sub{font-size:1em;letter-spacing:.14em;color:#c9cedc}
+#hud .note{font:500 .85em var(--sans);letter-spacing:.08em;color:var(--mu)}
+#hud .cap{font-size:1.05em;letter-spacing:.1em}
+#hud .cap small{font:500 .82em var(--sans);letter-spacing:.06em;color:var(--mu)}
+#hud .total{top:12.6em;width:17.5em}
+#hud .total .big{font-size:5.6em}
+#hud .total .big i{font-size:.3em}
+#hud .total .segbar{margin-top:.6em;height:.28em}
+#hud .total .stats{gap:1.05em .8em;margin-top:1.3em!important}
+#hud .total .stats dt{font-size:1.9em}
+#hud .total .stats dd{margin-top:.35em;font-size:.82em;letter-spacing:.04em;color:#aab0c0}
+#hud .pill{font-size:1.05em;padding:.45em .9em}
+#hud .pill.clock small{font:500 .78em var(--sans);letter-spacing:.06em;color:var(--mu)}
+#hud .tools{top:1.05em;font-size:1em;gap:.45em}
+#hud .tools .btn{padding:.45em .8em}
+#hud .feed{top:5.4em;width:24em}
+#hud .feed ol{margin-top:.5em!important}
+#hud .feed li{font-size:.95em;line-height:1.9;letter-spacing:.02em;gap:.6em;max-width:100%}
+#hud .feed li span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#hud .feed li b,#hud .feed li time{flex:0 0 auto}
+#hud .feed li time{font-size:.85em;color:#7d8496}
+#hud .feed li:nth-child(n+7){display:none}
+/* 底部岗位进度：两排、名字大而白、百分比用房间颜色、进度条加粗 */
+#hud .bottom{left:1em;right:1em;bottom:.7em}
+#hud .rowhead{margin-bottom:.35em}
+#hud .rowhead .cap small.hint{font-size:.82em;color:#9aa1b3}
+#hud .rowhead.second{margin-top:.6em}
+#hud .tabs{font-size:.9em}
+#hud .cards{grid-template-columns:repeat(6,1fr);gap:.55em 1.1em}
+#hud .card{padding:.55em .1em .15em;border-top:.3em solid #262c3d}
+#hud .card::before{top:-.3em;height:.3em;border-radius:0 .2em .2em 0}
+#hud .card .nm{font-size:1.22em;font-weight:700;color:#fff;letter-spacing:.03em}
+#hud .card:hover .nm,#hud .card.sel .nm{color:var(--c)}
+#hud .card .pc{font-size:1.18em;font-weight:700;color:var(--c);text-shadow:0 0 .6em color-mix(in srgb,var(--c) 45%,transparent)}
+#hud .card .l2{margin-top:.2em;font-size:.8em;color:#9aa1b3}
+#hud .card .l2 i{font-size:.95em}
+#hud .groups{gap:.55em 1.1em}
+#hud .grp{padding-top:.45em;border-top-width:.3em}
+#hud .grp::before{top:-.3em;height:.3em}
+#hud .grp .nm{font-size:1.05em;font-weight:700;color:#fff}
+#hud .grp .pc{font-size:1.05em;font-weight:700}
+#hud .grp .l2{margin-top:.15em;font-size:.76em;color:#9aa1b3}
+/* 名称牌和头顶气泡跟着放大（#labels 的字号同样乘 1.5），派活面板保持原大小 */
+#hud #modal{font-size:.6667em}
+body.in-room #labels .bubble{font-size:1.4em}
+#hud .feed li:nth-child(n+4){opacity:.85}
+#hud .feed li:nth-child(n+6){opacity:.65}
+#labels .tag{letter-spacing:.03em}
+#labels[data-tag] .tag b{letter-spacing:.03em}
+/* ===== 左右两栏（2026-12-18 用户：“截图一这个部分换到右边去 截图二部分我想在左边 两行”）=====
+ * 右栏：标题、公司总进度、六个数字，下面接动态。左栏：筛选按钮 → 岗位进度（每行两个）→ 分组进度（每行两个）。底部空出来给楼。 */
+#hud .rcol{position:absolute;right:1.2em;top:4.3em;width:21.5em;display:flex;flex-direction:column;gap:1.3em;pointer-events:none}
+#hud .rcol>.brand,#hud .rcol>.total,#hud .rcol>.feed{position:static;left:auto;right:auto;top:auto;width:auto;text-align:left}
+#hud .brand .en{font-size:2.45em}
+#hud .brand .zh{font-size:2.05em}
+#hud .total .big{font-size:5em}
+#hud .total .stats{grid-template-columns:1fr 1fr 1fr;gap:.9em .6em}
+#hud .total .stats dt{font-size:1.7em}
+#hud .feed ol{margin-top:.4em!important}
+#hud .feed li{justify-content:flex-start;font-size:.92em}
+#hud .feed li span{flex:0 1 auto}
+#hud .feed li time{margin-left:auto}
+#hud .feed li:nth-child(n+6){display:none}
+#hud .bottom{left:1.1em;right:auto;top:1.1em;bottom:auto;width:25.5em;display:flex;flex-direction:column}
+#hud .bottom .rowhead{display:flex;flex-direction:column-reverse;align-items:stretch;gap:.7em;margin-bottom:.5em}
+#hud .bottom .rowhead .cap{white-space:normal;display:flex;flex-direction:column;gap:.3em}
+#hud .bottom .rowhead .cap small.hint{margin-left:0;line-height:1.45}
+#hud .bottom .rowhead.second{margin-top:1em}
+#hud .tabs{flex-wrap:wrap;gap:.4em;font-size:.95em}
+#hud .tabs .btn{padding:.4em .75em}
+#hud .cards,#hud .groups{grid-template-columns:1fr 1fr;gap:.75em 1.1em}
+#hud .card .nm{font-size:1.18em}
+#hud .card .pc{font-size:1.1em}
+#hud .grp .l2{white-space:normal;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#hud .detail{flex-wrap:wrap;gap:.5em 1em}
+#hud .detail .sum{white-space:normal}
+/* 两栏后底部不再有面板：去掉底部那条很重的压暗，只压左右两栏后面，楼的前排不再发暗 */
+#hud{background:linear-gradient(90deg,#0a0c13e6 0,#0a0c13a6 14%,#0a0c1300 24%),linear-gradient(270deg,#0a0c13e6 0,#0a0c13a6 13%,#0a0c1300 22%),linear-gradient(0deg,#0a0c1380 0,#0a0c1300 7%),linear-gradient(180deg,#0a0c13cc 0,#0a0c1300 9%)}
+body.in-room #hud{background:none}
+/* ===== 再放大（2026-12-18 下午，用户：“在不影响整体的情况下 再放大一些文字”）：倍数由 art.js 按可视区自动取（目标 1.8）；小字多放、大字少放 ===== */
+#hud .brand .en{font-size:2.05em}
+#hud .brand .zh{font-size:1.75em}
+#hud .brand .row{margin-top:.35em}
+#hud .sub{font-size:.95em}
+#hud .note{font-size:.82em}
+#hud .rcol{top:3.9em;width:21em;gap:1em}
+#hud .total .cap{font-size:.95em}
+#hud .total .big{font-size:3.9em}
+#hud .total .segbar{margin-top:.45em}
+#hud .total .stats{gap:.7em .5em;margin-top:.9em!important}
+#hud .total .stats dt{font-size:1.45em}
+#hud .total .stats dd{font-size:.86em;color:#b4bacb;margin-top:.25em}
+#hud .feed .cap,#hud .bottom .cap{font-size:.95em}
+#hud .feed li{font-size:.9em;line-height:1.75}
+#hud .feed li time{font-size:.8em}
+#hud .feed li:nth-child(n+5){display:none}
+#hud .bottom{width:24em}
+#hud .bottom .rowhead .cap small.hint{font-size:.88em;color:#a4abbd}
+#hud .tabs{font-size:.86em}
+#hud .cards,#hud .groups{gap:.5em .9em}
+#hud .card{padding-top:.4em}
+#hud .card .nm{font-size:1.05em}
+#hud .card .pc{font-size:1em}
+#hud .card .l2{font-size:.84em;color:#b0b6c6;margin-top:.12em}
+#hud .grp .nm,#hud .grp .pc{font-size:.98em}
+#hud .grp .l2{display:none}
+#hud .pill{font-size:1em}
+#hud .tools{font-size:.95em}
+#labels .tag i{display:none}
+#hud .total .stats{grid-template-columns:1fr 1fr}
+#hud .card .nm{font-size:1.12em}
+#hud .card .pc{font-size:1.06em}
+#hud .card .l2{font-size:.88em}
+#hud .feed li{overflow:hidden}
+#hud .feed li span{flex:1 1 0;min-width:0;text-align:left}
+/* 名牌优先（2026-12-18）：房间名牌永远在气泡上面；气泡附近没空位时暂时淡掉 */
+#labels .tag{z-index:5}
+#labels .bubble{z-index:2}
+#labels .bubble.rt{z-index:3}
+#labels .bubble.on.yield{opacity:.12}

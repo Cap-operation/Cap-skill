@@ -1,0 +1,13 @@
+船长OPC超级个体（船长工作台大师的首页画面）· 来源与许可
+
+1. 页面结构、样式（css/ 下 6 个文件）和办公室场景脚本 office.js 复制自船长电商自有作品「船长OPC工作台」的像素办公室，
+   改成按学员公司配置排座和起名；去掉了原作者的人物形象、品牌字样、案例和外部链接。
+
+2. 像素人物（sprites/ 下 12 套小人）和 office.js 里的家具画法来自 Claw-Empire：
+   Claw-Empire by GreenSheep01201 — https://github.com/GreenSheep01201/claw-empire
+   Source commit: 66a24ea7df2435ef897c48c147deb7ec572c01c2
+   Copyright 2026 GreenSheep01201. Licensed under the Apache License, Version 2.0（全文见 LICENSE-Apache-2.0.txt）。
+   人物图与零件库 parts/pixel-office/sprites 相同：在原图基础上缩小到 96×160，未改画面内容。
+   老板用第 12 套小人，不使用任何第三方版权角色。
+
+3. 不带音乐、不联网、不接任何后台；画面上的进度和汇报都是模拟。

@@ -11,7 +11,10 @@
 | `schema` | 是 | 固定 `cap-workbench/1` |
 | `company.name` / `slogan` / `mark` | name 必填 | 公司名、口号、Logo 字（默认取名字首字） |
 | `company.industry` / `markets` / `team_size` / `audience` | 否 | 访谈结果；`audience` 取 `self` / `team` / `clients`，影响炫酷与实用的比例 |
-| `theme.main_scene` | 是 | 首页主场景零件 ID，见[零件清单](parts-catalog.md) |
+| `company.category` | 否 | 主要卖哪类货（第 0 步卖货场景补的那题，如“宠物用品”）；生成器 `--category` 写入，模板里的 `{品类}` 按它替换；不卖货的不写 |
+| `theme.look` | 否 | 开场二选一定下的首页整页画面：`hq-art`（2027船长3D工作台）/ `opc-pixel`（船长OPC超级个体）。由生成器的 `--look` 写入；生成器把 `assets/looks/<值>/` 带进工作台同名文件夹，`index.html` 打开就跳过去（地址带 `?shell=1` 或 `?preview=1` 不跳，仍是派活看板外壳）；`opc-pixel` 时 `main_scene` 必须是 `pixel-office`；3D 画面没装好时先用 `opc-pixel` 当首页。两种画面都只读 `data/company.js`，数字和汇报都标“模拟”；3D 画面的定制项在 `theme.look_options.hq_art`（见下面[3D 画面的定制](#3d-画面的定制-themelook_optionshq_art)）。没有这个字段的旧工作台照旧按 `main_scene` 显示 |
+| `theme.look_options` | 否 | 只给某一种首页画面用的定制项，按画面分开写；现在只有 `hq_art`（2027船长3D工作台）。别的画面和外壳不读它 |
+| `theme.main_scene` | 是 | 首页主场景零件 ID，见[零件清单](parts-catalog.md)；选了 3D 画面时它是 `?shell=1` 外壳和看图挑选页预览用的画面 |
 | `theme.palette` | 是 | `cyber` / `neon` / `aurora` / `amber` / `jade` / `ice` |
 | `theme.role_default` | 否 | 岗位没配 `module` 时抽屉里用的零件 |
 | `roles[]` | 是，2–14 个 | 每个 AI 岗位一个小人，见下表 |
@@ -49,6 +52,48 @@
 
 - `sim.step` 让数字随机小幅波动，`trend` 为正时整体上升；`perTask` 表示指定岗位每完成一个任务加多少。
 - 模拟数字只为让画面动起来，界面固定显示“模拟”。不得把模拟数字说成老板的真实经营数据，也不得在汇报里引用。
+
+### 3D 画面的定制 `theme.look_options.hq_art`
+
+只有 `theme.look` 是 `hq-art`（2027船长3D工作台）时用。3D 楼的布局、房间、家具、人物和动线都不变，换的是名字、文字、颜色和图。规矩：
+
+- **不写就用默认。** 每一项都能不写；不写时跟着公司配置走（公司名、口号、岗位、顶栏数字）。生成器选了 3D 时只写 `palette`、`products`、`rooms` 三项，其余留空，方便以后改公司名、改岗位时自动跟着变。
+- **技能里的原样文件夹不读配置。** `assets/looks/hq-art/` 直接打开时和老板原版一模一样；生成到工作台的 `hq-art/` 才会读 `../data/company.js`。
+- **最多 10 间房。** 岗位多于 10 个时只放 10 个进楼，其余在页面右侧统计数字下面列出（“3D 楼最多 10 间房，它们在派活看板里照常干活”）；少于 10 个时，空出来的房间显示“空房间 · 待招聘”，灯暗、没人，跑一单跳过它。
+- **文件只用工作台里的。** 图和视频放在工作台的 `custom/hq-art/`（更新不会冲掉），字段里写相对工作台文件夹的路径，如 `custom/hq-art/room-1.jpg`；不写网址。
+- **不带老板 04 房的成品。** 学员工作台的近景成品图和成片视频只用学员自己放进来的文件，没给就是占位图；老板 04 房的手提包成品图和成片视频不随包，原样文件夹里也是占位图。
+
+| 字段 | 默认（不写时） | 说明 |
+|---|---|---|
+| `title` | `company.name` | 左上角大标题（原版是 “Captain·2027” 那一行） |
+| `slogan` | `company.slogan` | 大标题下面的口号（原版“船长AI出海新航站”），也写在大堂形象墙第二行 |
+| `tagline` | “N 个 AI 岗位 · 一个人的跨国公司” | 副标语（原版“每个OPC，都是一家跨国企业”），也写在形象墙第三行 |
+| `logo` | `company.mark` + “ AI” | 大堂形象墙最大那行字（原版“船长 AI”） |
+| `owner` | `company.name` | 员工卡开头“这是 XX 的【…】智能体”里的 XX |
+| `stats[]` | 取 `kpis` 前 4 个的 `label` 和 `sim.start` | 右侧统计数字：`{ "value": "36单", "label": "今日订单" }`，最多 4 个，界面自动加“模拟” |
+| `palette` | `captain` | 房间配色：`captain` 船长原色 / `ocean` 深海蓝 / `sunset` 落日橙；单间想换色用 `rooms[].color` |
+| `products[]` | 生成器写 `["一件新品","爆款候选","老客复购"]` | “跑一单”任务卡上轮流用的商品或项目名，最多 8 个 |
+| `places` | `{ "cases": "案例墙", "warehouse": "货盘仓库" }` | 大堂两块名牌（原版“案例”“海外仓货盘”）；`door` 可改“前台 · 大门” |
+| `rooms[]` | 生成器按岗位排好 | 10 间房各放哪个岗位，见下表；写了 `rooms` 就只按它排，没写进去的岗位算“没进楼” |
+
+`rooms[]` 每项一间房：
+
+| 字段 | 默认 | 说明 |
+|---|---|---|
+| `slot` | 必填 | 楼里的固定位置：`08` 中间左·图书室、`06` 中间右·总入口（派单从这里出发）、`15` `03` `04` `05` 上排从左到右、`12` 左边大间、`10` 右边大间、`07` 左下大间、`11` 右下大间。跑一单依次经过 15 → 03 → 04 → 11 → 05 → 10，空房间跳过 |
+| `role` | — | 放哪个岗位（`roles[].id`）；`null` 是空房间 |
+| `no` | 生成器按顺序写 01–10 | 门牌、卡片上显示的编号 |
+| `name` / `group` / `sum` | 岗位的 `name` / 按位置分组 / 岗位的 `title` | 房间名、分组（底部分组最多显示 4 个）、一句话说明 |
+| `color` | 按 `palette` | `#RRGGBB`，这间的灯、墙、名牌颜色 |
+| `master` / `call` / `plate` | 岗位名 / 岗位名去掉“专家、管家、助理”等后缀 / `call` + “大师” | 员工卡上的全名、“这是 XX 的【call】智能体”里的称呼、头顶小名牌 |
+| `act` / `can[]` / `try[]` / `note[]` | 岗位 `title` / 岗位 `duties` / 按 `outputs` 拼 / 三句通用提醒 | 员工卡上的“作用”“这间能做”（`["图标","按钮字","点了派的活"]` 或一句话）“试试这样派活”“提醒” |
+| `say[]` | `duties` + “XX好了” | 这间人头顶冒的话 |
+| `run` / `approve` / `after` | `「{p}」· 第一件 duty` / 素材、投流类岗位分别是“出图报价”“投放预算”，其他没有 / “批了，开工” | 跑一单到这间时说的话（`{p}` 换成商品名）、要不要老板批（`false` 为不批）、批完说的话；动态里的句子就是这几句 |
+| `model` | 这间原来的大师模型 | 这间大师用 19 个人物模型里的哪一个：`master-03`…`master-15`、`staff-m1`…`m4`、`staff-f1`…`f4`、`boss` |
+| `face` | 跟着 `model` 的大师头像 | 员工卡头像图 |
+| `image` | 这间原来的房间图 | 只换点房间“派活”时弹窗顶上那张小图（按原房间图的位置裁一块，用和 assets/room-*.jpg 一样比例的图最稳）；3D 楼里的房间画面不变 |
+| `closeups[]` / `video` | 占位图 / 不放视频 | 近景屏幕和“最近交付”里的成品图、成片（9:16） |
+| `detail` | 岗位的 `executor.skill` 正好是这间原来那位大师时 `original`，否则 `auto` | 近景：`original` 用老板原版那间的近景（图和视频照上面换掉），`auto` 用通用近景（每天做的事、交付成果两块屏） |
 
 ## 2. 运行状态（页面内存，`Workbench.getState()`）
 
@@ -138,5 +183,5 @@ Workbench.registerSource('<id>', function (wb) { return { start: fn, stop: fn };
 | `custom/parts/<id>/` | 自己的零件，结构同 §3（`part.js`、`part.json`、素材、第三方 `LICENSE`） | `PARTS` 标记里；`company.json` 可以用这个 id 当主场景或岗位模块 |
 
 - 自己零件的 id 不能和零件库里的重名，重名的不用。
-- `core/`、`parts/`、`sources/`、`index.html`、`gallery.html`、`AGENTS.md`、`给AI看的说明/` 每次更新都会重写，不在里面改；`CLAUDE.md` 只在没有时新建，老板可以在里面写长期要求。
+- `core/`、`parts/`、`sources/`、`hq-art/` 或 `opc-pixel/`（开场选的首页画面；3D 画面用的自己的图和视频放 `custom/hq-art/`）、`index.html`、`gallery.html`、`AGENTS.md`、`给AI看的说明/` 每次更新都会重写，不在里面改；`CLAUDE.md` 只在没有时新建，老板可以在里面写长期要求。
 - 想让自己的零件给别的老板也用，按[新零件入库](parts-catalog.md#新零件入库)走维护流程。

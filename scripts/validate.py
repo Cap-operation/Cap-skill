@@ -89,6 +89,11 @@ def check_skill_files(modules):
               f'{slug}: agents/openai.yaml missing display name or ${slug} prompt')
 
 
+# 只给“2027船长3D工作台”放行超过 1MB 的文件：老板要求把他做好的 3D 首页原样打包（模型、贴图、短视频不压缩不拆分）。
+# 别的地方照旧拦。
+LARGE_FILE_OK = SKILLS / 'cap-tiktok-workbench' / 'assets' / 'looks' / 'hq-art'
+
+
 def check_links_and_content(modules):
     linked = {slug: set() for slug in modules}
     for path in sorted(SKILLS.rglob('*')):
@@ -97,7 +102,8 @@ def check_links_and_content(modules):
             continue
         check(not FORBIDDEN_PARTS & set(path.parts), f'{rel}: forbidden runtime file')
         check(not path.name.startswith('.env'), f'{rel}: environment file in package')
-        check(path.stat().st_size < 1024 * 1024, f'{rel}: unexpectedly large file')
+        check(path.stat().st_size < 1024 * 1024 or LARGE_FILE_OK in path.parents,
+              f'{rel}: unexpectedly large file')
         if path.suffix not in ('.md', '.yaml', '.json'):
             continue
         text = read(path)

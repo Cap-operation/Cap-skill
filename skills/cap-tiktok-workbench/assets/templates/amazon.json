@@ -2,7 +2,7 @@
  "schema": "cap-workbench/1",
  "company": {
   "name": "示例 · 亚马逊卖家",
-  "slogan": "一个人 · 九个 AI 岗位 · 主攻美国站",
+  "slogan": "一个人 · 九个 AI 岗位 · 主攻{市场}",
   "mark": "示",
   "industry": "amazon",
   "markets": [

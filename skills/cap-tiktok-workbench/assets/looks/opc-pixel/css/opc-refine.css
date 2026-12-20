@@ -1,0 +1,142 @@
+/* OPC refinement: larger navigation and clearer 14-role progress. */
+#dispatch-app.command-room{--codex-purple:#a78bfa;--purple-ink:#211435;grid-template-rows:68px minmax(0,1fr) 214px}
+#dispatch-app.command-room .dispatch-layout{grid-template-columns:272px minmax(0,1fr);gap:20px}
+#dispatch-app.command-room .dispatch-brand strong{font-size:20px;letter-spacing:1px}
+#dispatch-app.command-room .dispatch-brand small{font-size:9px;color:#b8b2cd;letter-spacing:1.5px}
+#dispatch-app.command-room .header-note{font-size:14px;letter-spacing:.7px;color:#d6d0e5}
+#dispatch-app.command-room .header-actions{gap:22px}
+#dispatch-app.command-room .header-actions button{font-size:13px;color:#d6d0e5;padding:8px 10px;white-space:nowrap}
+#dispatch-app.command-room #managed-mode{border:1px solid #a78bfa40;border-radius:5px;display:flex;align-items:center;gap:8px}
+#dispatch-app.command-room #managed-mode::before{content:"";width:6px;height:6px;flex-shrink:0;border-radius:50%;background:#787083}
+#dispatch-app.command-room #managed-mode[aria-pressed=true]{color:#e0d3ff;background:#a78bfa12;border-color:#a78bfa77}
+#dispatch-app.command-room #managed-mode[aria-pressed=true]::before{background:#bc9fff;box-shadow:0 0 9px #a78bfa99}
+#dispatch-app.command-room .function-rail{padding:12px 0 10px}
+#dispatch-app.command-room .rail-heading{margin-bottom:10px}
+#dispatch-app.command-room .rail-heading h2{font-size:14px;color:#e4deef}
+#dispatch-app.command-room .rail-heading span{font-size:11px;color:#c6b8e1}
+#dispatch-app.command-room #function-buttons{grid-template-rows:repeat(14,minmax(0,1fr));grid-auto-rows:auto;gap:2px}
+#dispatch-app.command-room .function-button{min-height:0;padding:0 9px 0 5px;gap:9px;position:relative}
+#dispatch-app.command-room .function-button strong{font-size:18px;line-height:1.12;font-weight:500;color:#f7f3ff;white-space:nowrap}
+#dispatch-app.command-room .function-button img{width:28px;height:28px}
+#dispatch-app.command-room .function-button .function-number{font-size:11px}
+#dispatch-app.command-room .function-button .role-icon{font-size:14px}
+#dispatch-app.command-room .function-button[data-module=module-14]{border-color:#b493ff35;background:linear-gradient(90deg,#b493ff16,transparent)}
+#dispatch-app.command-room .personnel-mark{position:absolute;left:23px;bottom:0;width:13px;height:13px;display:grid;place-items:center;background:#b493ff;color:#1a102c;border:1px solid #e8dcff;border-radius:3px;font:700 10px/1 system-ui;box-shadow:0 0 8px #a78bfa44}
+#dispatch-app.command-room .office-main{grid-template-rows:54px minmax(0,1fr) 24px}
+#dispatch-app.command-room .office-title-row h1{font-size:19px;margin-bottom:5px}
+#dispatch-app.command-room .office-title-row p{font-size:12px;color:#beb6cf}
+#dispatch-app.command-room .report-next{font-size:12px;color:#d6c2ff;border-color:#a78bfa55}
+#dispatch-app.command-room .office-caption{font-size:11px;color:#b9b1ca}
+#dispatch-app.command-room .command-progress{padding:12px 0 14px;border-color:#ffffff26}
+#dispatch-app.command-room .progress-heading{color:#d5cce5;font-size:13px;margin-bottom:10px;gap:12px}
+#dispatch-app.command-room .progress-heading b{color:#faf7ff;font-size:15px;font-weight:600}
+#dispatch-app.command-room .progress-heading small{font-size:11px;color:#bbb2ca}
+#dispatch-app.command-room #role-progress{gap:10px 12px}
+#dispatch-app.command-room .progress-item{position:relative;background:linear-gradient(145deg,#20202e,#161822);border:1px solid #ffffff20;border-radius:5px;padding:9px 10px;color:#e6deef}
+#dispatch-app.command-room .progress-item:hover{border-color:var(--role-color);background:#242333}
+#dispatch-app.command-room .progress-top{grid-template-columns:24px minmax(0,1fr);gap:3px 8px;margin-bottom:8px}
+#dispatch-app.command-room .progress-top img{width:24px;height:29px}
+#dispatch-app.command-room .progress-top strong{font-size:12px;line-height:1.35;font-weight:500;color:#f8f4ff;white-space:nowrap}
+#dispatch-app.command-room .progress-top .progress-meta{display:flex;align-items:baseline;justify-content:space-between;gap:5px;white-space:nowrap}
+#dispatch-app.command-room .progress-percent{font:600 17px/1.1 ui-monospace,SFMono-Regular,monospace;color:#fff;letter-spacing:-.5px;font-variant-numeric:tabular-nums}
+#dispatch-app.command-room .progress-top .percent-unit{font-size:12px;margin-left:1px;color:#e6dbf6}
+#dispatch-app.command-room .progress-state{font-size:10px;line-height:1.3;color:var(--role-color);font-weight:500;font-style:normal}
+#dispatch-app.command-room .progress-meter{height:6px;background:#ffffff18;border-radius:4px;box-shadow:inset 0 1px 2px #0005}
+#dispatch-app.command-room .progress-meter i{border-radius:4px;box-shadow:0 0 8px color-mix(in srgb,var(--role-color) 35%,transparent)}
+#dispatch-app.command-room .progress-item[data-state=approved]{border-color:#c4a7ff55}
+#dispatch-app.command-room .progress-item[data-module=module-14] .personnel-mark{left:18px;top:26px;bottom:auto;width:12px;height:12px;font-size:9px}
+#dispatch-app.command-room #report-overlay{left:4%;right:4%;bottom:2%;padding:15px 18px;background:#13131fee;border-color:#b493ff66}
+#dispatch-app.command-room .report-scope{font-size:14px;line-height:1.5;color:#d8c6ff;font-weight:500;letter-spacing:.3px}
+#dispatch-app.command-room #report-sentence{font-size:clamp(17px,1.35vw,25px);line-height:1.6;font-weight:500;margin:6px 0 10px;color:#f6f2ff;overflow-wrap:anywhere}
+#dispatch-app.command-room .report-actions a{background:var(--codex-purple);color:var(--purple-ink);font-size:14px;font-weight:600;padding:9px 17px;border:1px solid #d2baff;border-radius:4px;box-shadow:0 3px 14px #a78bfa26}
+#dispatch-app.command-room .report-actions a:hover{background:#bda4ff}
+#dispatch-app.command-room .report-actions button{font-size:12px;color:#d2c5e2}
+@media(min-width:1700px){
+  #dispatch-app.command-room{grid-template-rows:82px minmax(0,1fr) 244px}
+  #dispatch-app.command-room .dispatch-layout{grid-template-columns:326px minmax(0,1fr);gap:28px}
+  #dispatch-app.command-room .dispatch-brand strong{font-size:24px}
+  #dispatch-app.command-room .header-note{font-size:17px}
+  #dispatch-app.command-room .header-actions button{font-size:15px}
+  #dispatch-app.command-room .function-button strong{font-size:22.5px}
+  #dispatch-app.command-room .function-button img{width:34px;height:34px}
+  #dispatch-app.command-room .function-button .function-number{font-size:13px}
+  #dispatch-app.command-room .office-main{grid-template-rows:64px minmax(0,1fr) 30px}
+  #dispatch-app.command-room .office-title-row h1{font-size:24px}
+  #dispatch-app.command-room .office-title-row p{font-size:14px}
+  #dispatch-app.command-room .progress-top{grid-template-columns:29px minmax(0,1fr);gap:5px 10px;margin-bottom:10px}
+  #dispatch-app.command-room .progress-top img{width:29px;height:35px}
+  #dispatch-app.command-room .progress-top strong{font-size:15px}
+  #dispatch-app.command-room .progress-percent{font-size:23px}
+  #dispatch-app.command-room .progress-top .percent-unit{font-size:15px}
+  #dispatch-app.command-room .progress-state{font-size:13px}
+  #dispatch-app.command-room .progress-item{padding:12px 13px}
+  #dispatch-app.command-room .progress-meter{height:8px}
+  #dispatch-app.command-room .progress-heading b{font-size:17px}
+  #dispatch-app.command-room .progress-heading{font-size:15px}
+  #dispatch-app.command-room .progress-heading small{font-size:13px}
+  #dispatch-app.command-room .report-scope{font-size:18px}
+  #dispatch-app.command-room .report-actions a{font-size:16px;padding:11px 20px}
+}
+@media(max-height:760px) and (min-width:901px){
+  #dispatch-app.command-room{grid-template-rows:60px minmax(0,1fr) 198px}
+  #dispatch-app.command-room .function-rail{padding:8px 0}
+  #dispatch-app.command-room .rail-heading{margin-bottom:7px}
+  #dispatch-app.command-room .function-button img{width:25px;height:25px}
+  #dispatch-app.command-room .function-button{gap:8px}
+  #dispatch-app.command-room .command-progress{padding-top:9px;padding-bottom:10px}
+  #dispatch-app.command-room .progress-heading{margin-bottom:9px}
+  #dispatch-app.command-room .progress-item{padding:8px 9px}
+  #dispatch-app.command-room .progress-top{margin-bottom:7px}
+  #dispatch-app.command-room .office-main{grid-template-rows:48px minmax(0,1fr) 22px}
+  #dispatch-app.command-room .office-title-row h1{font-size:18px}
+}
+@media(min-width:901px) and (max-width:1150px){
+  #dispatch-app.command-room .dispatch-layout{grid-template-columns:242px minmax(0,1fr);gap:14px}
+  #dispatch-app.command-room .function-button strong{font-size:16.5px}
+  #dispatch-app.command-room .function-button .role-icon{display:none}
+  #dispatch-app.command-room .header-note{display:block;font-size:12px}
+  #dispatch-app.command-room .progress-top{grid-template-columns:20px minmax(0,1fr);gap:4px 6px}
+  #dispatch-app.command-room .progress-top img{width:20px;height:25px}
+  #dispatch-app.command-room .progress-top strong{font-size:10.5px}
+  #dispatch-app.command-room .progress-percent{font-size:15px}
+  #dispatch-app.command-room .progress-state{font-size:9px}
+  #dispatch-app.command-room .progress-item{padding-left:7px;padding-right:7px}
+  #dispatch-app.command-room #role-progress{gap:10px 8px}
+}
+@media(max-width:900px){
+  #dispatch-app.command-room{height:auto;grid-template-rows:76px auto auto}
+  #dispatch-app.command-room .dispatch-layout{display:flex}
+  #dispatch-app.command-room .dispatch-brand strong{font-size:18px}
+  #dispatch-app.command-room .dispatch-brand small{font-size:8px}
+  #dispatch-app.command-room .header-note{display:none}
+  #dispatch-app.command-room .header-actions{gap:10px}
+  #dispatch-app.command-room .header-actions button{font-size:12px}
+  #dispatch-app.command-room .office-main{height:490px}
+  #dispatch-app.command-room .function-rail{padding:16px 0 20px}
+  #dispatch-app.command-room #function-buttons{grid-template-rows:none;grid-auto-rows:48px;gap:7px}
+  #dispatch-app.command-room .function-button strong{font-size:18px}
+  #dispatch-app.command-room .command-progress{margin:0 18px;padding:14px 0 20px}
+  #dispatch-app.command-room #role-progress{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #dispatch-app.command-room .progress-heading small{display:none}
+  #dispatch-app.command-room .progress-item{min-height:72px}
+  #dispatch-app.command-room .progress-top strong{font-size:12px}
+  #dispatch-app.command-room .report-next{font-size:10px;padding:8px}
+}
+@media(max-width:520px){
+  #dispatch-app.command-room .dispatch-brand strong{font-size:15px;letter-spacing:0}
+  #dispatch-app.command-room .dispatch-brand img{width:23px}
+  #dispatch-app.command-room .dispatch-brand{gap:7px}
+  #dispatch-app.command-room .header-actions{gap:3px}
+  #dispatch-app.command-room .header-actions button{font-size:11px;padding:7px}
+  #dispatch-app.command-room .office-main{height:390px}
+  #dispatch-app.command-room .office-title-row h1{font-size:16px}
+  #dispatch-app.command-room .office-title-row p{font-size:11px}
+  #dispatch-app.command-room .report-next{max-width:86px;white-space:normal}
+  #dispatch-app.command-room .function-button strong{font-size:17px}
+  #dispatch-app.command-room #role-progress{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #dispatch-app.command-room .progress-heading{font-size:11px}
+  #dispatch-app.command-room .progress-heading b{font-size:14px}
+  #dispatch-app.command-room #report-overlay{left:2%;right:2%;padding:13px}
+  #dispatch-app.command-room .report-scope{font-size:12px}
+  #dispatch-app.command-room #report-sentence{font-size:16px}
+}

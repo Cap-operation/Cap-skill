@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>你要选哪种视觉效果来搭你的工作台？</title>
+  <!-- 船长工作台大师 · 开场二选一。两张效果图和本页放在同一个文件夹：preview-hq-art.jpg、preview-opc-pixel.jpg。
+       两个选项的名字和说法与 SKILL.md、references/visual-discovery.md 一致，改一处要一起改。
+       点“选这个”后写进 window.WB_LOOK（{ look, name }），能读页面的宿主直接读；读不到就请老板点复制按钮发回对话。 -->
+  <style>
+    :root { --bg: #070b14; --panel: rgba(255,255,255,.04); --line: rgba(255,255,255,.12); --text: #eef3ff; --muted: #9aa8c2; --accent: #35e0ff; --accent2: #b06bff; --rec: #ffd34d; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; background: radial-gradient(1200px 600px at 50% -10%, rgba(53,224,255,.12), transparent), var(--bg); color: var(--text);
+      font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif; }
+    header { text-align: center; padding: 18px 20px 4px; }
+    header .brand { color: var(--muted); font-size: 13px; letter-spacing: .12em; }
+    h1 { margin: 8px 0 4px; font-size: 28px; }
+    header p { margin: 0; color: var(--muted); }
+    main { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: min(1500px, calc((100vh - 330px) * 3.56 + 70px)); margin: 12px auto; padding: 0 22px; }
+    @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+    .card { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .2s, box-shadow .2s; }
+    .card.picked { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 0 40px rgba(53,224,255,.25); }
+    .shot { position: relative; aspect-ratio: 16 / 9; background: #0d1422; cursor: zoom-in; }
+    .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shot .missing { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: var(--muted); text-align: center; padding: 20px; }
+    .shot.no-img img { display: none; }
+    .shot.no-img .missing { display: flex; }
+    .num { position: absolute; left: 14px; top: 12px; width: 40px; height: 40px; border-radius: 50%; background: rgba(0,0,0,.65); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: 700; }
+    .rec { position: absolute; left: 62px; top: 20px; padding: 3px 12px; border-radius: 99px; background: var(--rec); color: #201800; font-weight: 700; font-size: 13px; }
+    .body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .body h2 { margin: 0; font-size: 21px; }
+    .body p { margin: 0; color: var(--muted); }
+    .go { margin-top: auto; align-self: flex-start; padding: 9px 22px; border: 0; border-radius: 10px; font: inherit; font-weight: 700; color: #06101c; cursor: pointer; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
+    .done { position: sticky; bottom: 10px; z-index: 5; background: #0b1220; max-width: 900px; margin: 6px auto 16px; padding: 12px 20px; text-align: center; border: 1px dashed var(--line); border-radius: 14px; color: var(--muted); }
+    .done b { color: var(--text); }
+    .done code { display: inline-block; margin: 8px 0; padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,.07); color: var(--text); }
+    .done button { padding: 6px 16px; border-radius: 8px; border: 1px solid var(--accent); background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+    .zoom { position: fixed; inset: 0; background: rgba(0,0,0,.88); display: none; align-items: center; justify-content: center; cursor: zoom-out; z-index: 9; }
+    .zoom.on { display: flex; }
+    .zoom img { max-width: 96vw; max-height: 94vh; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">船长工作台大师 · 开场</div>
+    <h1>你要选哪种视觉效果来搭你的工作台？</h1>
+    <p>点图片可以放大看，选好点“选这个”。两种都会换成你的公司名和岗位。</p>
+  </header>
+  <main id="cards"></main>
+  <div class="done" id="done">还没选。不知道选哪个，就选标了“推荐”的那个。</div>
+  <div class="zoom" id="zoom"><img alt="放大的效果图" /></div>
+  <script>
+  (function () {
+    var LOOKS = [
+      { key: 'hq-art', no: '①', name: '2027船长3D工作台', rec: true, img: 'preview-hq-art.jpg',
+        say: '一栋能 360 度转的 3D 总部，10 间房、立体小人、派活动线和数字员工卡，能“跑一单”看任务卡走完全程；公司名、岗位、颜色都会换成你的。' },
+      { key: 'opc-pixel', no: '②', name: '船长OPC超级个体', rec: false, img: 'preview-opc-pixel.jpg',
+        say: '像素办公室整页画面：你坐中央老板席，AI 岗位按项目组围桌协作，还有教室、资料库、咖啡角和直播角，小人会走到你面前汇报，底下一排是各岗位进度。' }
+    ];
+    var box = document.getElementById('cards'), done = document.getElementById('done'), zoom = document.getElementById('zoom');
+    function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    LOOKS.forEach(function (l) {
+      var card = document.createElement('section');
+      card.className = 'card'; card.setAttribute('data-look', l.key);
+      card.innerHTML = '<div class="shot"><img alt="' + esc(l.name) + '效果图" src="' + l.img + '" />' +
+        '<div class="missing">' + esc(l.name) + '的效果图还没放好<br>可以先按下面的文字说明选</div>' +
+        '<span class="num">' + l.no + '</span>' + (l.rec ? '<span class="rec">推荐</span>' : '') + '</div>' +
+        '<div class="body"><h2>' + l.no + ' ' + esc(l.name) + (l.rec ? '（推荐）' : '') + '</h2><p>' + esc(l.say) + '</p>' +
+        '<button class="go">选这个</button></div>';
+      var shot = card.querySelector('.shot'), img = shot.querySelector('img');
+      img.addEventListener('error', function () { shot.classList.add('no-img'); shot.style.cursor = 'default'; });
+      shot.addEventListener('click', function () {
+        if (shot.classList.contains('no-img')) return;
+        zoom.querySelector('img').src = l.img; zoom.classList.add('on');
+      });
+      card.querySelector('.go').addEventListener('click', function () { choose(l); });
+      box.appendChild(card);
+    });
+    zoom.addEventListener('click', function () { zoom.classList.remove('on'); });
+    function choose(l) {
+      Array.prototype.forEach.call(document.querySelectorAll('.card'), function (c) { c.classList.toggle('picked', c.getAttribute('data-look') === l.key); });
+      var msg = '我选 ' + l.no + ' ' + l.name;
+      window.WB_LOOK = { look: l.key, name: l.name, line: msg };
+      try { localStorage.setItem('wb-look', JSON.stringify(window.WB_LOOK)); } catch (e) {}
+      done.innerHTML = '<b>选好了：' + esc(l.no + ' ' + l.name) + '</b><br>回到对话框，发一句：<br><code></code><br><button id="copy">复制这句</button>';
+      done.querySelector('code').textContent = msg;
+      done.querySelector('#copy').addEventListener('click', function (e) {
+        var btn = e.target;
+        function fallback() {
+          var ta = document.createElement('textarea'); ta.value = msg; ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+          document.body.appendChild(ta); ta.select();
+          var ok = false; try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
+          ta.remove(); btn.textContent = ok ? '已复制，去对话框粘贴发送' : '复制不了，请手动选中上面那句';
+        }
+        try {
+          if (!navigator.clipboard) return fallback();
+          navigator.clipboard.writeText(msg).then(function () { btn.textContent = '已复制，去对话框粘贴发送'; }, fallback);
+        } catch (err) { fallback(); }
+      });
+    }
+  })();
+  </script>
+</body>
+</html>
