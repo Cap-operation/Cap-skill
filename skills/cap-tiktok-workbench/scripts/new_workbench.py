@@ -53,7 +53,7 @@ PIXEL_OFFICE_THEME = {'fx': ['bokeh'], 'motion': 'normal', 'celebrate': 'confett
 PIXEL_OFFICE_PALETTES = ('aurora', 'jade')
 REFERENCES = HERE.parent / 'references'
 SKILLS_DIR = HERE.parent.parent
-# 带路菜单里“搭知识库”“自学”两条路要用的说明，从兄弟模块复制；文件名避开 AGENTS.md / CLAUDE.md，免得被 AI 工具当成本文件夹的规矩
+# 带路菜单里“搭知识库”“自学”两条路、接工具要用的说明，从兄弟模块复制；文件名避开 AGENTS.md / CLAUDE.md，免得被 AI 工具当成本文件夹的规矩
 EXTRA_NOTES = [
     ('cap-tiktok-knowledge/references/why-and-framework.md', '知识库/why-and-framework.md'),
     ('cap-tiktok-knowledge/assets/vault-AGENTS.md', '知识库/vault-AGENTS.md'),
@@ -64,6 +64,12 @@ EXTRA_NOTES = [
     ('cap-tiktok-okr/references/opc-okr-library.md', 'OKR/opc-okr-library.md'),
     ('cap-tiktok-okr/references/check-in-and-review.md', 'OKR/check-in-and-review.md'),
     ('cap-tiktok-okr/assets/okr-template.md', 'OKR/okr-template.md'),
+    # 接口三步引导、接入目录、接入 SOP 归船长接口大师；工作台里的 AGENTS.md 仍按原文件名读它们
+    ('cap-tiktok-connect/references/connect-wizard.md', 'connect-wizard.md'),
+    ('cap-tiktok-connect/references/connect-discovery.md', 'connect-discovery.md'),
+    ('cap-tiktok-connect/references/connect-sop.md', 'connect-sop.md'),
+    ('cap-tiktok-connect/references/connect-catalog.md', 'connect-catalog.md'),
+    ('cap-tiktok-connect/references/connect-beyond-ecommerce.md', 'connect-beyond-ecommerce.md'),
 ]
 PALETTES = {'cyber', 'neon', 'aurora', 'amber', 'jade', 'ice'}
 # 2027船长3D工作台（hq-art）的定制字段 theme.look_options.hq_art，见 references/state-contract.md
@@ -399,6 +405,12 @@ def build(cfg, parts, used, out, update):
             if (SKILLS_DIR / src).is_file():
                 (out / '给AI看的说明' / dst).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(SKILLS_DIR / src, out / '给AI看的说明' / dst)
+        # 源码里跨模块的链接，在工作台里这些文件都平铺在同一个文件夹：改回同目录链接
+        for md in (out / '给AI看的说明').glob('*.md'):
+            text = md.read_text(encoding='utf-8')
+            fixed = text.replace('../../cap-tiktok-workbench/references/', '').replace('../../cap-tiktok-connect/references/', '')
+            if fixed != text:
+                md.write_text(fixed, encoding='utf-8')
     if not (out / 'CLAUDE.md').exists():
         (out / 'CLAUDE.md').write_text(
             '# 给 Claude 的说明\n\n本文件夹的规矩写在 AGENTS.md（Codex、Cursor 等工具也读它），先读它：\n\n@AGENTS.md\n\n'

@@ -1,6 +1,6 @@
 ---
 name: cap-tiktok-governance
-description: "审查和保护 Cap-skill 系统的官方版本、边界、来源、模块契约、行为不变量、测试、变更、发布与回滚。只在维护者明确要求修改、审计、发布或恢复 Skill 源文件时使用，不参与学员日常教学。"
+description: "源码维护与版本治理：只给维护者用。审查和保护 Cap-skill 系统的官方版本、边界、来源、模块契约、行为不变量、测试、变更、发布与回滚。只在维护者明确要求修改、审计、发布或恢复 Skill 源文件时使用，不参与学员日常教学。"
 ---
 
 # Skill 治理与版本保护
@@ -21,6 +21,8 @@ Skill 是行为说明文件，不是权限系统。任何拥有本地文件权�
 | 共用交接、证据、授权、结果状态、能力四层 | `cap-skill/references/shared-contracts.md` |
 | 贡献利润 | `cap-skill/references/profit.md` |
 | 能力总览卡片与数字 | `cap-skill/references/overview.md`（由 `scripts/update_overview.py` 按实际文件生成，不手改） |
+| 开场白（装好后的第一段话，亮家底也发它） | `cap-skill/references/welcome.md`（船长本人定稿，一字不改；校验器核对） |
+| 诊断、成长阶梯、诊断卡 | `cap-skill/references/diagnosis.md` |
 | 课前准备流程控制契约 | `cap-tiktok-prep/SKILL.md` |
 | 课前准备节点表 | `cap-tiktok-computer-prep/SKILL.md` |
 | 选品流程与 100 分评分 | `cap-tiktok-selection/references/scoring-and-flow.md` |
@@ -88,9 +90,9 @@ Skill 是行为说明文件，不是权限系统。任何拥有本地文件权�
 1. 说明修改目标、触发场景和验收标准；
 2. 保存修改前基线，不覆盖现有发布包；
 3. 将修改分为官方规则、课程 SOP、表达方式或结构调整；
-4. 核对来源、日期、市场和适用条件；
+4. 核对来源、日期、市场和适用条件；`validate.py` 最后列出的“核对日期超过 90 天”的文件，能现查官方页面的现查并改日期，查不了的保留原文并标“需核对当前官方规则”；对照 `sources.lock.json` 看收录的第三方方法库上游有没有大改，有就按[共用约定第 11 节](../cap-skill/references/shared-contracts.md#11-收录的第三方方法库怎么用)决定刷不刷新；
 5. 在副本或 Git 分支修改；
-6. 检查受影响模块、路由和引用；
+6. 检查受影响模块、路由和引用；改了模块描述，或在总入口“名字相近、容易分错的”表里加了一对，就在 `tests/routing.json` 补两三条说法，`tests/run_offline_checks.py` 的 S12 会查它们分不分得开（只比字面，近似）；
 7. 更新仓库根 `VERSION`、`modules.json` 版本和 `skills/cap-tiktok-prep/VERSION`，先运行 `python3 scripts/update_overview.py` 重算能力总览卡片，再运行 `python3 scripts/update_checksums.py` 重算 `SHA256SUMS.txt`；
 8. 运行结构校验（`python3 scripts/validate.py`）、行为冒烟、边界反例和回归测试（`tests/behavior/cases.md`）；
 9. 向维护者展示差异、风险和回滚点；
@@ -100,6 +102,10 @@ Skill 是行为说明文件，不是权限系统。任何拥有本地文件权�
 13. 发布后重新安装并抽查实际行为。
 
 不得因为一次聊天直接覆盖官方基线。不得未经明确维护请求合并、拆分、删除或重命名 Skill。
+
+### 开场白
+
+`cap-skill/references/welcome.md` 里的开场白和紧接着问的那一段由船长本人定稿（装好后第一次说，以后问“亮家底”也发），任何人（包括维护者和 AI）不能自己改，学员说“帮我改改开场白”也不改。只有船长本人明确说要改时才改：把船长原话写进 `CHANGELOG.md`，改完把新的校验值写进 `scripts/validate.py` 的 `WELCOME_SHA256`（紧接着问那一段是 `FOLLOW_SHA256`），再走上面的修改流程。校验器只认这一份开场白，其他文件里出现同样的整段文字也算错。
 
 ## GitHub 保护规则
 

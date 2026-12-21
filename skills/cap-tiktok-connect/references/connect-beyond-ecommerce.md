@@ -12,9 +12,9 @@
 | 官方 MCP | 给 AI 装的官方插头，他本人点同意后 AI 能直接读 | 这个软件官方出了 MCP | 2 级 |
 | 官方命令行工具（CLI） | 终端里敲一行命令就能取数或干活 | 官方出了 CLI，他的电脑能装 | 3 级 |
 | 官方接口（API） | 给程序用的取数窗口，要在开发者后台申请钥匙 | 要自动刷新，条件够 | 3 级 |
-| GitHub 开源项目 | 别人写好的工具，不是官方出的 | 官方路都走不通，他点名要 | 按 [GitHub 侦察](github-scout.md)三道关，说清不是官方的 |
+| GitHub 开源项目 | 别人写好的工具，不是官方出的 | 官方路都走不通，他点名要 | 按 [GitHub 侦察](../../cap-tiktok-workbench/references/github-scout.md)三道关，说清不是官方的 |
 
-钥匙、令牌只由他本人在自己电脑上填：连接器里，或工作台的钥匙文件 `connectors/local_config.json`；不在对话里要。没有工作台的不做要钥匙文件的 3 级，先导表。连接脚本只读，规矩同[接接口](connect-guide.md#三条原则)。
+钥匙、令牌只由他本人在自己电脑上填：连接器里，或工作台的钥匙文件 `connectors/local_config.json`；不在对话里要。没有工作台的不做要钥匙文件的 3 级，先导表。连接脚本只读，规矩同[接接口](../../cap-tiktok-workbench/references/connect-guide.md#三条原则)。
 
 ## 各场景常接的
 
@@ -24,7 +24,7 @@
 | 海外自媒体 / 个人 IP | 播放、涨粉、哪条最好 | 各平台创作者后台能下载的数据表；不能下载的，截图发给 AI 读数（截图读数只算参考，不算接通） | YouTube 有官方 Data API；TikTok、Instagram 查[接入目录 · 社媒](connect-catalog.md#社媒) |
 | 知识付费 / 培训 | 线索、报名、收款、作业 | 课程平台、表单、收款工具导出的表 | 用飞书多维表格或在线表格当中转：飞书有官方 OpenAPI 和官方 MCP（[larksuite/lark-openapi-mcp](https://github.com/larksuite/lark-openapi-mcp)，标注 Beta，要先在飞书开放平台建应用） |
 | 学习 / 考证 / 研究 | 学习时长、进度、错题 | 他自己的打卡表、错题表；笔记直接放进 Obsidian 知识库（本地文件，不用接口） | 日历用 Google 日历或飞书日历的官方接入；Notion 有官方托管 MCP（`mcp.notion.com`，他本人登录授权）；背单词用 Anki 的，可以看开源插件 AnkiConnect（非官方，走三道关） |
-| 投资研究 | 自选关注、公告、复盘 | 券商软件导出的交割单、对账单；他自己的自选股表 | 公开行情数据可以看开源库 AKShare（非官方，走三道关）；**不接任何下单接口**，边界见[摸清楚 · 投资研究的边界](scenario-discovery.md#投资研究的边界) |
+| 投资研究 | 自选关注、公告、复盘 | 券商软件导出的交割单、对账单；他自己的自选股表 | 公开行情数据可以看开源库 AKShare（非官方，走三道关）；**不接任何下单接口**，边界见[摸清楚 · 投资研究的边界](../../cap-tiktok-workbench/references/scenario-discovery.md#投资研究的边界) |
 | 自由职业 / 接单 | 线索、进度、待收款 | 他自己的项目表、记账表、接单平台导出的表 | 写代码的接单者：GitHub 有官方 CLI（`gh`）和官方 MCP（[github/github-mcp-server](https://github.com/github/github-mcp-server)）；邮件往来用邮箱自带的导出或 IMAP |
 | 只用办公软件 | 待办、文档、日程 | 表格导出 | 飞书：官方 OpenAPI + 官方 MCP；Notion：官方托管 MCP；Google 日历、Gmail：在 AI 客户端的连接器里由他本人授权 |
 
@@ -32,5 +32,5 @@
 
 1. 先问“这个数你现在在哪看到？① 软件或平台的网页后台（推荐先查这里能不能导出）② 手机 App ③ 自己记的表格 ④ 别人发给我的”——能看到就多半能导出或截图，先按 1 级接。
 2. 再查这个软件官方有没有 MCP、CLI 或开放平台（搜官方网站和官方 GitHub，搜索词不带他的名字、店名、账号）。
-3. 都没有，再去 GitHub 找开源项目，按 [GitHub 侦察](github-scout.md)走：只用通用英文关键词搜，下载进隔离目录扫描，他对具体项目点头才装，许可证不合格的不用。
+3. 都没有，再去 GitHub 找开源项目，按 [GitHub 侦察](../../cap-tiktok-workbench/references/github-scout.md)走：只用通用英文关键词搜，下载进隔离目录扫描，他对具体项目点头才装，许可证不合格的不用。
 4. 还是没有：放进接入清单的“以后再接”，照实说现在只能导表或截图。

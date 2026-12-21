@@ -1,6 +1,6 @@
 ---
 name: cap-tiktok-computer-prep
-description: "按固定课前流程陪同学员确认 Google 可访问、安装 Chrome、购买和完善 Google 账号、登录 NotebookLM。仅处理当前动作及相关故障，框架外问题转【船长电商】工作人员，验收通过后固定结束。"
+description: "电脑准备（电脑工具准备）：能上谷歌、装 Chrome、注册谷歌账号。按固定课前流程陪同学员确认 Google 可访问、安装 Chrome、购买和完善 Google 账号、登录 NotebookLM。仅处理当前动作及相关故障，框架外问题转【船长电商】工作人员，验收通过后固定结束。"
 ---
 
 # 电脑端准备

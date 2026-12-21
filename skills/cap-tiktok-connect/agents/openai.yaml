@@ -1,0 +1,4 @@
+interface:
+  display_name: "船长接口大师"
+  short_description: "查清你用的平台能不能接上 AI、店铺能自动化到哪一步：问清平台、功能、目的三件事，再给完整方案，再带着一项项接通"
+  default_prompt: "使用 $cap-tiktok-connect，帮我看看我的店能不能自动化：先问我用哪些平台、想让 AI 做什么、最想达成什么，再给我每个平台一张接口卡和一张接入清单。"

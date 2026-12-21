@@ -5,6 +5,8 @@ description: "船长上架大师。把已通过选品与利润核对的商品变
 
 # 船长上架大师
 
+**进场检查**：被直接叫到、没经过总入口时，先按[共用交接约定 9.5](../cap-skill/references/shared-contracts.md#95-进场检查)做进场检查（有诊断卡就照着用，没有也最多补问一句）；跨大师接力时按[第 12 节](../cap-skill/references/shared-contracts.md#12-大师之间的交接)交接。
+
 ## 职责与边界
 
 先读取 [总入口](../cap-skill/SKILL.md) 与 [共用交接约定](../cap-skill/references/shared-contracts.md)。课前准备上下文中的上架请求按总入口处理，不在这里展开。

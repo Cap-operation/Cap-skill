@@ -1,9 +1,11 @@
 ---
 name: cap-tiktok-operations
-description: "诊断 TikTok 账号功能与平台提示类问题和真实故障；按课程做法带下载注册 TikTok、自查账号底子（云机号、跨区号、刷粉号）、判断推荐页刷出中文和美区个人号橱窗资格页（Creator Pilot、Affiliate）。可直接联系【船长电商】工作人员，也可以由 AI 根据截图、问题和最新可靠资料查询后答复。"
+description: "运营诊断：TikTok 账号限流、0 播放、功能异常排查。诊断 TikTok 账号功能与平台提示类问题和真实故障；按课程做法带下载注册 TikTok、自查账号底子（云机号、跨区号、刷粉号）、判断推荐页刷出中文和美区个人号橱窗资格页（Creator Pilot、Affiliate）。可直接联系【船长电商】工作人员，也可以由 AI 根据截图、问题和最新可靠资料查询后答复。"
 ---
 
 # TikTok 运营阶段
+
+**进场检查**：被直接叫到、没经过总入口时，先按[共用交接约定 9.5](../cap-skill/references/shared-contracts.md#95-进场检查)做进场检查（有诊断卡就照着用，没有也最多补问一句）；跨大师接力时按[第 12 节](../cap-skill/references/shared-contracts.md#12-大师之间的交接)交接。
 
 ## 进度与范围
 

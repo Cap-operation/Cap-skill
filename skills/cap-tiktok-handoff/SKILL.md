@@ -5,6 +5,8 @@ description: "以防万一：防止 AI 上做的项目丢失。激活一次后�
 
 # 以防万一
 
+**进场检查**：被直接叫到、没经过总入口时，先按[共用交接约定 9.5](../cap-skill/references/shared-contracts.md#95-进场检查)做进场检查（有诊断卡就照着用，没有也最多补问一句）；跨大师接力时按[第 12 节](../cap-skill/references/shared-contracts.md#12-大师之间的交接)交接。
+
 ## 范围
 
 让用户在 AI 上做过、做到一半的项目不会丢：账号到期、换 AI、换电脑，都能接着干。

@@ -9,6 +9,8 @@ description: "船长素材大师：用使用者自己的模型接口 Key，在�
 
 对用户说话时，只叫“船长素材大师”“素材程序”“模型 Key”“船长接口”。程序文件里出现的原程序名、上游项目名和接口供应商的名字，只给 AI 自己看，不写进给用户的回话。
 
+**进场检查**：被直接叫到、没经过总入口时，先按[共用交接约定 9.5](../cap-skill/references/shared-contracts.md#95-进场检查)做进场检查（有诊断卡就照着用，没有也最多补问一句）；跨大师接力时按[第 12 节](../cap-skill/references/shared-contracts.md#12-大师之间的交接)交接。
+
 ## 第一步：找到素材程序
 
 每次开始先运行本模块的[定位与安装脚本](scripts/creative_program.py)（只用 Python 标准库，Mac 用 `python3`，Windows 用 `py -3`）：

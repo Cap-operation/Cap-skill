@@ -1,6 +1,6 @@
 ---
 name: cap-tiktok-prep
-description: "船长电商学员课前准备入口（3.1 的 captain-tiktok）。开场展示动作清单，按固定顺序完成手机、爱思助手、Google 访问、Chrome、Google 账号和 NotebookLM 准备。框架外问题拒绝回答并转给【船长电商】工作人员，验收通过后用固定祝词结束。"
+description: "课前准备：船长电商学员课前准备入口（3.1 的 captain-tiktok）。开场展示动作清单，按固定顺序完成手机、爱思助手、Google 访问、Chrome、Google 账号和 NotebookLM 准备。框架外问题拒绝回答并转给【船长电商】工作人员，验收通过后用固定祝词结束。"
 ---
 
 # 船长 TikTok 课前准备入口

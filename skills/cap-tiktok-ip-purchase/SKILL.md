@@ -1,6 +1,6 @@
 ---
 name: cap-tiktok-ip-purchase
-description: "指导选择和购买 TikTok 业务所需的目标地区 IP：东南亚优先 911Proxy，欧美优先 Miya 或 IPRoyal，并核对静态住宅、ISP、独享、城市和 ASN 等规格。"
+description: "IP 购买（TikTok IP 购买）：买哪个国家、哪种 IP，在哪买。指导选择和购买 TikTok 业务所需的目标地区 IP：东南亚优先 911Proxy，美国和欧洲优先 Miya 或 IPRoyal，并核对静态住宅、ISP、独享、城市和 ASN 等规格。"
 ---
 
 # IP 购买

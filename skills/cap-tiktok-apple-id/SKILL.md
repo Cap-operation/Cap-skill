@@ -1,6 +1,6 @@
 ---
 name: cap-tiktok-apple-id
-description: "按飞书 1.6 引导学员在 iPhone 设置里自己注册美国 Apple ID：iCloud 邮箱、SMSPool 美国号码短信验证、绑定本人 +86 号码、美国区 App Store Review、None 付款方式与免税州真实账单地址、礼品卡充值，并下载 Shadowrocket。遇到卡点按飞书或 Apple 官方资料诊断。"
+description: "苹果账号（美国 Apple ID）：注册美区苹果账号。按飞书 1.6 引导学员在 iPhone 设置里自己注册美国 Apple ID：iCloud 邮箱、SMSPool 美国号码短信验证、绑定本人 +86 号码、美国区 App Store Review、None 付款方式与免税州真实账单地址、礼品卡充值，并下载 Shadowrocket。遇到卡点按飞书或 Apple 官方资料诊断。"
 ---
 
 # 美国 Apple ID

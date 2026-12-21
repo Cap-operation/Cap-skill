@@ -7,6 +7,8 @@ description: "船长OKR管理大师：给 AI OPC 一人公司和跨境出海的�
 
 > 属于 Cap-skill。先读[总入口](../cap-skill/SKILL.md)和[共用交接约定](../cap-skill/references/shared-contracts.md)；范围外的问题交回总入口。
 
+**进场检查**：被直接叫到、没经过总入口时，先按[共用交接约定 9.5](../cap-skill/references/shared-contracts.md#95-进场检查)做进场检查（有诊断卡就照着用，没有也最多补问一句）；跨大师接力时按[第 12 节](../cap-skill/references/shared-contracts.md#12-大师之间的交接)交接。
+
 ## 范围
 
 帮一个人或小团队把“半年想做成什么”拆成这个季度的 OKR，再把每个关键结果落到具体的 AI 岗位和船长大师身上，每周看一次进度，季末打分复盘。

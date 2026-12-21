@@ -1,6 +1,6 @@
 ---
 name: cap-tiktok-ip-diagnostics
-description: "按飞书 1.4 的四个阶段检测 IP：类型与运营商（ISP 还是机房）、Scamalytics 欺诈值、DNS/WebRTC/IPv6 与时区、软路由网关、上机刷 TikTok 终检，输出通过、待复核或不通过；刷出中文时带自救步骤。"
+description: "IP 检测（TikTok IP 检测）：查 IP 干不干净、能不能做 TikTok。按飞书 1.4 的四个阶段检测 IP：类型与运营商（ISP 还是机房）、Scamalytics 欺诈值、DNS/WebRTC/IPv6 与时区、软路由网关、上机刷 TikTok 终检，输出通过、待复核或不通过；刷出中文时带自救步骤。"
 ---
 
 # IP 检测诊断

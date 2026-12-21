@@ -7,6 +7,8 @@ description: "船长自学大师：当用户的一对一老师，用交互式学
 
 > 属于 Cap-skill。先读[总入口](../cap-skill/SKILL.md)和[共用交接约定](../cap-skill/references/shared-contracts.md)；范围外的问题交回总入口。课前准备进行中，仍按课前契约固定拒答。
 
+**进场检查**：被直接叫到、没经过总入口时，先按[共用交接约定 9.5](../cap-skill/references/shared-contracts.md#95-进场检查)做进场检查（有诊断卡就照着用，没有也最多补问一句）；跨大师接力时按[第 12 节](../cap-skill/references/shared-contracts.md#12-大师之间的交接)交接。
+
 ## 规矩只有一份
 
 教学、记录、续学的全部规矩写在[学习文件夹的说明](assets/learning-folder/AGENTS.md)：开场、生成学习计划和课程、检查站、按掌握程度推进、记录进度和答题、从文件恢复、教学风格、内容可靠性。本模块按它执行；下面只补充学习文件夹放在哪、怎么开始，以及和其他大师怎么配合。

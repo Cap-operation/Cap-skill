@@ -1,6 +1,6 @@
 ---
 name: cap-tiktok-shadowrocket-treehole
-description: "处理 Shadowrocket 小火箭与树洞订阅链路：二维码导入、节点选择、Socks5 代理添加、Proxy Pass 设置、连接开关和网页连通性验收。"
+description: "网络工具（小火箭与树洞）：网络工具设置。处理 Shadowrocket 小火箭与树洞订阅链路：二维码导入、节点选择、Socks5 代理添加、Proxy Pass 设置、连接开关和网页连通性验收。"
 ---
 
 # Shadowrocket 与树洞

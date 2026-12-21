@@ -1,7 +1,7 @@
 {
   "product": "Cap-skill v4.0",
   "install_slug": "cap-skill",
-  "version": "4.12.0",
+  "version": "4.13.0",
   "groups": [
     {
       "name": "开店上货",
@@ -36,6 +36,7 @@
       "name": "公司管理",
       "modules": [
         "cap-tiktok-workbench",
+        "cap-tiktok-connect",
         "cap-tiktok-roles",
         "cap-tiktok-okr",
         "cap-tiktok-handoff"
@@ -139,6 +140,15 @@
       ]
     },
     {
+      "slug": "cap-tiktok-connect",
+      "display_name": "船长接口大师",
+      "kind": "business",
+      "legacy_slug": null,
+      "requires": [
+        "cap-skill"
+      ]
+    },
+    {
       "slug": "cap-tiktok-traffic",
       "display_name": "船长流量大师",
       "kind": "business",
@@ -223,7 +233,7 @@
     },
     {
       "slug": "cap-tiktok-computer-prep",
-      "display_name": "电脑工具准备",
+      "display_name": "电脑准备",
       "kind": "foundation",
       "legacy_slug": "captain-tiktok-computer-prep",
       "requires": [
@@ -233,7 +243,7 @@
     },
     {
       "slug": "cap-tiktok-device-reset",
-      "display_name": "手机设备初始化",
+      "display_name": "手机准备",
       "kind": "foundation",
       "legacy_slug": "captain-tiktok-device-reset",
       "requires": [
@@ -243,7 +253,7 @@
     },
     {
       "slug": "cap-tiktok-apple-id",
-      "display_name": "美国 Apple ID",
+      "display_name": "苹果账号",
       "kind": "foundation",
       "legacy_slug": "captain-tiktok-apple-id",
       "requires": [
@@ -253,7 +263,7 @@
     },
     {
       "slug": "cap-tiktok-shadowrocket-treehole",
-      "display_name": "小火箭与树洞",
+      "display_name": "网络工具",
       "kind": "foundation",
       "legacy_slug": "captain-tiktok-shadowrocket-treehole",
       "requires": [
@@ -263,7 +273,7 @@
     },
     {
       "slug": "cap-tiktok-ip-purchase",
-      "display_name": "TikTok IP 购买",
+      "display_name": "IP 购买",
       "kind": "foundation",
       "legacy_slug": "captain-tiktok-ip-purchase",
       "requires": [
@@ -273,7 +283,7 @@
     },
     {
       "slug": "cap-tiktok-ip-diagnostics",
-      "display_name": "TikTok IP 检测",
+      "display_name": "IP 检测",
       "kind": "foundation",
       "legacy_slug": "captain-tiktok-ip-diagnostics",
       "requires": [

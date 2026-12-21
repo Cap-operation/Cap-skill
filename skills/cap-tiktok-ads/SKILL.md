@@ -1,9 +1,11 @@
 ---
 name: cap-tiktok-ads
-description: "通过 TikTok 官方 MCP 连接获授权广告账户，编排 TikTok Ads、Smart+、Product/LIVE GMV Max 的创建、更新、效果分析与有界优化。也可基于导出报表只读诊断 Meta、Google、亚马逊等其他平台广告并做跨平台计划。用于独立广告任务；课前准备上下文仍固定拒答转人工，安装本 Skill 不代表广告写入授权。"
+description: "船长投流大师：投广告、看广告数据、调预算。通过 TikTok 官方 MCP 连接获授权广告账户，编排 TikTok Ads、Smart+、Product/LIVE GMV Max 的创建、更新、效果分析与有界优化。也可基于导出报表只读诊断 Meta、Google、亚马逊等其他平台广告并做跨平台计划。用于独立广告任务；课前准备上下文仍固定拒答转人工，安装本 Skill 不代表广告写入授权。"
 ---
 
 # TikTok 官方 MCP 广告执行
+
+**进场检查**：被直接叫到、没经过总入口时，先按[共用交接约定 9.5](../cap-skill/references/shared-contracts.md#95-进场检查)做进场检查（有诊断卡就照着用，没有也最多补问一句）；跨大师接力时按[第 12 节](../cap-skill/references/shared-contracts.md#12-大师之间的交接)交接。
 
 ## 职责与范围
 

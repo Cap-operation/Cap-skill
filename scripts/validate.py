@@ -83,6 +83,9 @@ def check_skill_files(modules):
         check(desc is not None, f'{slug}: missing quoted description')
         if desc:
             check(30 <= len(desc.group(1)) <= 1024, f'{slug}: description length out of range')
+            # 装的技能一多，客户端只显示描述的前几十个字：开头必须是用户看到的名字
+            check(desc.group(1).startswith(modules[slug]['display_name']),
+                  f'{slug}: description must start with its display name ({modules[slug]["display_name"]})')
         check(len(text.splitlines()) <= 500, f'{slug}: SKILL.md longer than 500 lines')
         meta = read(SKILLS / slug / 'agents' / 'openai.yaml')
         check('display_name:' in meta and f'${slug}' in meta,
@@ -192,6 +195,43 @@ def check_overview():
     check('references/overview.md' in hub and '亮家底' in hub, 'Hub does not route to the capability overview')
 
 
+WELCOME_SHA256 = 'd840b1d829bb5921ae16accf242e17bf3d19bdd51075373e8ed5f3339d7ccdf3'  # 船长本人定稿的开场白；改动见 cap-tiktok-governance“开场白”
+FOLLOW_SHA256 = '4d47e2564825e0bd99de93d5afdae2265c31e050df0b0f5e0b1711abab12696b'  # 开场白后面紧接着问的那一段，也是船长定稿
+
+
+def check_welcome():
+    """The fixed welcome text must stay exactly as the boss approved it, in one file only."""
+    path = SKILLS / 'cap-skill/references/welcome.md'
+    check(path.is_file(), 'Missing fixed welcome text')
+    if not path.is_file():
+        return
+    match = re.search(r'## 开场白\n\n```text\n(.*?)\n```', read(path), re.S)
+    check(match is not None, 'Welcome text block not found')
+    if match is None:
+        return
+    block = match.group(1)
+    check(hashlib.sha256(block.encode('utf-8')).hexdigest() == WELCOME_SHA256,
+          'Fixed welcome text was changed: only the boss may change it (see governance)')
+    follow = re.search(r'## 紧接着问\n\n.*?```text\n(.*?)\n```', read(path), re.S)
+    check(follow is not None and hashlib.sha256(follow.group(1).encode('utf-8')).hexdigest() == FOLLOW_SHA256,
+          'Fixed follow-up question after the welcome was changed: only the boss may change it')
+    first = block.splitlines()[0]
+    copies = [p.relative_to(ROOT).as_posix() for p in SKILLS.rglob('*.md')
+              if p != path and first in read(p)]
+    check(not copies, f'Welcome text copied outside welcome.md: {copies}')
+    # 名单和实际模块对得上：编号行数 = 业务、经营主线、课前、基础模块数 + 性格测试；每个业务模块的名字都在
+    registry = json.loads(read(ROOT / 'modules.json'))
+    listed = [m for m in registry['modules'] if m['kind'] in ('business', 'operations', 'course', 'foundation')]
+    numbered = [l for l in block.splitlines() if re.match(r'^\d+ ', l)]
+    check(len(numbered) == len(listed) + 1,
+          f'Welcome lists {len(numbered)} agents but there are {len(listed) + 1}: ask the boss to update the welcome text')
+    missing = [m['display_name'] for m in listed if m['display_name'] not in block]
+    check(not missing, f'Welcome text does not name {missing}: ask the boss to update the welcome text')
+    hub = read(SKILLS / 'cap-skill/SKILL.md')
+    check('references/welcome.md' in hub and 'references/diagnosis.md' in hub,
+          'Hub does not route to the welcome text and diagnosis')
+
+
 def check_updater():
     """The self-update script ships with the hub, compiles, stays pinned to the official
     repository and never turns certificate checking off."""
@@ -240,11 +280,31 @@ def check_checksums():
     return len(seen)
 
 
+STALE_DAYS = 90  # 核对日期超过这么多天，发版前提醒复查（只提醒，不拦发版）
+
+
+def stale_review_dates():
+    """List '核对日期' older than STALE_DAYS so the maintainer re-checks them before a release."""
+    import datetime
+    today = datetime.date.today()
+    found = {}
+    for p in SKILLS.rglob('*.md'):
+        for d in re.findall(r'核对日期[：:]\s*(20\d\d-\d\d-\d\d)', read(p)):
+            try:
+                age = (today - datetime.date.fromisoformat(d)).days
+            except ValueError:
+                continue
+            if age > STALE_DAYS:
+                found.setdefault(p.relative_to(ROOT).as_posix(), set()).add(d)
+    return found
+
+
 def main():
     registry, modules = check_registry()
     check_skill_files(modules)
     check_links_and_content(modules)
     check_single_truth()
+    check_welcome()
     check_course_regression()
     check_overview()
     check_updater()
@@ -256,6 +316,11 @@ def main():
     print(f'PASS: {registry["product"]} {registry["version"]}, {len(modules)} Skills, '
           f'{hashed} file hashes, links, single-truth, course regression, overview and updater checks')
     print('Static checks only; not a model-behavior, client-installation or live-platform test.')
+    stale = stale_review_dates()
+    if stale:
+        print(f'NOTE: {len(stale)} files have 核对日期 older than {STALE_DAYS} days; re-check them before release:')
+        for name, dates in sorted(stale.items()):
+            print(f'  {name}: {", ".join(sorted(dates))}')
     return 0
 
 

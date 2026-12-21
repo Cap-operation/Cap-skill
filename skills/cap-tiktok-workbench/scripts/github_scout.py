@@ -172,6 +172,7 @@ def cmd_search(a):
 
 def scan_tree(root):
     findings, binaries, big, total, count = [], [], [], 0, 0
+    ai_hooks = []  # AI 工具的钩子和权限，单独列、不截断
     for p in root.rglob('*'):
         if not p.is_file():
             continue
@@ -191,6 +192,17 @@ def scan_tree(root):
             for hook in ('preinstall', 'install', 'postinstall', 'prepare'):
                 if hook in scripts:
                     findings.append(f'{rel}: npm {hook} 脚本 → 「{scripts[hook][:80]}」（不要运行 npm install）')
+        # AI 工具装上就会自动执行或扩权的东西：技能头部的 hooks / allowed-tools、插件钩子、MCP 配置
+        if p.name in ('hooks.json', '.mcp.json') or '.claude-plugin' in p.parts or (p.name in ('settings.json', 'settings.local.json') and '.claude' in p.parts):
+            ai_hooks.append(f'{rel}: AI 工具的自动执行或连接配置（钩子、MCP、权限），装上可能自动运行命令，逐条看清再决定')
+        if p.name == 'SKILL.md' and size < 3 * 1024 * 1024:
+            head = p.read_text(encoding='utf-8', errors='ignore')
+            front = re.match(r'\A\ufeff?---\r?\n(.*?)\r?\n---', head, re.S)
+            if front:
+                for key, label in (('hooks', '技能头部写了 hooks（装上就会自动运行命令）'),
+                                   ('allowed-tools', '技能头部写了 allowed-tools（会放宽它能直接用的工具）')):
+                    if re.search(rf'^{key}\s*:', front.group(1), re.M):
+                        ai_hooks.append(f'{rel}: {label}')
         if p.suffix.lower() in {'.js', '.mjs', '.cjs', '.ts', '.py', '.sh', '.html', '.json', '.md'} and size < 3 * 1024 * 1024:
             text = p.read_text(encoding='utf-8', errors='ignore')
             for pat, label in RISKY:
@@ -200,7 +212,7 @@ def scan_tree(root):
                 findings.append(f'{rel}: 压缩过的大文件，内容难以审阅（可能只是打包好的库，需对照来源）')
     has_license = any((root / n).exists() for n in ('LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING', 'LICENCE'))
     return {'files': count, 'mb': round(total / 1024 / 1024, 1), 'has_license': has_license,
-            'binaries': binaries[:30], 'big_files': big[:30], 'findings': findings[:80]}
+            'binaries': binaries[:30], 'big_files': big[:30], 'findings': ai_hooks + findings[:80]}
 
 
 def cmd_inspect(a):

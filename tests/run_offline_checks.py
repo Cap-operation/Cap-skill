@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline package checks S01-S11 from the acceptance plan. Uses temp dirs only.
+"""Offline package checks S01-S12 from the acceptance plan. Uses temp dirs only.
 
 Does not touch the real HOME or any installed skills, and makes no network calls.
 """
@@ -230,12 +230,56 @@ def s11_npx_update(tmp, built=None):
            if ok else f'{out.returncode} {out.stdout[-400:]} {again.stdout[-200:]}')
 
 
+def _routing_tokens(text):
+    text = text.lower()
+    out = set(re.findall(r'[a-z0-9]+', text))
+    for seg in re.findall(r'[\u4e00-\u9fff]+', text):
+        out |= {seg[i:i + 2] for i in range(len(seg) - 1)}
+    return out
+
+
+def s12_routing(tmp):
+    """Each phrase in tests/routing.json must match its module's description better than
+    the modules it must not go to. Word overlap only: an approximation, free and offline."""
+    import math
+    mods = {}
+    for path in sorted((ROOT / 'skills').glob('*/SKILL.md')):
+        if path.parent.name == 'cap-skill':
+            continue
+        found = re.search(r'^description:\s*"?(.*?)"?\s*$', path.read_text(encoding='utf-8'), re.M)
+        mods[path.parent.name] = _routing_tokens(found.group(1) if found else '')
+        if not mods[path.parent.name]:
+            record('S12', False, f'no one-line description found in {path.parent.name}/SKILL.md')
+            return
+    df = {}
+    for words in mods.values():
+        for word in words:
+            df[word] = df.get(word, 0) + 1
+    total = len(mods)
+
+    def score(phrase, module):
+        return sum(math.log((total + 1) / (df[w] + 0.5)) for w in _routing_tokens(phrase) & mods[module])
+
+    cases = json.loads((ROOT / 'tests/routing.json').read_text(encoding='utf-8'))['cases']
+    bad = []
+    for case in cases:
+        if case['to'] not in mods or any(n not in mods for n in case['not']):
+            bad.append(f"unknown module in: {case['say']}")
+            continue
+        mine = score(case['say'], case['to'])
+        losers = [n for n in case['not'] if score(case['say'], n) >= mine]
+        if losers:
+            bad.append(f"{case['say']} -> {case['to']} ties or loses to {losers}")
+    record('S12', not bad, f'{len(cases)} routing phrases match their module first' if not bad else '; '.join(bad[:5]))
+
+
 def main():
     with tempfile.TemporaryDirectory() as raw:
         tmp = Path(raw)
         built = None
         for case in (s01_s02_static, s03_single_truth_negative, s05_archive_scan,
-                     s06_clean_machine, s07_migration, s08_rollback, s09_status, s10_self_update):
+                     s06_clean_machine, s07_migration, s08_rollback, s09_status, s10_self_update,
+                     s12_routing):
             try:
                 value = case(tmp)
                 if case is s10_self_update:
