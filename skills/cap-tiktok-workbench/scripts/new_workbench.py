@@ -23,7 +23,8 @@
 
 company.json 字段见 references/state-contract.md（纯 JSON，不带 window.WB_COMPANY 前缀）。
 生成时会在输出文件夹里另存一份 company.json，以后 --update 就用这一份。
-还会放进 AGENTS.md、CLAUDE.md（只在没有时新建）和 给AI看的说明/（本技能 references 的副本），
+还会放进 AGENTS.md、CLAUDE.md 和 .gitignore（这两个只在没有时新建；.gitignore 挡住 connectors/local_config.json）
+和 给AI看的说明/（本技能 references 的副本），
 老板用 AI 编程工具打开工作台文件夹时，工具会先读到规矩。
 老板自己的改动放 custom/：custom.css、custom.js、parts/<id>/，更新时不动，并自动挂进 index.html。
 """
@@ -402,6 +403,9 @@ def build(cfg, parts, used, out, update):
         (out / 'CLAUDE.md').write_text(
             '# 给 Claude 的说明\n\n本文件夹的规矩写在 AGENTS.md（Codex、Cursor 等工具也读它），先读它：\n\n@AGENTS.md\n\n'
             '## 老板自己的长期要求\n\n（写在这里；生成器更新工作台时不会覆盖本文件。）\n', encoding='utf-8')
+    if not (out / '.gitignore').exists():  # 钥匙文件只留在本机：老板以后用 git 管这个文件夹时不会被带上去
+        (out / '.gitignore').write_text(
+            '# 钥匙和授权只留在这台电脑上，不进 git、不上传\nconnectors/local_config.json\n', encoding='utf-8')
     if (out / 'parts').exists():
         shutil.rmtree(out / 'parts')
     notices = ['第三方与来源说明（由 new_workbench.py 生成）\n']

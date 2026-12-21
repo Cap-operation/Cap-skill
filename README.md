@@ -83,7 +83,7 @@ python3 scripts/install.py install --dest ~/.claude/skills   # 更新
 | `cap-tiktok-listing` | 船长上架大师 | 商品采集、优化、核价、经 DSers 推送到 Shopify / Wix；TikTok Shop 只出资料包，原生上架由店铺经营负责 |
 | `cap-tiktok-ads` | 船长投流大师 | TikTok 官方广告 MCP、Ads/Smart+、GMV Max、分析与授权执行；Meta、Google、亚马逊等平台报表只读诊断 |
 | `cap-tiktok-service` | 船长客服大师 | 客服十能力域、Chatwoot、知识库、人工交接 |
-| `cap-tiktok-workbench` | 船长工作台大师 | 按八步走：摸清楚（定位卡）→ 看样子 → 定公司 → 调到满意 → 交付 → 接工具 → 自检 → 知识库；11 个出海场景模板，跨境卖货默认带市场定位、选品、素材制作、账号诊断、独立站五个核心岗位 |
+| `cap-tiktok-workbench` | 船长工作台大师 | 按八步走：摸清楚（定位卡）→ 看样子 → 定公司 → 调到满意 → 交付 → 接工具 → 自检 → 知识库；11 个出海场景模板，跨境卖货默认带市场定位、选品、素材制作、账号诊断、独立站五个核心岗位；不搭工作台也能直接走接口三步引导（平台 → 要做的事 → 自动到什么程度），每个平台出一张接口卡 |
 | `cap-tiktok-traffic` | 船长流量大师 | 独立站 SEO 与 GEO：被谷歌搜到、被 ChatGPT 等 AI 推荐；中文体检结论与修复清单；随包 SEO 33 项、GEO 16 项方法，另装完整版检测程序时自动抓取打分 |
 | `cap-tiktok-marketing` | 船长营销大师 | 客户研究、卖点、文案、促销定价、转化优化、邮件短信、上新与复购（27 项方法） |
 | `cap-tiktok-social` | 船长社媒大师 | 找爆款与趋势、拆竞品和达人、挖评论、Instagram 与 YouTube 运营（37 项方法） |

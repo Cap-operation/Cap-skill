@@ -1,19 +1,19 @@
 # 接入目录
 
-核对日期：2026-11-28。资料来自各平台官方开发者站、官方 GitHub、官方帮助中心和 Claude 连接器目录；只有第三方或搜索摘要来源的标“二手”或“未核实”，没查到的写“未查到”。老板问“能不能接”时，只用下面的“一句话回答”表答；后面各平台的细节是给 AI 写 SOP 时查的，不念给老板听。这份目录只回答“这个平台能接什么、要什么条件”；先接什么由[接入需求深挖](connect-discovery.md)定，怎么带着做见[接入 SOP](connect-sop.md)，接的规矩见[接接口](connect-guide.md)。生成工作台时，本文件会复制一份到工作台文件夹的 `给AI看的说明/`。
+核对日期：2026-12-20（常用 12 个平台）；其余平台 2026-11-28。常用 12 个平台是 TikTok Shop、Shopify、亚马逊、Shopee、Lazada、领星、易仓、积加、马帮、店小秘、Meta 广告、TikTok 广告，各自小节写了“核对日期”，并附一张“动作清单”小表（动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师），[接口三步引导](connect-wizard.md)第二步列动作时从那里取。资料来自各平台官方开发者站、官方 GitHub、官方帮助中心和 Claude 连接器目录；只有第三方或搜索摘要来源的标“二手”或“未核实”，没查到的写“未查到”。老板问“能不能接”时，只用下面的“一句话回答”表答；后面各平台的细节是给 AI 写 SOP 时查的，不念给老板听。这份目录只回答“这个平台能接什么、要什么条件”；先接什么由[接口三步引导](connect-wizard.md)定，怎么带着做见[接入 SOP](connect-sop.md)，接的规矩见[接接口](connect-guide.md)。生成工作台时，本文件会复制一份到工作台文件夹的 `给AI看的说明/`。
 
 ## 老板问“能不能接”时
 
 1. **先说能还是不能。** 第一句只用这四种说法之一：“能”“能一部分”“只能导表”“暂时不能”，以下面的“一句话回答”表为准。
 2. **再说边界，一两句。** 能看到什么、能让 AI 做什么、不能做什么、要什么条件（付费、地区、套餐）；会花钱、发给买家或退款的，点明“Cap 规定每次都要你确认”。
 3. **不讲技术。** 不说 MCP、API、OAuth、令牌、接口文档这些词；非说不可时用[接接口](connect-guide.md#跟老板解释时这样说)里的白话。
-4. **不主动展开步骤。** 最后只问一句“要我带你接吗？”（能一部分的，问“要我带你接哪一块？”）。正在按接入 SOP 做某一项时被问到：不问这句，改说“我先记进清单的‘以后再接’，我们接着第 x 步”，免得一条回复留两个出口。他说要，再按[接入需求深挖](connect-discovery.md)和[接入 SOP](connect-sop.md) 一步一步带，交给表里“交给谁”那一列的大师。
+4. **不主动展开步骤。** 最后只问一句“要我带你接吗？”（能一部分的，问“要我带你接哪一块？”）。正在按接入 SOP 做某一项时被问到：不问这句，改说“我先记进清单的‘以后再接’，我们接着第 x 步”，免得一条回复留两个出口。他说要，再按[接口三步引导](connect-wizard.md)（平台已知，从第二步开始）和[接入 SOP](connect-sop.md) 一步一步带，交给表里“交给谁”那一列的大师。
 5. **拿不准就直说。** 表里写着“待核实”的、或平台不在表里的，说“这个我还没核实，先帮你查一下官方说明”；能上网就查，查不到就说不确定，不说能。
 
 示例：
 
 > 老板：TikTok Shop 能接吗？
-> 船长：能一部分。投流能接：AI 能看广告花了多少、带来多少成交，也能帮你开和调 GMV Max，每次花钱都要你点头。店铺订单：美国、墨西哥、欧洲站可以经第三方 AfterShip 看（要付费），其他站要每天从卖家中心导一次表。要我带你接哪一块？
+> 船长：能一部分。投流能接：AI 能看广告花了多少、带来多少成交，也能帮你开和调 GMV Max，每次花钱都要你点头。店铺订单：TikTok 官方 12 月刚出了只看不改的店铺连接，但默认不开通；美国、墨西哥、欧洲站也可以经第三方 AfterShip 看（要付费）；都用不上就每天从卖家中心导一次表。要我带你接哪一块？
 
 ### 四档怎么定（维护者和 AI 都按这个判）
 
@@ -35,9 +35,9 @@
 
 | 平台 | 能不能 | 能接什么 | 边界 | 交给谁 |
 |---|---|---|---|---|
-| TikTok Shop | 能一部分 | 投流：AI 能看广告花费、成交、ROI，能开、调 GMV Max 和 Smart+。店铺订单：美国、墨西哥、欧洲站可经 AfterShip Channels 看订单、商品、店铺 GMV | TikTok 没有给新手的店铺官方接入；AfterShip Channels 是第三方，要付费，东南亚站不支持，它也能发商品但 Cap 上架不走它；其他情况订单要导表；平台不拦花钱，Cap 规定每次花钱都要你确认 | 投流：投流大师；订单：工作台 |
-| TikTok Shop 买家站内信、评论 | 暂时不能 | 用卖家中心自带的自动回复、快捷回复 | 没有给外部 AI 的接入 | 店铺篇 |
-| Shopify | 能 | AI 能看订单、商品、库存、客户、销售数据，能改商品、库存、商品集合，能建折扣码 | 连接时在店铺后台选一次“只看”还是“能改”，给高了只能卸载重装；不能退款、取消订单，不能改套餐、收款、税费、域名，不能发布正式主题 | 看数据：工作台；页面：建站大师；推商品：上架大师 |
+| TikTok Shop | 能一部分 | 投流：AI 能看广告花费、成交、ROI，能开、调 GMV Max 和 Smart+。店铺：TikTok 官方 2026-12 出了只看不改的卖家连接，能看订单、商品库存、物流进度、GMV 和流量；美国、墨西哥、欧洲站也可经第三方 AfterShip Channels 看订单、商品、店铺 GMV | 官方店铺连接默认不开通、怎么开通官方没写清，只能接企业版或商业版 AI（个人版、免费版不行），Claude 连接器目录里还没有；改价、改库存、发货、上架仍要在卖家中心自己做；AfterShip 是第三方、要付费，东南亚站未列；都用不上就导表；平台不拦花钱，Cap 规定每次花钱都要你确认 | 投流：投流大师；订单：工作台；上架：店铺经营主线 |
+| TikTok Shop 买家站内信、评论 | 暂时不能 | 用卖家中心自带的自动回复、快捷回复 | 没有给外部 AI 的接入 | 店铺经营主线 |
+| Shopify | 能 | AI 能看订单、商品、库存、客户、销售数据，能改商品、价格、库存、商品集合，能建折扣码，能改主题（先存成一个版本，你确认后才发布） | 默认只看，你批准才能改；权限给高了降不下来，只能卸载重装；不能退款、取消订单、处理退货、礼品卡，不能改套餐、收款、税费、域名，不能删主题；大批量改可能做到一半停下 | 看数据：工作台；页面：建站大师；改价、改商品、推商品：上架大师；折扣：营销大师 |
 | SHOPLINE 全球版 | 能 | AI 能看订单和销售，能批量改商品、库存 | 先确认是全球版；店主或管理员授权；每个工具可设“允许 / 需批准 / 禁止”，改动类设“需批准” | 工作台 |
 | SHOPLINE 台港版 | 能一部分 | AI 能看订单、商品、库存、顾客，能建优惠（满额满件、免运费）、发券 | 要有开放接口功能（方案自带或加购），找顾问开通；店长不能给自己开，要另建管理员；优惠建好默认下架，要你回后台上架 | 工作台 |
 | Wix | 能 | AI 能看和管理站点、订单、商品，能建站、改站、发布 | 官方工具默认全开，改动和发布直接生效；在 Claude 里把写操作设成“需批准” | 工作台 |
@@ -49,16 +49,18 @@
 
 | 平台 | 能不能 | 能接什么 | 边界 | 交给谁 |
 |---|---|---|---|---|
-| 亚马逊 | 能一部分 | 美国站：AI 能看销售、刊登、价格、库存、费用、订单，改刊登、改价要你批准 | 只开放美国站、还在测试，要专业销售计划；其他站导表；广告数据另接（见亚马逊广告） | 工作台 |
+| 亚马逊 | 能一部分 | 美国站：AI 能看销售、刊登、价格、库存、费用、FBA、订单；改刊登、改价、建货件要你批准，每步有记录 | 只开放美国站、还在测试（官方说以后扩展到其他国家），要专业销售计划；其他站导表；不含广告数据（见亚马逊广告）；回买家消息暂时不能 | 看数据：工作台；改动：Cap 暂无专门流程，对话里逐条确认 |
 | 沃尔玛、Ozon | 能一部分 | 你在卖家后台自己拿钥匙，AI 写小脚本把订单等数据接进工作台 | 偏难；Ozon 钥匙 3 个月要换一次 | 工作台 |
 | eBay、Etsy、美客多 | 只能导表 | 后台导订单、商品 | 官方接口要开发者注册和授权回调地址；它们的官方 AI 工具只能查文档或要本机运行，接不了店铺 | 工作台 |
-| Shopee、Lazada、Temu、SHEIN、速卖通 | 只能导表 | 后台导订单、收入、对账（位置以后台为准） | 官方接口要资质审核、IP 白名单 | 工作台 |
+| Shopee | 只能导表 | 后台导订单、收入报表 | 没有官方 AI 连接（Shopee 选的是和 ChatGPT 合作）；官方接口要卖家认证和应用审核，授权最长一年要续；回买家消息的接口不对第三方开放 | 工作台 |
+| Lazada | 只能导表 | 后台导订单、对账单 | 没有给卖家的官方 AI 连接；官方接口要上传营业执照审核（3 个工作日），加店时要在开发者后台填店铺登录密码，只能你本人做；买家姓名电话已打码 | 工作台 |
+| Temu、SHEIN、速卖通 | 只能导表 | 后台导订单、收入、对账（位置以后台为准） | 官方接口要资质审核、IP 白名单 | 工作台 |
 
 ### 广告与数据分析
 
 | 平台 | 能不能 | 能接什么 | 边界 | 交给谁 |
 |---|---|---|---|---|
-| TikTok 广告（含 GMV Max） | 能 | AI 能看花费、成交、ROI，能开、改 Smart+ 和 GMV Max、调预算 | 授权 30 天要重做；可用工具因地区和账户不同；平台不拦花钱，Cap 规定每次花钱都要你确认 | 投流大师 |
+| TikTok 广告（含 GMV Max） | 能 | AI 能看花费、成交、ROI，能开、改 Smart+ 和 GMV Max、调预算 | 授权 30 天要重做；可用工具因地区和账户不同，官方会增删工具（11 月删了一批）；改预算直接生效、没有“先暂停”的保护，平台不拦花钱，Cap 规定每次花钱都要你确认 | 投流大师 |
 | Meta、Google Ads、亚马逊广告、微软广告、Snapchat | 只能导表 | 导出报表给投流大师分析、出计划 | 这几家平台有官方 AI 入口，但 Cap 投流大师目前只直连 TikTok，不连这几家账户；改广告你在后台操作 | 投流大师 |
 | Pinterest、Reddit 广告 | 只能导表 | 导出报表给投流大师分析 | 没有对外开放的官方 AI 入口 | 投流大师 |
 | GA4（网站流量） | 能一部分 | AI 能看网站流量（只看） | 要在电脑上装官方工具、在 Google 云后台配置，偏难 | 流量大师 |
@@ -90,9 +92,11 @@
 
 | 平台 | 能不能 | 能接什么 | 边界 | 交给谁 |
 |---|---|---|---|---|
-| 领星 | 能一部分 | 官方 MCP：AI 能看订单、FBA 库存、利润、广告、采购、物流，也能改广告、发货 | 只给付费用户，管理员在后台“开放接口”里开启；钥匙填在连接器里，别外发；写操作要你确认 | 岗位大师 |
-| 易仓 | 能一部分 | 官方 2026-08 发布“万多 MCP”，称能查销量、订单、库存、利润、广告 | 待核实：是否支持 Claude、怎么收费，官方没写 | 岗位大师 |
-| 积加、马帮、店小秘 | 只能导表 | 后台导订单、库存、利润报表 | 没有官方 AI 入口；“店小秘”和阿里的“店小蜜”不是一个产品 | 岗位大师 |
+| 领星 | 能一部分 | 官方连接（写明支持 Claude）：AI 能看库存、Listing、销售、利润、广告、竞品等，官方说也能“执行动作”，具体哪些没列 | 只给付费用户，超级管理员在后台“开放接口 → MCP”里开启；看到的数据跟你账号权限一样；钥匙填在连接器里，别外发；改动 11 月起接了领星的审批流，Cap 还规定每次都要你确认；改亚马逊广告 Cap 暂未接 | 岗位大师 |
+| 易仓 | 能一部分 | 经易仓出的“万多”官方连接（写明支持 Claude Desktop、Claude Code）：AI 能查销量、订单、库存、物流、利润、广告；有权限时部分能改广告竞价预算、建采购单、审核订单 | 要另买万多套餐（月付 ¥99 起，按调用次数，以订阅页为准）；同一把钥匙还能连领星、赛狐，别外发；改动要你确认，改广告 Cap 暂未接 | 岗位大师 |
+| 积加 | 能一部分 | 官方连接（有 Claude Code 教程）：AI 能看订单、库存、利润、广告、物流、采购；12 月起能新建、编辑亚马逊商品广告 | 积加客户才有，账号要有“调用 MCP 接口”权限；自家连接免费，每分钟 60 次全公司共用；钥匙在个人中心，别外发；广告改动的审批流默认关着，要先打开；改广告 Cap 暂未接 | 岗位大师 |
+| 马帮 | 只能导表 | 后台导订单（超过 4 个月的只能导表）、库存、财务报表 | 官方 7 月说推出了 AI 连接（查订单、库存、物流），但怎么接、收不收费、支不支持 Claude 官网没公开，待核实；官方接口要另买，一把钥匙能看全公司数据 | 岗位大师 |
+| 店小秘 | 能一部分 | 官方连接：AI 能看店铺、商品、订单、库存、采购、广告、结算和销量 | 只给 VIP1 年费及以上，主账号申请、约 1 个工作日审核，再给每个账号开权限（默认“无”）；登录点同意就行，不用钥匙；只写了支持 Claude Code，没写网页版；有“查询和修改”档，但官方没列能改哪些，先只开“仅查询”；“店小秘”和阿里的“店小蜜”不是一个产品 | 岗位大师 |
 
 ### 物流
 
@@ -126,7 +130,7 @@
 
 | 平台 | 能不能 | 能接什么 | 边界 | 交给谁 |
 |---|---|---|---|---|
-| TikTok、Instagram、YouTube、Pinterest、Facebook、X 排期发帖 | 能 | 经 Buffer 或 Metricool 连接器：AI 能起草、排期发帖，看发布数据 | 两家是 Claude 目录认证的第三方，不是平台官方；要你在 Buffer 里确认才发；免费版有限额（Buffer 3 个频道、每频道排 10 条）；TikTok 经它发用不了音乐库和特效 | 社媒大师 |
+| TikTok、Instagram、YouTube、Pinterest、Facebook、X 排期发帖 | 能 | 经 Buffer 或 Metricool 连接器：AI 能起草、排期发帖，看发布数据 | 两家是 Claude 目录认证的第三方，不是平台官方；要你在 Buffer 里确认才发；免费版有限额（Buffer 3 个频道、每频道排 10 条）；TikTok 经它发用不了音乐库和特效 | 社媒大师出稿（TikTok 账号内容归店铺经营主线） |
 | 自己写程序直接发 TikTok | 暂时不能 | — | TikTok 官方不接受“只给自己账号上传”的工具，没审核只能发仅自己可见 | — |
 | Instagram、YouTube 看账号数据 | 能一部分 | 截图或后台导出给社媒大师分析；会配置的可以写小脚本接官方接口 | 偏难 | 社媒大师 |
 | X 官方接口 | 能一部分 | AI 能读帖子、发帖 | 要建 X 开发者应用并预充值；发一条 $0.015，带链接 $0.20 | 社媒大师 |
@@ -172,7 +176,7 @@
 
 1. 找到老板用的平台，先看“官方接口门槛”：他现在的条件做不到的，放进接入清单的“以后再接”。
 2. 按“建议起步”定第一步：多数平台先用导出表（1 级）；有官方 Claude 连接器或官方 MCP、门槛又低的，可以从 2 级开始。
-3. 写 SOP 前打开对应的官方入口核对一遍；离核对日期超过 3 个月、或标着“未核实”“二手”的，必须先核对，查不到就照实说，不编。
+3. 写 SOP 前打开对应的官方入口核对一遍；离核对日期超过 1 个月、或标着“未核实”“二手”的，必须先核对，查不到就照实说，不编。
 4. 难度 1–5：1 = 导出表就够；2 = 官方连接器或官方 MCP，点授权就能用；3 = 自助拿钥匙、写简单脚本；4 = 要资质审核、签名或 IP 白名单；5 = 要公司主体、多轮审核和较复杂的代码。
 
 ## 通用规矩
@@ -188,7 +192,7 @@
 
 | 老板想要 | 先试 | 再升级 |
 |---|---|---|
-| 看今日订单、今日成交 | 店铺后台导出订单表（1 级） | Shopify、SHOPLINE 全球版、Wix 有官方 Claude 连接器；亚马逊美国站有官方连接器；TikTok Shop 美国、墨西哥、欧洲站可经第三方 AfterShip Channels（付费），其他站只能导表 |
+| 看今日订单、今日成交 | 店铺后台导出订单表（1 级） | Shopify、SHOPLINE 全球版、Wix 有官方 Claude 连接器；亚马逊美国站有官方连接器；TikTok Shop 官方只读店铺连接（2026-12 公布，默认不开通），或美国、墨西哥、欧洲站经第三方 AfterShip Channels（付费），都用不上就导表；领星、积加、店小秘有官方连接，易仓经万多（另付费） |
 | 看广告花费、ROAS | 广告后台导出报表（1 级） | TikTok 广告（含 GMV Max）交投流大师直连；Meta、Google、亚马逊等导出报表给投流大师分析（Cap 暂不连这几家账户） |
 | 让 AI 帮着投流（TikTok Shop 的 GMV Max、普通广告） | 先让投流大师只读看现有计划 | 投流大师用 TikTok 官方广告 MCP 出计划，老板确认后建计划、改预算（4 级，每次花钱先说清） |
 | 选品数据 | 选品工具网页导出 | FastMoss 官方 MCP（付费）交选品大师 |
@@ -205,8 +209,8 @@
 
 | 平台 | 建议起步 | 官方 MCP / AI 接入 | 官方接口门槛 | 难度 |
 |---|---|---|---|---|
-| TikTok Shop | 投流（普通广告、Smart+、GMV Max）：TikTok 官方广告 MCP，交投流大师；全店订单、商品、结算：卖家中心导出表（美国、墨西哥、欧洲站也可经第三方 AfterShip Channels 看，付费） | 投流：**有**，TikTok for Business MCP Server（广告账号授权即可，能读能写，见“广告与数据分析”）；店铺后台：**没有店铺 MCP**，官方 TTS Open Toolkit CLI 只辅助开发，读不到店铺订单 | 投流：店铺已绑定广告账户、GMV Max 可用；店铺开放接口：已开店并通过 KYB/KYC，跨境卖家注册自研开发者要有平台分配的客户经理（AM、SKM 或 GKA）资格，美国、英国还要合规审核 3 周以上 | 投流 MCP 2 / 导出 1 / 店铺接口 5 |
-| Shopify | 官方 Claude 连接器（只读起步） | 有：Shopify connector for Claude（Made by Shopify）；Dev MCP（只查文档）；CLI `store execute` | 有店铺，店主或员工在后台批准；2026-01-01 起自定义应用只能在 Dev Dashboard 建 | 连接器 2 / 写接口 4 |
+| TikTok Shop | 投流（普通广告、Smart+、GMV Max）：TikTok 官方广告 MCP，交投流大师；全店订单、商品、结算：卖家中心导出表；平台给店铺开通了官方只读店铺连接的，可以改用它（美国、墨西哥、欧洲站也可经第三方 AfterShip Channels 看，付费） | 投流：**有**，TikTok for Business MCP Server（广告账号授权即可，能读能写，见“广告与数据分析”）；店铺后台：**有，只读**，TikTok Shop for Seller（官方 GitHub 2026-12-04 公布，默认不开通，Claude 连接器目录未查到）；TTS Open Toolkit 只辅助开发 | 投流：店铺已绑定广告账户、GMV Max 可用；店铺开放接口：已开店并通过 KYB/KYC，跨境卖家注册自研开发者要有平台分配的客户经理（AM、SKM 或 GKA）资格，美国、英国还要合规审核 3 周以上（12-20 未能复核）；官方店铺 MCP：默认不开通，只能接企业版或商业版 AI | 投流 MCP 2 / 导出 1 / 店铺 MCP 2（开通后） / 店铺接口 5 |
+| Shopify | 官方 Claude 连接器（只读起步） | 有：Shopify connector for Claude（Made by Shopify，Claude 目录，`https://setup.shopify.com/mcp`）；Dev MCP（只查文档）；CLI `store execute` | 有店铺，店主或员工在后台批准；自建应用 2026-11-17 起都在 Dev Dashboard 建和管 | 连接器 2 / 写接口 4 |
 | SHOPLINE 全球版 | 官方 Claude 连接器 | 有：SHOPLINE Connector for Claude；Developer MCP（只查文档） | 店主授权，所有方案可用 | 2 |
 | SHOPLINE 台港版 | 后台导出 | 有：官方零售 MCP（台湾、香港） | 要有 OpenAPI 功能（方案自带或加购），顾问开通 | 3 |
 | Wix | 官方 Wix MCP | 有：`https://mcp.wix.com/mcp`，Claude 内置连接器 | Wix 账号；API key 只有所有者能建 | 2 |
@@ -215,26 +219,63 @@
 | 店匠 Shoplazza | 后台导出 .xlsx，或后台内置 AI 助手 Athena | 未查到 MCP；有官方 AI Toolkit（CLI 加 Agent Skills） | 有店铺；私有应用后台直接建，不用审核 | 导出 1 / CLI 3 |
 
 ### TikTok Shop
+核对日期：2026-12-20。
 - **分两块看。** 投流这块（普通广告、Smart+、Product / LIVE GMV Max）走 TikTok 官方广告 MCP：用 TikTok for Business 广告账号在官方页面授权就能接，不用开发者资质，也不用写代码；能读广告报表和 GMV Max 的花费、成交、ROI，能建计划、改预算和 ROI 目标，也就是自动投流。真实读取和任何写入都交给[投流大师](../../cap-tiktok-ads/SKILL.md)：开投前先过它的第 0 步（在售商品、素材、成交信号、亏损停止线），每次花钱的写入都附花钱说明、等老板回“确认执行”。前提是店铺已和广告账户绑定、GMV Max 对这家店可用，以投流大师读到的当前工具和资格为准。
-- GMV Max 报的总成交只算计划覆盖的商品、而且含自然流量，不等于全店订单；工作台的“今日订单”“今日成交”要全店数字，仍用卖家中心导出表。
-- 店铺后台这块（全店订单、商品、结算、客服）没有 TikTok 官方给新手的店铺 MCP，开放接口门槛高，新手先导出表。
-- 第三方路线：Claude 目录里有 AfterShip Channels for TikTok Shop（Anthropic 认证的第三方连接器），能看订单同步、商品刊登、店铺 GMV，也能发布商品、找达人；支持美国、墨西哥和 14 个欧洲站，不支持东南亚，达人功能只限美国，可能收费。它不是 TikTok 官方；Cap 上架大师不走它发商品。入口 `https://www.aftership.com/docs/channels-mcp/overview`。
-- 能读（开放平台）：商品、订单、履约物流、退货退款、财务结算、促销、联盟、店铺与商品表现、客服会话。能写：商品上下架与库存、发货、退货退款处理、促销、客服发消息。
-- 官方入口：Partner Center 开发者指南 `https://partner.tiktokshop.com/docv2/page/developer-onboarding`；开发者类型 `https://partner.tiktokshop.com/docv2/page/tts-developer-types`；自研开发者资格 `https://partner.tiktokshop.com/docv2/page/seller-developer-onboarding-onepager`；TTS Open Toolkit `https://partner.tiktokshop.com/docv2/page/tts-open-toolkit-ai-agents`。
-- 门槛要点：自研应用（Custom App）只能绑自己的一家店；已有卖家账号的不能再注册服务商（ISV）。跨境新手没有客户经理资格会报错 36010071，注册不了，大多数卡在这里。泰国、新加坡、菲律宾、越南、印尼、马来西亚的本地卖家走普通资质审核。安全审核表单用英文填，连续 3 次被拒会被拉黑。
-- 官方地区表 16 国（美、英、爱尔兰、法、德、意、西、墨、巴西、日、印尼、马来、泰、越、菲、新）；美国本土账号用 partner.us.tiktokshop.com，其他用 partner.tiktokshop.com，两边凭证不通用。
-- 授权：OAuth，授权码 30 分钟有效，access_token 默认 7 天；请求要签名。限流是动态配额。
-- 没有接口时：订单、财务结算、数据罗盘都能导出（菜单名来自第三方资料，未核实，以后台为准）。
-- 交给谁：投流和 GMV Max 交[投流大师](../../cap-tiktok-ads/SKILL.md)；店铺经营看[店铺篇](../../cap-tiktok-shop/SKILL.md)。Zapier、n8n 未查到 TikTok Shop 集成。
+- GMV Max 报的总成交只算计划覆盖的商品、而且含自然流量，不等于全店订单；工作台的“今日订单”“今日成交”要全店数字，用卖家中心导出表或下面的官方只读店铺连接。
+- **官方店铺连接（2026-12 新出，只读）。** TikTok 官方 GitHub 仓库 `tiktok/tiktok-shop-plugins` 2026-12-04 公布了给 Claude 用的 TikTok Shop for Seller：地址 `https://open-api.tiktokglobalshop.com/mcp-merchant`，用 Seller Center 账号登录授权、自己选店；能看已授权店铺的订单详情、物流履约进度、商品目录、SKU 库存、上架状态、GMV 和流量转化、活动报名资格；**只读**，改价、改库存、发货、报名活动官方写明要回 Seller Center 做。另有给服务商的 TikTok Shop for Agency（`https://open-api.tiktokglobalshop.com/mcp`，Partner Center 授权，只读）。入口 `https://github.com/tiktok/tiktok-shop-plugins`、`https://raw.githubusercontent.com/tiktok/tiktok-shop-plugins/main/claude/plugins/tiktok-shop-seller/README.md`。
+  - 条件（官方《TikTok Shop MCP Server Terms for Sellers》，2026-11-16 更新，`https://seller-us.tiktok.com/university/essay?knowledge_id=3443508088129300`）：**默认不开通**；写权限要按店、按动作单独授权；只能接企业版或商业版、合同写明不拿数据训练也不留存的 AI 服务，个人版、免费版不行；不准跨卖家汇总、转卖、训练模型；撤销授权后要删数据并能证明；TikTok 记录使用日志。
+  - 没查实的：怎么申请开通（二手说只给受邀试点店铺，官方只写“默认不开通”）；支持哪些国家；Claude 连接器目录里未查到这一项（12-20）。接之前先请老板在卖家中心或问客户经理确认这家店能不能开。
+- 店铺开放接口（自己写程序读写全店订单、商品、结算、客服）门槛高，新手先导出表。
+- 第三方路线：Claude 目录里有 AfterShip Channels for TikTok Shop（Anthropic 认证的第三方连接器，2026-07 上架，`https://mcp.aftership.com/channels`），能看订单同步、商品刊登、店铺 GMV，也能发布商品、找达人；官方列 16 个站点（美国、墨西哥和英、爱、法、德、西、意等欧洲站），东南亚未列，达人功能只限美国；要 AfterShip Feed 的 Listing 套餐（价格页 12-20 打不开）。它不是 TikTok 官方；Cap 上架不走它发商品。入口 `https://claude.com/marketplace/connectors/aftership-channels-for-tiktok-shop`、`https://www.aftership.com/docs/channels-mcp/overview`。
+- 能读（开放平台）：商品、订单、履约物流、退货退款、财务结算、促销、联盟、店铺与商品表现、客服会话。能写：商品上下架与库存、发货、退货退款处理、促销、客服发消息（12-20 官方页正文抓不到，沿用 11-28 的核对）。
+- 官方入口：Partner Center 开发者指南 `https://partner.tiktokshop.com/docv2/page/developer-onboarding`；开发者类型 `https://partner.tiktokshop.com/docv2/page/tts-developer-types`；自研开发者资格 `https://partner.tiktokshop.com/docv2/page/seller-developer-onboarding-onepager`；TTS Open Toolkit `https://partner.tiktokshop.com/docv2/page/tts-open-toolkit-ai-agents`（页面还在，12-20 正文读不到）。
+- 门槛要点：自研开发者要已激活店铺、Seller Center 账号过 KYC/KYB、验证邮箱和开店邮箱一致；跨境卖家要有平台分配的客户经理（AM、SKM 或 GKA）资格，没有会报错 36010071，大多数卡在这里（12-20 官方摘要核实）。自研应用（Custom App）只能绑自己的一家店；已有卖家账号的不能再注册服务商（ISV）。泰国、新加坡、菲律宾、越南、印尼、马来西亚的本地卖家走普通资质审核。安全审核表单用英文填，连续 3 次被拒会被拉黑（这条 12-20 未能复核）。
+- 地区：官方地区表 16 国（12-20 未能复核）；美国本土账号用 partner.us.tiktokshop.com，其他用 partner.tiktokshop.com，两边凭证不通用。
+- 授权：OAuth，请求要签名，限流是动态配额。授权码 30 分钟、access_token 默认 7 天是 11-28 的核对，12-20 未能复核（二手资料说法不一），以授权时返回的有效期为准。
+- 没有接口时（官方 Seller University）：订单 Orders → Manage Orders → 筛选 → Export Orders，选 CSV 或 Excel（`https://seller-my.tiktok.com/university/essay?knowledge_id=1190018552268545`）；结算 Finance → Statements 或 Payments → Export（`https://seller-uk.tiktok.com/university/essay?knowledge_id=7753826522744578`，官方摘要）；Finance 下的 Earnings Analytics 能导交易明细，只覆盖 2025-01-01 以后（官方摘要）；数据罗盘导出未查到。菜单名各站可能不同，以后台为准。
+- 风险：官方店铺连接不准接个人版、免费版 AI；卖家要对 AI 做的动作负责；员工离职要在 Seller Center 撤销授权、在 Claude 里断开；AfterShip 要授权整店、另付费。
+- 交给谁：投流和 GMV Max 交[投流大师](../../cap-tiktok-ads/SKILL.md)；原生上架、商品卡、卖家中心自带的自动回复看[店铺经营主线](../../cap-tiktok-shop/SKILL.md)。Zapier、n8n 未查到 TikTok Shop 集成。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看今日成交 | 只看 | 能一部分 | 官方只读店铺连接（要平台开通）；美、墨、欧洲站可用 AfterShip（第三方，付费）；否则卖家中心导订单表 | 工作台大师 |
+| 看商品和库存 | 只看 | 能一部分 | 同上；否则导商品表 | 工作台大师 |
+| 看销量、利润（结算回款） | 只看 | 能一部分 | 官方只读店铺连接能看 GMV、流量、转化；结算回款只能导表（Finance → Export） | 工作台大师（取数）；对账、算利润交店铺经营主线 |
+| 看广告数据（含 GMV Max） | 只看 | 能 | TikTok 官方广告连接 | 投流大师 |
+| 查物流 | 只看 | 能一部分 | 官方只读店铺连接能看物流履约进度；否则导订单表 | 工作台大师 |
+| 改价、改库存 | 改动 | 暂时不能 | 官方店铺连接只读；开放接口要客户经理资格；在卖家中心手动改 | 店铺经营主线 |
+| 上架新品 | 改动 | 暂时不能 | AI 不能直接上架；在卖家中心原生上架 | 店铺经营主线 |
+| 回买家消息、评论 | 改动 | 暂时不能 | 用卖家中心自带的自动回复、快捷回复 | 店铺经营主线 |
+| 发货 | 改动 | 暂时不能 | 在卖家中心手动发货 | 店铺经营主线 |
+| 开广告、调预算 | 改动 | 能 | TikTok 官方广告连接；Cap 规定每次花钱都要你确认 | 投流大师 |
 
 ### Shopify
-- 官方 Claude 连接器能做：查订单、商品增改与批量改状态（每次最多 50 个）、系列、按地点看和设库存、查客户、建折扣码、分析问答（只读）、只改未发布的主题副本。不能做：退款、取消订单、处理退货、礼品卡、改套餐支付税域名、发布线上主题。默认只读，批准写权限后才能改。Shopify 不额外收费。
-- 官方入口：连接器说明 `https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude`；AI Toolkit `https://shopify.dev/docs/apps/build/ai-toolkit`；Admin GraphQL `https://shopify.dev/docs/api/admin-graphql`。
-- 写接口：REST 已是旧版，新应用用 GraphQL；2026-01-01 起后台不能再建自定义应用，改在 Dev Dashboard 建（员工要有 App developer 角色），令牌 24 小时有效。CLI 的 `store execute` 默认禁止写，要加 `--allow-mutations`。
-- 自动刷新（3 级）条件：官方 Claude 连接器只在对话里读，不能让工作台在后台定时刷新；要定时刷新得在 Dev Dashboard 建应用（员工要有 App developer 角色，Plus 店铺要有 “Build and manage apps” 权限），只勾读订单的权限；用 client credentials 拿的令牌 24 小时有效，连接脚本要每次自动换新令牌（应用和店铺要在同一个组织里），老板不用每天重填。以 `https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/client-credentials-grant` 为准。
-- 没有接口时：订单 → 导出（CSV，可带交易记录，超过 50 单发邮件）；商品 → 导出；分析 → 报表 → 导出（CSV 等）。
-- 注意：AI 连接器做的操作 Shopify 不审核，后果由商家负责。Storefront MCP、UCP 系列是买家侧的，不是后台工具。中国大陆主体限制未查到。
-- 交给谁：建站看[建站大师](../../cap-tiktok-site/SKILL.md)，商品推送看[上架大师](../../cap-tiktok-listing/SKILL.md)。
+核对日期：2026-12-20。
+- 官方 Claude 连接器（Claude 目录，Made by Shopify，2026-04 上架，地址 `https://setup.shopify.com/mcp`，25 个工具，含直接调后台接口的 `graphql_query`、`graphql_mutation`）能做：查订单列表和详情；商品建、改、设为上架/草稿/归档；手动和智能商品集合；按款式和仓库看库存、设库存（要写原因）；查客户；建折扣码；分析问答（只读）；**改主题，包括正在用的主题**（改动先存成一个版本，顾客看不到，你确认后才发布）；页面、菜单、metafields、markets、翻译（官方说结果波动较大）；在 Claude 里直接建店（未保存的店有链接就能看能改）。不能做：退款、取消订单、capture、标记已付款、处理退货、礼品卡、改套餐支付税域名、查域名、删主题；大批量操作靠不住，可能做到一半停下（官方不再写“每次最多 50 个”）。默认只读，你批准写权限后才能改；已批准的权限降不下来，要卸载重装；能力上限是所用员工账号自己的权限；一次只连一个店，换店要开新对话。Shopify 不额外收费。
+- 官方入口：Claude 目录 `https://claude.com/connectors/shopify`；连接器说明 `https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/shopify-connector-for-claude`；权限说明 `https://help.shopify.com/en/manual/ai-powered-tools/connecting-ai-tools/authorizing-access`；AI Toolkit `https://shopify.dev/docs/apps/build/ai-toolkit`；Admin GraphQL `https://shopify.dev/docs/api/admin-graphql`。
+- 写接口：REST 已是旧版（2024-10-01 起），新应用用 GraphQL；2026-01-01 起后台不能再建旧式自定义应用；2026-11-17 起后台建的自建应用整体移到 Dev Dashboard 建和管，旧的 Admin API 令牌继续能用，可按应用开 IP 限制（默认不开，官方建议开）（`https://shopify.dev/changelog/posts/admin-created-custom-apps-are-now-built-and-managed-in-the-dev-dashboard`）。CLI 的 `store execute` 默认禁止写，要加 `--allow-mutations`（`https://shopify.dev/docs/api/shopify-cli/store/store-execute`）。员工要什么角色才能建应用（11-28 写的 App developer 角色）12-20 未能复核。
+- 自动刷新（3 级）条件：官方 Claude 连接器只在对话里读，不能让工作台在后台定时刷新；要定时刷新得在 Dev Dashboard 建应用，只勾读订单的权限；用 client credentials 拿的令牌 24 小时有效、只能用在同一组织的店，放在请求头里，连接脚本要每次自动换新令牌，老板不用每天重填。以 `https://shopify.dev/docs/apps/build/authentication-authorization/access-tokens/client-credentials-grant` 为准。
+- 没有接口时：订单 → 导出（只有 UTF-8 CSV；超过 50 单或按日期导会发邮件给你和店主，10 万项以内约 1 小时）`https://help.shopify.com/en/manual/fulfillment/managing-orders/exporting-orders`；商品 → 导出 `https://help.shopify.com/en/manual/products/import-export/export-products`；分析 → 报表 → 导出。
+- 风险：AI 连接器做的操作 Shopify 不审核，后果由商家负责；连接器带 `graphql_mutation`，给了写权限面就很宽，先只读；员工离职在后台卸载连接器、Dev Dashboard 应用换密钥，旧 Admin 令牌不会自动作废，建议开 IP 限制。Storefront MCP、UCP 系列是买家侧的，不是后台工具（买家侧旧的 `/api/mcp` 目录和购物车工具已换成 `/api/ucp/mcp`）。中国大陆主体限制未查到。
+- 交给谁：看数据交工作台；建站看[建站大师](../../cap-tiktok-site/SKILL.md)，经 DSers 推商品看[上架大师](../../cap-tiktok-listing/SKILL.md)。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看今日成交 | 只看 | 能 | Shopify 官方 Claude 连接器 | 工作台大师 |
+| 看商品和库存 | 只看 | 能 | 同上 | 工作台大师 |
+| 看销量、利润 | 只看 | 能一部分 | 连接器能问销售数据；利润要另算成本，或导分析报表 | 工作台大师 |
+| 看广告数据 | 只看 | 暂时不能 | 连接器里没有；广告数据去各广告平台导表 | 投流大师 |
+| 查物流 | 只看 | 能一部分 | 订单详情里的发货状态 | 工作台大师 |
+| 改价、改库存 | 改动 | 能 | 官方连接器（要批准写权限）；Cap 规定每次都要你确认 | 上架大师 |
+| 上架、改商品 | 改动 | 能 | 官方连接器能建改商品；从 DSers 找货推到店铺也走上架大师 | 上架大师 |
+| 回买家消息 | 改动 | 暂时不能 | 连接器没有；接客服系统见客服大师 | 客服大师 |
+| 发货 | 改动 | 暂时不能 | 官方没列发货；在后台操作 | — |
+| 建折扣码 | 改动 | 能 | 官方连接器；Cap 规定每次都要你确认 | 营销大师 |
+| 退款、取消订单 | 改动 | 暂时不能 | 官方连接器明确不能做 | — |
 
 ### SHOPLINE（先问清是哪一套）
 - 全球版（myshopline.com，中国跨境卖家常用）：Claude 连接器在 Claude → Customize → Connectors 里搜 SHOPLINE 授权安装，所有方案可用，要店主权限，可按工具设“允许 / 需要批准 / 拒绝”；完整工具清单未查到。私有应用在后台 Apps → Develop Apps 建，令牌有效期 3 年。导出：订单可导出发货单、拣货单、订单明细、订单报表；分析有 70 多个预置报表。2026-12-28 起销售订单财务数据只保留 5 年、流量行为数据只保留 3 年，旧数据要提前导出。入口 `https://help.shopline.com/hc/en-001/articles/62226581616153-Connecting-Claude-to-Your-SHOPLINE-Store`。
@@ -266,12 +307,12 @@
 
 | 平台 | 建议起步 | 官方 MCP / AI 接入 | 官方接口门槛 | 难度 |
 |---|---|---|---|---|
-| 亚马逊 | 美国站：官方 Amazon Selling Partner 连接器；其他站：卖家后台下载报告 | 有：Amazon Selling Partner 连接器（Made by Amazon，美国站 beta）；Amazon Ads MCP（只给有接口凭证的广告合作伙伴） | 专业卖家账号的主账号用户注册私有开发者、选角色；受限角色另审；接口免费 | 连接器 2 / 接口 4 |
+| 亚马逊 | 美国站：官方 Amazon Selling Partner 连接器；其他站：卖家后台下载报告 | 有：Amazon Selling Partner 连接器（Made by Amazon，Claude 目录，美国站 beta，不含广告）；Amazon Ads MCP（只给有接口凭证的广告合作伙伴） | 专业卖家账号的主账号用户注册私有开发者、选角色；受限角色另审；接口免费 | 连接器 2 / 接口 4 |
 | 沃尔玛 Walmart | Seller Center 报告下载 | 未查到 | 已获批卖家在 Seller Center 自助拿 Client ID 和 Secret，不另审 | 3 |
 | eBay | Seller Hub → Reports 下载 | eBay 官方 GitHub 有一个只读 MCP，无支持承诺 | 开发者会员免费，约 1 个工作日审核 | 3 |
 | Etsy | 店铺后台下载数据 CSV | 只有文档型 Dev MCP，不碰店铺数据 | Seller App 只管自家店，几分钟自动通过 | 3 |
-| Shopee | 后台导出订单、收入报表 | 未查到 | 卖家认证后建应用；中国卖家中心（CNSC）要主账号授权；官方站无法抓取，细节未核实 | 4 |
-| Lazada | 后台导出订单、对账单 | 未查到 | 营业登记文件，3 个工作日内审核；自研应用走白名单，最多 60 家店 | 4 |
+| Shopee | 后台导出订单、收入报表 | 未查到（Shopee 官方 AI 合作是 ChatGPT） | 卖家认证后建应用，审核约 3 个工作日（官方摘要）；IP 白名单自己配；授权最长一年；聊天接口不对第三方开放；官方站无法抓取，多为二手 | 4 |
+| Lazada | 后台导出订单、对账单 | 卖家端未查到（11-30 新出的 MCP 协议是给买家端用的） | 营业执照，3 个工作日内审核；自研应用走白名单，最多 60 家店，加店要填店铺登录密码；回消息另开 IM 应用；新加坡本地卖家要 LazMall 或客户经理 | 4 |
 | Temu | 后台导出（官方说明未查到） | 未查到 | 绑定卖家中心主账号，过合规与安全问卷审核，登记服务器 IP | 4 |
 | SHEIN | 后台导出（官方说明未查到） | 无 MCP；有官方开发者 AI 工具包（Skills 加命令行，偏开发调试和测试店铺） | 卖家自研资质认证，应用审核，IP 白名单 | 4 |
 | 速卖通 AliExpress | 后台导出（官方说明未查到） | 未查到 | 自研型开发者；跨境站要企业资料和支付宝认证，类目要审批 | 4 |
@@ -279,11 +320,27 @@
 | Ozon | 后台报表（菜单未核实） | 未查到 | 卖家后台自助生成 API Key，不用审核；2026-09-03 起每个 key 只有 3 个月有效期 | 3 |
 
 ### 亚马逊
-- 官方连接器：Claude 连接器目录标“Made by Amazon”，2026-09 上架，目前只开放美国站卖家（beta），专业卖家免费。能读销售、刊登、价格、库存、费用、FBA、订单；改刊登、建货件、改价要卖家先批准，有审计记录。入口 `https://claude.com/connectors/amazon-selling-partner`、`https://developer.amazonservices.com/amazon-selling-partner-plugin`。
-- SP-API：能读订单、商品目录和刊登、FBA 库存、财务、报表、销售与流量；能写刊登改价、发货、买家消息、求评、促销。19 个角色，其中 5 个涉及个人信息的受限角色要额外审核。文档 `https://developer-docs.amazon/sp-api/`（原 developer-docs.amazon.com 已跳转）。
-- 门槛：私有开发者要专业卖家账号，由主账号用户在 Seller Central → Apps and Services → Develop Apps 注册；Amazon 要补材料时 5 天内要回复。自我授权生成 refresh token 也只能主账号做。中国大陆主体限制未核实。2025-11 宣布的开发者年费和调用费已在 2026-05 取消（二手报道），自用私有开发者本来就免费。
-- 没有接口时：后台报告菜单名未核实；可对照的报告类型有全部订单、全部在售商品、结算、FBA 库存、销售与流量、卖家反馈。
-- 官方示例仓库里的 SP-API MCP 是教学示例，不算受支持的产品；社区版不默认推荐。
+核对日期：2026-12-20。
+- 官方连接器：Claude 连接器目录 “Amazon Selling Partner plugin (MCP)”，Amazon 开发、已验证，2026-09 上架，标 beta，地址 `https://sellingpartner-ai.amazon.com/mcp`，用 Seller Central 账号登录授权。能读销售、刊登、价格、库存、费用、FBA、订单；改刊登、建货件、改价要卖家先批准，只读的问题不用批准，有完整审计记录；**不含广告数据**（广告要另走 Amazon Ads MCP）。专业卖家免费。12-20 仍只对美国站卖家开放 beta，官方说“之后扩展到其他国家”，没找到已扩展的消息。入口 `https://claude.com/connectors/amazon-selling-partner`、`https://developer.amazonservices.com/amazon-selling-partner-plugin`、官方新闻 `https://www.aboutamazon.com/news/innovation-at-amazon/seller-assistant-plugin-amazon-quick-claude`（主账户持有人可免费领 12 个月 Amazon Quick Plus，2026-12-31 截止）。“排队分批开放”只有二手说法。
+- SP-API：能读订单、商品目录和刊登、FBA 库存、财务、报表、销售与流量；能写刊登改价、发货、求评、促销。买家消息：Messaging API 只能按订单发固定类型的消息，没有读收件箱的接口（`https://developer-docs.amazon/sp-api/docs/messaging-api`）。19 个角色，其中 5 个涉及个人信息的受限角色要另交数据用途和安全说明（`https://developer-docs.amazon/sp-api/docs/roles-in-the-selling-partner-api`）。文档 `https://developer-docs.amazon/sp-api/`（原 developer-docs.amazon.com 已跳转）。
+- 门槛：私有开发者要专业卖家账号（个人账号不行），由主账号用户在 Seller Central → Apps and Services → Develop Apps 注册；Amazon 要补材料时 5 天内要回复，否则关案（`https://developer-docs.amazon/sp-api/docs/register-as-a-private-developer`）；审核时长未查到。自我授权生成 refresh token 只能主账号做；refresh token 长期有效，**新生成的不会让旧的失效**；access token 约 1 小时（`https://developer-docs.amazon/sp-api/docs/self-authorization`）。开发者年费和调用费已取消（官方公告 `https://developer.amazonservices.com/cancellation-of-sp-api-fees`，页面无日期；“2026-05 取消”是二手）。中国大陆主体限制、IP 白名单未查到。
+- 没有接口时：Seller Central 帮助页未登录打不开（12-20），后台报告中文菜单名未查到；可对照的报告类型（`https://developer-docs.amazon/sp-api/docs/report-type-values`）有全部订单、结算、销售与流量、卖家反馈，在售商品和 FBA 库存也有对应报告，一般保留 90 天。
+- 风险：员工离职要撤销应用授权、换 LWA 密钥（旧 refresh token 不会自动失效）；令牌不能写进日志；受限角色要守个人信息政策。官方示例仓库里的 SP-API MCP 是教学示例，不算受支持的产品；社区版不默认推荐。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看今日成交 | 只看 | 能一部分 | 美国站：亚马逊官方 Claude 连接器；其他站：后台下载报告 | 工作台大师 |
+| 看商品和库存（含 FBA） | 只看 | 能一部分 | 同上 | 工作台大师 |
+| 看销量、利润 | 只看 | 能一部分 | 连接器能看销售和费用，利润要自己算；其他站导结算报告 | 工作台大师 |
+| 看广告数据 | 只看 | 只能导表 | 连接器不含广告；广告后台导报表（平台另有官方广告入口，只给有接口凭证的合作方，Cap 暂未接） | 投流大师 |
+| 查物流 | 只看 | 能一部分 | 连接器能看 FBA 和订单状态 | 工作台大师 |
+| 改价 | 改动 | 能一部分 | 美国站连接器，亚马逊要你批准，Cap 也要你确认 | —（Cap 暂无专门流程：对话里出改动单，每条你确认） |
+| 上架、改刊登 | 改动 | 能一部分 | 美国站连接器能改刊登（新建刊登官方没写） | —（同上） |
+| 改库存、建货件 | 改动 | 能一部分 | 美国站连接器能建货件；直接改库存官方没写 | —（同上） |
+| 回买家消息 | 改动 | 暂时不能 | 官方没有读买家收件箱的接入 | — |
+| 调广告预算 | 改动 | 暂时不能 | 平台另有官方广告入口，Cap 暂未接；你在广告后台改 | 投流大师 |
 
 ### 沃尔玛 Walmart
 - 能读写：商品、库存、价格、促销、订单、退货、WFS 履约、付款与对账报告、Insights、评价；没有买家消息接口。美国站用 US Marketplace API，加拿大、墨西哥、智利用 Global Marketplace API。
@@ -306,16 +363,49 @@
 - 官方 Dev MCP 只提供文档知识，不调接口；`mcp.etsy.com` 用途未核实。中国大陆卖家能否用未核实。
 
 ### Shopee
-- 能读写（二手资料）：店铺、商品、订单、物流面单、退货退款、折扣优惠券。授权用 partner_id 和 partner_key 签名，access_token 约 4 小时。
-- 入口：`https://open.shopee.com/developer-guide`（拒绝自动抓取，本条大部分未核实，写 SOP 前要人工打开复核）。
-- 门槛（二手）：完成卖家认证，开发者类型选注册企业卖家、应用类目选自研系统；中国卖家中心店铺要主账号授权，子账号不行。
-- 没有接口时（二手）：My Orders 导出订单；Finance → My Income 收入报表。
+核对日期：2026-12-20。官方开放平台 `https://open.shopee.com/developer-guide` 拒绝自动抓取，入口打不开（12-20）；中国站 `https://open.shopee.cn`、卖家教育中心页面要脚本渲染，正文读不到。下面除注明“官方”的，都来自官方页面的搜索摘要或二手资料，写 SOP 前要人工打开复核。
+- 官方 AI 连接：未查到，Claude 连接器目录里没有。Shopee 官方 2026-06-22 宣布的是和 OpenAI 合作（买家在 ChatGPT 里购物、卖家用 ChatGPT for Business），没提 Claude（官方 `https://www.sea.com/news/406`）。网上的 Shopee MCP 都是第三方项目，不默认推荐。
+- 能读写（二手）：店铺、商品、订单、物流面单、退货退款、折扣优惠券、广告报表。**聊天接口（回买家消息）2024-11-18 起不再给独立开发者和第三方合作伙伴新开**，卖家要经客户经理申请（二手，转述官方第 1650 号公告：`https://github.com/EcomPHP/shopee-php/issues/83`）。
+- 门槛（二手 / 官方摘要）：完成卖家认证，开发者类型选注册企业卖家、应用类目选自研系统，类目建好后权限定死不能加；审核卖家约 3 个工作日、第三方合作伙伴约 10 个工作日（官方摘要 `https://open.shopee.cn/developer-guide/12`）；IP 白名单在开发者后台自己配，不开白名单买家信息是打码的；中国卖家中心（CNSC）店铺要主账号授权（未查到官方原文）。大陆主体限制、费用未查到。
+- 授权（二手）：partner_id 加 partner_key 签名；access_token 4 小时、refresh_token 30 天；partner_key 生成起 180 天要换，重置后旧的最多再用 72 小时；卖家授权期可选 7–365 天，到期要重新授权（卖家在后台合作伙伴管理里看到期日：官方摘要 `https://seller.shopee.sg/edu/article/12579`、`https://seller.shopee.com.my/edu/article/3642`）。
+- 没有接口时（官方摘要）：我的订单 → Export → 选日期（`https://seller.shopee.ph/edu/article/5647`）；我的收入 → 选时间段 → Export → Download，CSV（`https://seller.shopee.com.my/edu/article/497`）。
+- 风险：第三方 MCP 不是官方的，要授权整店；授权和 partner_key 到期就断；员工离职要重置 partner_key、在合作伙伴管理里取消授权。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看今日成交 | 只看 | 只能导表 | 我的订单 → Export | 工作台大师 |
+| 看商品和库存 | 只看 | 只能导表 | 后台商品管理导出 | 工作台大师 |
+| 看销量、利润 | 只看 | 只能导表 | 我的收入 → Export（CSV） | 工作台大师 |
+| 看广告数据 | 只看 | 只能导表 | 广告后台导报表 | 投流大师 |
+| 查物流 | 只看 | 只能导表 | 订单表里的物流状态 | 工作台大师 |
+| 改价、改库存、上架、发货 | 改动 | 暂时不能 | 官方接口要资质审核和白名单，新手做不了；在后台手动操作 | 工作台大师 |
+| 回买家消息 | 改动 | 暂时不能 | 聊天接口不对第三方开放 | — |
+| 调广告预算 | 改动 | 暂时不能 | 在广告后台改 | 投流大师 |
 
 ### Lazada
-- 能读写：自研应用（Seller In-house APP）覆盖几乎所有店铺接口：订单、商品、财务、履约、退货；客服另有 IM 接口。覆盖新、马、泰、越、印尼、菲，授权时可选跨境。入口 `https://open.lazada.com/apps/doc/doc`。
-- 门槛：注册时选自研或商用，上传营业登记文件，3 个工作日内审核；中国大陆主体可以。自研应用走白名单授权，最多 60 家店；加白名单要在应用后台填店铺登录邮箱和密码，必须学员本人操作。
-- 授权：OAuth，refresh token 不能续期，到期要重新授权。
-- 没有接口时（二手）：Orders → Export；批量管理导出商品；Finance → Account Statement（已改日结）。
+核对日期：2026-12-20。官方文档页 `https://open.lazada.com/apps/doc/doc` 要脚本渲染，本次读的是它的官方文档接口，引用时写成 `open.lazada.com/apps/doc/doc?docId=<编号>`。
+- 官方 AI 连接：给卖家的**未查到**，Claude 连接器目录里没有。2026-11-30 文档里新出的《LAZADA OPEN PLATFORM MCP AGREEMENT》（docId=311228）是给买家端 Meta 的 AI 助手用的（看商品、改购物车），不是卖家、也不是 Claude。网上的 Lazada MCP 是第三方，要你自己的应用，不默认推荐。
+- 能读写（官方）：自研应用（Seller In-house APP）覆盖订单、商品、财务、履约、退货；**回买家消息要另开一个 IM 类应用**（In-house IM Chat），普通应用加不上（docId=108002、120971）。广告接口只开了 Sponsored Discovery（看活动和报表、建活动、设日预算），Sponsored Max 明细没开放（docId=121250）。覆盖新、马、泰、越、印尼、菲，跨境店授权时选 Crossborder，一次授权全站通用（docId=108260）。
+- 门槛（官方）：注册时自用选 Self-Developed、卖给别人用选 Commercial，类型注册后不能改；上传营业执照（要有注册号），3 个工作日内审核（docId=121098、239755）。新加坡本地卖家要是 LazMall 或有专属客户经理才能连接口（docId=121104）。中国大陆主体没有明文，只有旁证（跨境店可选 China、有中文技术群），12-20 未能确认。开放平台对自研开发者收费未查到。
+- 授权（官方）：OAuth，授权码半小时内换令牌；自研应用走白名单，最多 60 家店，**加白名单要在应用控制台填店铺登录邮箱和密码**，必须学员本人操作（docId=108260）。令牌时长官方两处说法不一：授权文档示例 access 10 天、refresh 50 天；FAQ 写上线后 access 30 天、refresh 180 天；refresh 不能续期，到期要重新授权（docId=108260、239755），以授权时返回的有效期为准。IP 白名单可选、默认关（docId=108134）。签名 HMAC-SHA256，超限封约 14 小时（docId=239755）。
+- 买家隐私：2026-07 起订单里的买家姓名、地址、电话打星号，接口拿不到（面单里仍有）（docId=239755）；导出表里的买家信息 2026-01 起也打码（二手 `https://www.bigseller.pro/blog/articleDetails/4218/lazada-privacy-update-2026.htm`）。
+- 没有接口时（官方帮助页未查到，二手）：Orders → Export；批量管理导出商品；Finance → Account Statement（已改日结）。菜单名各国可能不同。
+- 风险：加白名单要把店铺登录密码交给开发者控制台；一个令牌能读写整家店（跨境授权覆盖全部站点）；平台可随时限制接口访问（docId=121104）。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看今日成交 | 只看 | 只能导表 | Orders → Export | 工作台大师 |
+| 看商品和库存 | 只看 | 只能导表 | 批量管理导出商品 | 工作台大师 |
+| 看销量、利润 | 只看 | 只能导表 | Finance → Account Statement | 工作台大师 |
+| 看广告数据 | 只看 | 只能导表 | 广告后台导报表 | 投流大师 |
+| 查物流 | 只看 | 只能导表 | 订单表里的物流状态 | 工作台大师 |
+| 改价、改库存、上架、发货 | 改动 | 暂时不能 | 官方接口要营业执照审核、交店铺密码，新手做不了；在后台手动操作 | 工作台大师 |
+| 回买家消息 | 改动 | 暂时不能 | 要另开 IM 类应用，新手做不了 | — |
+| 调广告预算 | 改动 | 暂时不能 | 在广告后台改 | 投流大师 |
 
 ### Temu
 - 能读写：商品（上新、更新、库存、上下架、价格）、订单、发货、Webhook。美国、欧洲、全球三个区域请求地址不同；中国卖家另有入口 `partner.kuajingmaihuo.com`。入口 `https://partner.temu.com/documentation`。
@@ -350,8 +440,8 @@
 
 | 平台 | 建议起步 | 官方 MCP / AI 接入 | 官方接口门槛 | 难度（导出 / MCP / 接口） |
 |---|---|---|---|---|
-| TikTok 广告 | 广告后台自定义报表下载；接 MCP 交投流大师 | 有：TikTok for Business MCP Server（官方托管，能读能写，含 GMV Max、Smart+），Claude 连接器目录有 | 接口：公司域名邮箱和公司官网，不收个人开发者，开发者资料 3 个工作日、应用 2–3 个工作日审核；MCP：广告账号授权即可 | 1 / 2 / 5 |
-| Meta（Facebook、Instagram） | 广告管理工具导出报表 | 有：Ads MCP Server（官方托管，能读能写，新建默认暂停） | 只管自己的账户用 Limited 访问即可；管别人的要 Full 访问和 App Review | 1 / 2–3 / 4 |
+| TikTok 广告 | 广告后台自定义报表下载；接 MCP 交投流大师 | 有：TikTok for Business MCP Server（官方托管，能读能写，含 GMV Max、Smart+），Claude 连接器目录有；另有自然流量的 Social MCP | 接口：公司域名邮箱和公司官网，不收个人开发者，开发者资料 3 个工作日、应用 2–3 个工作日审核（12-20 只找到二手）；MCP：广告账号授权即可 | 1 / 2 / 5 |
+| Meta（Facebook、Instagram） | 广告管理工具导出报表 | 有：Ads MCP Server（官方托管，能读能写，新建默认暂停，可按账户给 AI 设规则；Claude 目录未查到）；另有 Ads CLI | 只管自己的账户用 Limited 访问即可；管别人的要 Full 访问和应用审核 | 1 / 2–3 / 4 |
 | Google Ads | 报表下载 | 有：googleads/google-ads-mcp（开源，本地运行，以只读为主，只能写素材和标签） | 2026-09-09 起不再要开发者令牌，按 Cloud 项目授予访问级别；免费 | 1 / 4 / 4 |
 | 亚马逊广告 | 后台报表（菜单未核实） | 有：Amazon Ads MCP Server（公开测试，能读能写，含删除） | 申请 Ads API 获批（最长约 1 个工作日）并建 LwA 应用；直接广告主也能申请；免费 | — / 4 / 4–5 |
 | 微软广告 | 后台报表（菜单未核实） | 有：Microsoft Advertising MCP Server（开放试点，只读） | 开发者令牌（Super Admin 申请）加 OAuth | — / 3 / 4 |
@@ -363,18 +453,40 @@
 | Google Search Console | 报表导出（最多约 1,000 行） | 未查到官方的 | Cloud 项目加 OAuth，免费 | 1 / — / 3 |
 
 ### TikTok 广告
+核对日期：2026-12-20。
 - TikTok Shop 卖家投 GMV Max 也走这里：广告账号授权即可接，不用 TikTok Shop 开放平台的开发者资质。
-- 能读：报表、花费、转化、受众、商品目录、素材；GMV Max 有单独的报表接口。能写：推广系列、广告组、广告、预算、素材、受众、GMV Max 创建与更新、Smart+。
-- 官方 MCP：地址有全量版和分层版，Claude 连接器目录标“Made by TikTok”。用 TikTok for Business 账号授权，不用开发者凭证；授权 30 天过期，要重新授权；每个工具每个用户 6 次/秒。能直接改预算和启动广告，没有“新建默认暂停”的保护。入口 `https://business-api.tiktok.com/portal/docs/tiktok-ads-mcp-server/v1.3`、`https://ads.tiktok.com/resources/help/article/about-tiktok-for-business-mcp-server`。
-- 接口门槛：官方写明不接受个人开发者；中国大陆的出海开发者可以选中国为主要开发地点，但同样要公司邮箱和公司官网。沙盒账户 2026-12-01 前停用。
-- 没有接口时：广告管理平台 → 分析 → 自定义报表，可下载 xlsx 或 csv，也能定时发邮件。
+- 能读：报表、花费、转化、受众、商品目录、素材；GMV Max 有单独的报表接口。能写：推广系列、广告组、广告、预算、出价、暂停、素材、受众、GMV Max、Smart+。
+- 官方 MCP：Claude 连接器目录 “TikTok for Business”，Made by TikTok，2026-08 上架，目录里的地址 `https://business-api.tiktok.com/open_mcp/tt-ads-mcp-layer-anthropic`（39 个工具，含 Smart+ 建广告、整合报表、商品目录、Pixel）。帮助中心另给两个地址：全量 `…/open_mcp/tt-ads-mcp-flat`（约 400 个工具）和按需 `…/open_mcp/tt-ads-mcp-layer`（先加载约 40 个核心工具）。用 TikTok for Business 账号授权，不用开发者凭证；授权 30 天过期，要重新授权；每个工具每个用户 6 次/秒。能直接改预算、出价和启停广告，没有“新建默认暂停”的保护。新工具会自动开放给已连接的 AI，旧工具也会被删：2026-11 删了 21 个 TikTok One（达人、Spark Ad 相关）工具，自动规则工具也删了；2027-01-01 起旧的手动流程不能再新建销售、应用、线索类广告，要用 Smart+；GMV Max 在 2027-01-15、2027-02-28 有接口变更（这三条是二手，转引官方更新日志 `https://business-api.tiktok.com/portal/docs/tiktok-for-business-mcp-server-changelog/v1.3`，官方页正文读不到）。入口 `https://claude.com/connectors/tiktok-for-business`、`https://ads.tiktok.com/resources/help/article/about-tiktok-for-business-mcp-server`、`https://business-api.tiktok.com/portal/docs/tiktok-ads-mcp-server/v1.3`。
+- 另有官方 TikTok Social MCP（自然流量数据，不是广告）`…/open_mcp/tt-ads-mcp-organic-social`（官方摘要 `https://business-api.tiktok.com/portal/docs/tiktok-social-mcp-server/v1.3`），Cap 暂未接。
+- 接口门槛：公司域名邮箱和公司官网、不收个人开发者、开发者资料约 3 个工作日、应用 2–3 个工作日审核、中国大陆出海开发者可选中国为开发地点——这些是 11-28 的核对，12-20 只找到二手资料，官方原文没再找到。沙盒环境 2026-12-01 起停用，改在正式环境建测试账号（二手 `https://bir.ch/ad-api-changes/deadlines/tiktok-ads-sandbox-accounts-sunset/`）。
+- 没有接口时：广告管理平台 → 分析 → 自定义报表，可下载 xlsx 或 csv（`https://ads.tiktok.com/resources/help/article/create-manage-reports`）；定时报表最多发 5 个邮箱，连续 3 个月没人下载会自动取消（`https://ads.tiktok.com/resources/help/article/create-scheduled-reports`）。
+- 风险：能直接花钱；授权 30 天一过期，定时拉数会悄悄断；工具会增删，以前跑通的流程可能失效。
 - 交给谁：[投流大师](../../cap-tiktok-ads/SKILL.md)。
 
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 看广告花费、成交、ROI（含 GMV Max） | 只看 | 能 | TikTok 官方广告连接（Claude 目录） | 投流大师 |
+| 开广告、建 Smart+、GMV Max | 改动 | 能 | 同上；Cap 规定每次花钱都要你确认 | 投流大师 |
+| 调预算、出价、暂停 | 改动 | 能 | 同上；改了直接生效，Cap 规定每次都要你确认 | 投流大师 |
+| 导报表 | 只看 | 能 | 自定义报表下载或定时邮件 | 投流大师 |
+
 ### Meta（Facebook、Instagram）
-- 官方 MCP：`https://mcp.facebook.com/ads`，能建推广系列、广告组、广告、受众，写工具建出来的都是暂停状态，启用前客户端会要求确认；有 ROAS 趋势、异常等报表工具。授权用 Facebook 登录，最低权限 `ads_mcp_management` 加读或管理权限。官方说不一定要有自己的 Meta 应用，但 Claude Code 的官方配置示例要填自己的 App ID。发布时间和公开测试状态来自第三方报道。入口 `https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview`。
-- 接口：只管自己的广告账户用 Limited 访问，不用 App Review；管别人的账户要 Full 访问、App Review，碰敏感数据还要 Business 验证。
-- 没有接口时：广告管理工具报表导出 XLSX、CSV；账单导出 CSV。
-- 中国大陆主体限制未查到。
+核对日期：2026-12-20。Cap 投流大师目前不连 Meta 账户，下面是平台事实，供以后扩展参考。
+- 官方 MCP：`https://mcp.facebook.com/ads`。官方博客 2026-07-16 发布、09-22 更新为向任何有自己 Meta 应用的开发者开放（`https://developers.facebook.com/blog/post/2026/07/16/meta-ads-mcp-server/`）。要不要自己的应用官方两处说法不一：入门页写“拥有 Meta 应用不是前提”，但 Claude Code 示例要填 App ID（`https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-get-started`）；Claude 网页版怎么接入门页没写。权限最少 `ads_mcp_management` 加 `ads_read` 或 `ads_management`。Claude 连接器目录里未查到（12-20）。
+- 能做：写工具新建的推广系列、广告组、广告都是暂停状态，但“激活”工具一调用就开始花钱；有改字段的工具，能不能改预算页面没写清；没有删广告系列的工具；报表工具有 ROAS 趋势、异常信号、机会分、行业基准（`https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-tools-ad-creation-and-management.md`、`…/ads-mcp-server-tools-comprehensive-reporting.md`）。
+- 新：可以按广告账户给 AI 设规则——禁止新建、限制加预算（按比例、金额或上限）、禁止改定向、素材、投放状态，或禁止一切动作；只对已加入的企业开放（`https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-rules-best-practices.md`）。另出了官方 Meta Ads CLI（`https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-cli/ads-cli-overview.md`）。入口总览 `https://developers.facebook.com/documentation/ads-commerce/ads-ai-connectors/ads-mcp-server/ads-mcp-server-overview`。
+- 接口：只管自己的广告账户用 Limited 访问（原 Standard，加上 Marketing API 就有，限流重）；管别人的账户要 Full 访问（原 Advanced）和应用审核，碰敏感数据还要企业认证；广告组预算每小时最多改 4 次（`https://developers.facebook.com/documentation/ads-commerce/marketing-api/get-started/authorization.md`、`…/marketing-api/overview/rate-limiting.md`）。令牌有效期、中国大陆主体限制未查到。
+- 没有接口时：广告管理工具报表导出 XLSX、CSV，可设定时报表（要管理员、广告主或分析员权限，跨账户报表不能定时发）（`https://www.facebook.com/business/help/596403700379202`）；账单导出 CSV。
+- 风险：授权后连接器能碰这个 Facebook 用户能看到的全部广告账户（二手）；官方建议先设规则再连。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 看广告花费、ROAS | 只看 | 只能导表 | 广告管理工具导出报表给投流大师分析（平台另有官方 AI 入口，Cap 暂未接） | 投流大师 |
+| 开广告、调预算 | 改动 | 暂时不能 | 平台另有官方 AI 入口，Cap 暂未接；你在后台操作，投流大师出计划 | 投流大师 |
 
 ### Google Ads
 - 官方 MCP：`https://github.com/googleads/google-ads-mcp`，能跑查询读所有报表；写只限素材、视频、标签，不能建改暂停广告和预算，可在配置里关掉写工具。要本机装 Python、pipx、gcloud，或自己部署。
@@ -454,16 +566,116 @@
 
 ## ERP
 
-| 平台 | 建议起步 | 官方接口 | 门槛 | 难度 |
-|---|---|---|---|---|
-| 领星 ERP | 后台导出 | 有：`https://apidoc.lingxing.com/` | 超级管理员开通，必须配固定公网 IP 白名单，要签名 | 4 |
-| 积加 ERP | 后台导出 | 有开放平台，部分接口按调用收费 | 申请条件未核实 | 4 |
-| 易仓 | 后台导出 | 有：`https://open.eccang.com/` | 企业或个人资质认证（1–3 个工作日），应用要审核 | 4 |
-| 马帮 ERP | 后台导出 | 开放平台目前只接受海外仓服务商注册 | 联系马帮开通 | 5 |
-| 店小秘 | 后台导出 | 未查到面向卖家的公开文档 | — | 1 |
+核对日期：2026-12-20。五家都已经有官方的 AI 连接（MCP）或宣布推出，但都**不在 Claude 连接器目录里**，要用“粘贴连接网址 + 钥匙”的自定义连接，或在 Claude Code 里接。ERP 的利润、库存、对账汇总交[岗位大师](../../cap-tiktok-roles/SKILL.md)；ERP 里能改亚马逊等广告的，Cap 投流大师暂不连这些账户，按“平台另有官方入口，Cap 暂未接”答。
 
-- 领星有官方 MCP（约 300 个工具，覆盖订单、FBA 库存、利润、广告、采购、物流，也能执行写操作），只给付费用户，管理员在“业务配置 → 开放接口 → MCP”里开启，钥匙放在请求头里，入口 `https://www.lingxing.com/help/article/mcp`。易仓 2026-08 发布“万多 MCP”（`https://www.eccang.com/news/4950`），是否支持 Claude、怎么收费待核实。积加、马帮、店小秘没查到官方 MCP，新手先走导出表。领星的开放接口（非 MCP）要固定公网 IP 白名单，本机工作台通常没有固定 IP；拿到 AppID 和 AppSecret 就能访问企业全部数据，人员离职要重置；2027-01-01 起不再支持把令牌放在网址里。
-- 积加、易仓的能力来自开放平台页面的界面文字，接口清单未核实。
+| 平台 | 建议起步 | 官方 MCP / 接口 | 门槛 | 难度 |
+|---|---|---|---|---|
+| 领星 ERP | 官方 MCP（只开查询类） | 有：`https://openmcp.lingxing.com/mcp-servers/lingxing-mcp`，请求头 `X-Mcp-Key`；开放接口 `https://apidoc.lingxing.com/`（12-20 打不开） | MCP：付费用户，超级管理员开启；开放接口：超级管理员开通，固定公网 IP 白名单（二手），要签名 | MCP 2–3 / 接口 4 |
+| 易仓 | 后台导出；要连 AI 用万多 MCP | 有：万多 MCP（`https://store.wandox.com/`，地址登录后显示，请求头 `X-Wandox-Token`）；开放接口 `https://apidoc.eccang.com/` | 万多另买套餐（月付 ¥99 起）；开放接口：已购 ERP 客户免资质认证、约 1 个工作日 | MCP 2–3 / 接口 4 |
+| 积加 ERP | 官方 MCP（只读目录先接） | 有：“MCP市场”，按目录分地址，如 `https://mcpgateway.apist.gerpgo.com/mcp/gerp-ads/streamable`，请求头 `X-App-Id`、`X-App-Key`；开放接口 `https://open.gerpgo.com/` | ERP 客户；MCP 要账号有“调用MCP接口”权限；开放接口要找销售开通、必须配 IP 白名单 | MCP 2–3 / 接口 4 |
+| 马帮 ERP | 后台导出 | 宣布有 Mabang-MCP（接法未公开）；新开放平台 `https://gwapi.mabangerp.com/web/#/index`（要买 API） | 新站：企业主账号登录、购买 API；旧站仍写只收海外仓服务商 | 导出 1 / 接口 4 |
+| 店小秘 | 官方 MCP（只开“仅查询”） | 有：后台【设置 → 系统管理 → 开放平台 → MCP管理】复制地址，登录授权，不用钥匙；开放接口同一入口 | VIP1 年费及以上，主账号申请，约 1 个工作日审核 | MCP 2 / 接口 3–4 |
+
+### 领星
+核对日期：2026-12-20。
+- 官方 MCP（`https://www.lingxing.com/help/article/mcp`）：地址 `https://openmcp.lingxing.com/mcp-servers/lingxing-mcp`（Streamable HTTP），钥匙放在请求头 `X-Mcp-Key`，在 ERP「AI 助手 → MCP」里复制，和当前领星账号绑定，泄露了在【管理 MCP】里换；复制整段 JSON 的方式官方提示有泄露风险。只给付费用户，（超级）管理员在【业务配置 → 开放接口 → MCP】开启（页面两处写法不一）。看到的数据跟这个账号在 ERP 里的权限一样。工具 1000 多个（11-28 写约 300），覆盖库存、Listing、销售、利润、关键词排名、竞品、跟卖、广告、采购、物流等。手动配置写明可接 Claude（配置方法通用，没单独写 Claude 步骤）；WorkBuddy、豆包、千问能一键装。限频页面两处冲突（每用户每分钟 100 次 / 每秒 1 次）。能“查询和操作”，具体有哪些改动类工具官方没列；2026-11-05 版本更新写了“MCP：AI 执行动作接入审批流”（`https://www.lingxing.com/help/article/Update277`）。MCP 要不要 IP 白名单、钥匙有没有有效期、是否另收费：未查到。
+- 开放接口（非 MCP）：文档站 `https://apidoc.lingxing.com/` 12-20 返回 401，入口打不开。以下来自搜索摘要（二手）：超级管理员在设置 → 业务配置 → 开放接口填邮箱生成 AppID、AppSecret；必须配固定公网 IP 白名单，本机工作台通常没有固定 IP；拿到 AppID 和 AppSecret 就能访问企业全部数据，人员离职要重置（重置后旧的立即失效）；示例仍把令牌放在网址参数里。“2027-01-01 起不再支持令牌放网址”这次核实不了。
+- 导出（官方）：下载中心（`https://www.lingxing.com/help/article/DownloadCenter1`，目前只有利润报表能定时生成）；结算利润报表（`https://www.lingxing.com/help/article/MonthlyProfitReportnew`）；订单管理导出 11 月新增交易方式、Shopify 支付 ID 字段。
+- 风险：一把 MCP 钥匙等于这个账号在 ERP 里的全部权限；MCP 能执行动作，先只用查询，改动要过领星审批流和 Cap 确认。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看销量 | 只看 | 能 | 领星官方 MCP（粘贴地址加钥匙） | 岗位大师 |
+| 看库存（含 FBA） | 只看 | 能 | 同上 | 岗位大师 |
+| 看利润 | 只看 | 能 | 同上；或下载中心导利润报表 | 岗位大师 |
+| 看广告数据 | 只看 | 能 | 同上（广告分析交投流大师） | 岗位大师 |
+| 查物流 | 只看 | 能一部分 | 官方说覆盖物流，具体工具没列 | 岗位大师 |
+| 改价、改库存、上架、发货 | 改动 | 暂时不能 | 官方说能执行动作，但没列具体哪些；先不开 | 岗位大师 |
+| 回买家消息 | 改动 | 暂时不能 | 未查到 | — |
+| 调广告预算 | 改动 | 暂时不能 | 平台能改，Cap 暂未接；你在后台改 | 投流大师 |
+
+### 易仓
+核对日期：2026-12-20。
+- 万多 MCP（易仓出的，2026-08 发布）：入口 `https://store.wandox.com/`，接入指南 `https://apidoc.eccang.com/?d=guide/onboarding/mcp`。步骤：在万多注册开通（易仓 ERP、麦多 AI 老账号可直接登录）→ 授权要连的业务系统（易仓、领星、赛狐 ERP 等）→ 在 AI 工具里添加 → 直接提问；不用 app_key 和签名，请求头 `X-Wandox-Token`，地址登录后才显示（公开地址未查到）。网站写明支持 Claude Desktop、Claude Code、Cursor、Cline、Cherry Studio、WorkBuddy、Codex。新闻稿（`https://www.eccang.com/news/4950`）：400 多项技能，覆盖销量、广告、库存、物流、利润；有权限时部分技能能加否定关键词、调广告竞价和预算、改广告状态、建采购单、审核或备注订单、建 FBA 移除单，要遵循业务权限与确认机制。
+- 价格（网页默认价，以订阅页为准；和易仓 ERP、麦多 AI 原有服务分开收）：月付 Basic ¥99（每月 1,500 次）、Pro ¥299（6,000 次）、Max ¥599（15,000 次）；年付 ¥990 / ¥1,990 / ¥2,990；按工具调用次数计。
+- 开放接口：文档 2026-11-18 迁到 `https://apidoc.eccang.com/`（原 open.eccang.com，接口协议不变）。已购 ERP 的客户建“我的应用”不用资质认证，通常 1 个工作日审完；服务商要企业资质认证，1–2 个工作日（11-28 写的“企业或个人、1–3 个工作日”已过时，个人认证新文档没再提）。钥匙是 app_key + app_secret + service_id，MD5 或 AES 签名；店铺授权产生的“单量消耗”从易仓账户扣；钥匙泄露可重置，应用不能删只能作废。IP 白名单、令牌有效期未查到。接口目录能读订单、库存（含 FBA、AWD）、利润报表、结算、广告（只读）、物流轨迹，能建出库单、上传跟踪号、FBA 发货；改价、刊登到平台的接口未查到；改库存改的是 ERP 和仓库存。
+- 导出：订单导出（官方旧帖 `https://bbs.eccang.com/notbook/210`，可选横版竖版、带 SKU）。
+- 风险：万多同一个钥匙能连易仓、领星、赛狐几个系统，一键复制容易外泄；能执行广告、采购、订单类动作；员工离职要同时冻结用户中心账号和开放平台账号。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看销量 | 只看 | 能一部分 | 万多 MCP（另买套餐）；或后台导出 | 岗位大师 |
+| 看库存 | 只看 | 能一部分 | 同上 | 岗位大师 |
+| 看利润 | 只看 | 能一部分 | 同上 | 岗位大师 |
+| 看广告数据 | 只看 | 能一部分 | 同上（广告分析交投流大师） | 岗位大师 |
+| 查物流 | 只看 | 能一部分 | 同上 | 岗位大师 |
+| 审核订单、建采购单 | 改动 | 能一部分 | 万多部分技能能做，要有权限并确认；Cap 规定每次都要你确认 | 岗位大师 |
+| 改价、上架 | 改动 | 暂时不能 | 未查到 | — |
+| 回买家消息 | 改动 | 暂时不能 | 万多只能筛选和监控亚马逊买家邮件 | — |
+| 调广告预算 | 改动 | 暂时不能 | 万多能改，Cap 暂未接；你在后台改 | 投流大师 |
+
+### 积加
+核对日期：2026-12-20。
+- 官方“MCP市场”（2026-06 起，`https://help.jijiaerp.com/docs/iw1fjgdi`）：按目录分地址，如 `https://mcpgateway.apist.gerpgo.com/mcp/gerp-ads/streamable`，地址要和你被授权的目录一致；请求头 `X-App-Id`、`X-App-Key`，在 ERP「个人中心」查看、复制、重置，账号要先有“调用MCP接口”权限（`https://help.jijiaerp.com/docs/v5ErLVvB`）。目录覆盖订单、多平台、销售、库存、仓库、统计、财务、广告、报表、物流、采购、客服；另有卖家精灵、西柚等第三方目录（扣套餐里的“MCP流量”点数）。积加自家 MCP 免费，每分钟 60 次，全公司共用。官方教程写了 Claude Code（命令行版和桌面版），没写网页版。更新日志（`https://help.jijiaerp.com/docs/1P5cmz5e`）：2026-12-03 广告目录 v2 加了新建、编辑亚马逊 SP 商品广告活动；2026-12-15 加了客服工单、RMA 查询。广告写入可在【系统 > 流程管理】配审批流，默认关闭。ERP 里另有内置“积加AI助手”，默认没权限，要管理员给。
+- 开放接口：积加 ERP 客户，系统管理员从【系统 > 其他 > 应用中心 > 开放平台】进入，“正式对接API前请联系销售申请开启访问接口”（`https://open.gerpgo.com/api/platform/problemDoc/getDoc/1`）；审核时长未查到。没配 IP 白名单默认禁止访问，最多 50 条（getDoc/2）；appId + appKey 换 accessToken，24 小时有效（getDoc/3）。官方接口目录 14 类 307 个（`https://open.gerpgo.com/api/openAdmin/doc/tree`）；11-28 写的“部分接口按次收费”这次没找到官方依据，收费标准未查到。
+- 能做（接口目录）：订单、库存（FBA、Walmart、TikTok FBT 等）、利润、亚马逊和 Walmart、TikTok GMV Max 广告报表能读；物流只有发货单、FBA 移除单的物流信息；能确认自发货订单、发货单出运；改价、刊登到平台、回买家消息未见接口；改库存只能建 ERP 仓库的出入库、调拨单。
+- 导出（官方）：下载中心（近 6 个月，可设每周、每月定时导出）`https://help.jijiaerp.com/docs/rNZV35T8`；订单 `https://help.jijiaerp.com/docs/quan-qu-dao-ding-dan`；库存 `https://help.jijiaerp.com/docs/dr8ttL6f`；利润 `https://help.jijiaerp.com/docs/2vIEQwzy`。
+- 风险：令牌要保管好，不同角色不能共用；只有部分工具按 ERP 数据权限控制；广告写入的审批流默认关着；白名单填 `*.*.*.*` 等于不校验。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看销量 | 只看 | 能一部分 | 积加官方 MCP（粘贴地址加钥匙，Claude Code 有教程）；或下载中心导出 | 岗位大师 |
+| 看库存 | 只看 | 能一部分 | 同上 | 岗位大师 |
+| 看利润 | 只看 | 能一部分 | 同上 | 岗位大师 |
+| 看广告数据 | 只看 | 能一部分 | 同上（广告分析交投流大师） | 岗位大师 |
+| 查物流 | 只看 | 能一部分 | 只有发货单、FBA 移除单的物流信息 | 岗位大师 |
+| 发货（确认出运） | 改动 | 暂时不能 | 接口能做但要找销售开通、配 IP 白名单，新手做不了；在后台操作 | 岗位大师 |
+| 改价、上架、回买家消息 | 改动 | 暂时不能 | 未见接口 | — |
+| 改亚马逊广告 | 改动 | 暂时不能 | 积加 MCP 12 月起能建改亚马逊 SP 广告，Cap 暂未接；你在后台改 | 投流大师 |
+
+### 马帮
+核对日期：2026-12-20。
+- 官方文章（2026-07-07，`https://www.mabangerp.com/article/main_contentDetails_1093.htm`）：推出 Mabang-MCP，14 个 MCP 服务、205 个接口能力，覆盖订单、商品、库存、采购、财务、物流。连接地址、钥匙、收费、支持哪些 AI 工具（有没有 Claude）：官网没公开，未查到。
+- 开放接口有新旧两个入口：旧站 `https://open.mabangerp.com/transferStation/developerRegist` 仍写“目前仅开放海外仓服务商注册”；官网首页现在指向新站 `https://gwapi.mabangerp.com/web/#/index`，页面脚本里写：用马帮企业主账号登录 → 购买 API → 获取密钥 → 开发；一个企业一组 AppKey，“有权限访问企业全部数据以及对应的操作权限”，重置要联系马帮；IP 白名单不填就不限（最多 5 个）；HMAC-SHA256 签名；单接口每分钟 300 次；订单接口只能拉 4 个月内（早 7 点到晚 7 点只能查近一天），更早的去系统导出。价格、审核时长未查到。
+- 导出：帮助中心 help.mabangerp.com 现在跳到 AI 问答页 `https://ai-help.mabangerp.com`，订单、库存、利润导出的帮助文章未查到；以后台为准。
+- 风险：一个企业只有一把钥匙，能看全公司数据、做全部操作；白名单默认不开。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看销量 | 只看 | 只能导表 | 后台导出（AI 连接待核实） | 岗位大师 |
+| 看库存 | 只看 | 只能导表 | 同上 | 岗位大师 |
+| 看利润 | 只看 | 只能导表 | 同上 | 岗位大师 |
+| 查物流 | 只看 | 只能导表 | 同上 | 岗位大师 |
+| 看广告数据 | 只看 | 只能导表 | 广告后台导报表 | 投流大师 |
+| 改价、上架、改库存、发货、回消息、调广告 | 改动 | 暂时不能 | 官方接口要另买、一把钥匙管全公司，新手不做；在后台操作 | — |
+
+### 店小秘
+核对日期：2026-12-20。（店小秘 dianxiaomi.com，不是阿里的“店小蜜”。）
+- 12-19 说“官网写开放平台已上线、入口打不开”，12-20 再查：官网首页横幅“店小秘开放平台正式上线 通过API与MCP，助力卖家跨境业务高效互联”，横幅按钮是空链接（`https://www.dianxiaomi.com/`）；**入口在后台里**：右上角用户名或顶部【设置】→【系统管理】→【开放平台】→【立即成为开发者】，没有单独网址。
+- 官方 MCP（`https://help.dianxiaomi.com/article/OpenPlatform/3552`）：只有 VIP1 年费及以上能申请，主账号在【MCP管理】提交（名称、电话、理由），约 1 个工作日审核，不通过能看原因重交；通过后在【权限管理】给每个账号开权限，三档：无（默认）/ 仅查询 / 查询和修改（“操作效果与在店小秘中手动操作相同”）；子账号沿用原有数据权限。授权用登录点同意，不用钥匙。地址在【MCP管理】里复制；文章列出的客户端有 Claude Code、Codex、Cursor、Gemini CLI 等，WorkBuddy、千问办公可在连接器商店直接装，没写 Claude 网页版、桌面版。功能表只列查询：店铺、在线商品、广告活动及数据、订单、采购、仓库和库存、平台结算、店铺业绩、SKU 和 Listing 销量（物流未列，“以实际开放为准”）。MCP 本身收不收费页面没写。
+- 开放接口（`https://help.dianxiaomi.com/article/OpenPlatform/3553`）：VIP1 年费及以上，只有主账号能建应用（最多 10 个），接口权限和主账号一样大；约 1 个工作日审核；APP ID + APP Secret；ACCESS_TOKEN 1 个月、REFRESH_TOKEN 1 年（续期不延长），点“生成最新token”旧的立即失效；固定 IP 最多 10 个，选“动态IP”不限地址（官方提醒有风险）。接口文档 `https://dianxiaomi.apifox.cn/` 要密码，接口清单未查到。开放平台服务协议 `https://alpha.dianxiaomi.com/OPSA.htm` 入口打不开（12-20）。
+- 导出（官方）：订单【订单 → 订单规则 → 自定导出】一次最多 20 万条，预估利润、利润率、税费列只有主账号能导（`https://help.dianxiaomi.com/article/orderManagement/47`）；仓库数据（`https://help.dianxiaomi.com/article/inventoryManagement/777`）；平台利润在【财务 → 平台利润】看（`https://help.dianxiaomi.com/article/financialManagement/3183`，页面没写怎么导出）。
+- 风险：给了“查询和修改”，AI 的操作就等于人在后台手动操作；接口和主账号同权；选动态 IP 不限地址。
+
+动作清单（2026-12-20）：
+
+| 动作 | 只看/改动 | 能不能 | 怎么接 | 归哪位大师 |
+|---|---|---|---|---|
+| 拉订单、看销量 | 只看 | 能一部分 | 店小秘官方 MCP（VIP1 年费以上、主账号申请，在 Claude Code 里粘贴地址再登录）；或自定导出 | 岗位大师 |
+| 看库存 | 只看 | 能一部分 | 同上 | 岗位大师 |
+| 看利润、结算 | 只看 | 能一部分 | 同上（平台结算、店铺业绩） | 岗位大师 |
+| 看广告数据 | 只看 | 能一部分 | 同上（广告分析交投流大师） | 岗位大师 |
+| 查物流 | 只看 | 只能导表 | 官方功能表没列物流；导订单表 | 岗位大师 |
+| 改价、改库存、上架、发货、回消息 | 改动 | 暂时不能 | 有“查询和修改”权限档，但官方没列改动类功能，先只开“仅查询” | — |
+| 调广告预算 | 改动 | 暂时不能 | 未列；Cap 暂未接 | 投流大师 |
 
 ## 物流追踪与面单
 
